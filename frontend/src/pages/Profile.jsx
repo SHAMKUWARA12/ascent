@@ -839,7 +839,6 @@ export default function Profile() {
           )}
 
           {/* ── Step 5: Academic Background (CV) ── */}
-          {/* ── Step 5: Academic Background (CV) ── */}
           {step === 5 && (
             <div className="flex flex-col gap-5">
               {/* Header */}
@@ -1017,6 +1016,7 @@ export default function Profile() {
                         </option>
                         <option value="CIVIL">Civil / Environmental</option>
                         <option value="CHEMICAL">Chemical Engineering</option>
+                        <option value="BIOTECHNOLOGY">Biotechnology / Biomedical</option>
                         <option value="OTHER">Other</option>
                       </select>
                     </div>

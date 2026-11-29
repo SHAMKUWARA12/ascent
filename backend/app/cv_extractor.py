@@ -415,14 +415,15 @@ def detect_branch(text: str):
                 break
             section_lines.append(line)
 
-        # Try first 3 lines (not just 2) for branch name
-        window = " ".join(section_lines[:3])
-        branch = _find_branch_in_text(window)
+        # Include the degree line itself + next lines
+        # "Bachelor of Technology in Biotechnology" has
+        # branch name ON the same line as the degree marker
+        full_window = " ".join(section_lines)
+        branch = _find_branch_in_text(full_window)
 
-        # If not found in first 3 lines, try full section
-        if not branch:
-            full_window = " ".join(section_lines)
-            branch = _find_branch_in_text(full_window)
+        # Also try just the degree line alone
+        if not branch and section_lines:
+            branch = _find_branch_in_text(section_lines[0])
 
         if branch:
             if degree == "UG":
