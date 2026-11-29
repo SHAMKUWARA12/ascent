@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import {
   getRecommendations,
   getChoiceFilingPart1,
-  getChoiceFilingPart2, 
+  getRoundList,
   getAllNits
 } from '../services/api'
 
@@ -72,8 +72,9 @@ function NITCard({ nit, rank }) {
               }
             </p>
             <p className="text-xs text-blue-500 mt-2">
-              ⚠️ Scores shown are actual 2025 CCMT closing scores, not predictions.
-              A trained prediction model is planned for a future phase.
+              ⚠️ Scores shown are actual {nit.reference_year || ''} CCMT closing
+              scores, not predictions. Our back-test found last year's closing
+              score is the most reliable pre-counselling reference.
             </p>
               </div>
         </div>
@@ -90,10 +91,11 @@ function NITCard({ nit, rank }) {
       <div className="flex gap-4 mt-3 px-8">
         <div>
           {/* <p className="text-xs text-gray-400">Predicted Closing</p> */}
-          <p className="text-xs text-gray-400">2025 Closing Score (historical)</p>
+          <p className="text-xs text-gray-400">
+            {nit.reference_year || ''} Closing Score (historical)
+          </p>
           <p className="text-sm font-semibold text-gray-800">
-            {/* {nit.predicted_closing_score} */}
-            {nit.reference_closing_score}
+            {nit.reference_closing_score ?? nit.predicted_closing_score}
           </p>
         </div>
         <div>
@@ -247,14 +249,21 @@ function ChoiceFilingList({ token }) {
     }
   }
 
-  const fetchPart2 = async () => {
+  // Part 2 (special rounds) and Part 3 (national spot round) each have
+  // their own forecast. If the student holds a seat, only options ranked
+  // above it are kept.
+  const fetchRoundList = async (part, allocation) => {
     setLoading(true)
     setList(null)
     try {
-      const res = await getChoiceFilingPart2(
-        token,
-        currentAllocation || 'No seat'
-      )
+      const alloc = allocation ?? currentAllocation
+      let nit = ''
+      let branch = ''
+      if (alloc && alloc !== 'No seat' && alloc.includes('—')) {
+        nit = alloc.split('—')[0]?.trim() || ''
+        branch = alloc.split('—')[1]?.trim() || ''
+      }
+      const res = await getRoundList(token, part, nit, branch)
       setList(res.data)
     } catch (err) {
       console.error(err)
@@ -262,6 +271,8 @@ function ChoiceFilingList({ token }) {
       setLoading(false)
     }
   }
+  const fetchPart2 = () => fetchRoundList(2)
+  const fetchPart3 = () => fetchRoundList(3)
 
   const copyList = () => {
     if (!list) return
@@ -371,6 +382,12 @@ function ChoiceFilingList({ token }) {
               <span className="text-xs text-gray-400 ml-2">
                 {p.branch} · {p.category}
               </span>
+              {p.forecast_method && (
+                <span className="text-xs text-gray-400 ml-2">
+                  · forecast {Math.round(p.predicted_closing)}
+                  {' '}({Math.round(p.forecast_low)}–{Math.round(p.forecast_high)})
+                </span>
+              )}
             </div>
             <span className={`text-xs font-medium px-2 py-0.5 rounded-full flex-shrink-0 ${
               p.bucket === 'Safe'
@@ -384,6 +401,17 @@ function ChoiceFilingList({ token }) {
           </div>
         ))}
       </div>
+      {data.forecast_round && (
+        <p className="text-xs text-blue-600 mb-2">
+          Ranked with the {data.forecast_round} forecast.
+          {data.removed_no_seats > 0 &&
+            ` ${data.removed_no_seats} option(s) removed: no seats in this round last time.`}
+          {data.dropped_at_or_below_current > 0 &&
+            ` ${data.dropped_at_or_below_current} option(s) at or below your current seat were dropped.`}
+          {data.current_found === false &&
+            ' Your current seat was not found in this list, so nothing was dropped.'}
+        </p>
+      )}
       {data.why_this_order && (
         <p className="text-xs text-gray-400 leading-relaxed">
           {data.why_this_order}
@@ -497,12 +525,13 @@ function ChoiceFilingList({ token }) {
           </p>
 
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-xs text-amber-800">
-            <p className="font-medium mb-1">⚠️ Note on accuracy</p>
+            <p className="font-medium mb-1">How this list is built</p>
             <p>
-              Part 2 list uses the same scoring engine as Part 1
-              with dummy data. In Phase 2, real CCMT round results
-              and remaining seat matrix will generate a more
-              accurate Part 2 list.
+              Ranked with the Special Round 1 closing-score forecast
+              (this year's Round 1 × the usual drop once it is loaded,
+              otherwise last year's Special Round 1 score). Programmes
+              that had no seats in special rounds last time are removed.
+              If you hold a seat, only options ranked above it are kept.
             </p>
           </div>
 
@@ -687,11 +716,12 @@ function ChoiceFilingList({ token }) {
           </p>
 
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-xs text-amber-800">
-            <p className="font-medium mb-1">⚠️ Note on accuracy</p>
+            <p className="font-medium mb-1">How this list is built</p>
             <p>
-              Part 3 list uses the same scoring engine as Part 1
-              with dummy data. In Phase 2, real-time data will
-              generate a more accurate National Round list.
+              Ranked with the National Spot Round forecast. Only
+              programmes that had seats in this round last time are
+              listed. If you hold a seat, only options ranked above it
+              are kept.
             </p>
           </div>
 
@@ -785,7 +815,7 @@ function ChoiceFilingList({ token }) {
                   <button
                     onClick={() => {
                       setCurrentAllocation('No seat')
-                      fetchPart2()
+                      fetchPart3()
                     }}
                     disabled={loading}
                     className="bg-blue-900 text-white text-sm px-4 py-2.5 rounded-xl hover:bg-blue-800 disabled:opacity-50 font-medium"
@@ -808,7 +838,7 @@ function ChoiceFilingList({ token }) {
                     </p>
                   </div>
                   <button
-                    onClick={fetchPart2}
+                    onClick={fetchPart3}
                     disabled={
                       loading ||
                       !currentAllocation.includes('—') ||

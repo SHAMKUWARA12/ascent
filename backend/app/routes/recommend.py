@@ -6,6 +6,46 @@ from app.auth import decode_token
 router = APIRouter()
 
 
+async def get_closing_reference(db, institute_code: str,
+                                branch_code: str,
+                                category: str):
+    """
+    Returns dict: score, std_dev, years, year (the most recent year
+    used as the reference). Returns None when there is no data.
+    """
+    records = await db["ccmt_cutoffs"].find({
+        "institute_code": institute_code,
+        "branch_code":    branch_code,
+        "category":       category
+    }, {"_id": 0}).to_list(length=1000)
+
+    by_year = {}
+    for r in records:
+        score = r.get("min_score")
+        if score is None:
+            continue
+        year = r["year"]
+        if year not in by_year or score < by_year[year]:
+            by_year[year] = score
+
+    if not by_year:
+        return None
+
+    most_recent_year = max(by_year.keys())
+    reference_score  = by_year[most_recent_year]
+    scores  = list(by_year.values())
+    std_dev = (statistics.pstdev(scores)
+               if len(scores) > 1
+               else reference_score * 0.08)
+    std_dev = max(std_dev, 8.0)
+    return {
+        "score":   round(reference_score, 1),
+        "std_dev": round(std_dev, 1),
+        "years":   len(by_year),
+        "year":    most_recent_year,
+    }
+
+
 async def get_predicted_closing_score(db, institute_code: str,
                                       branch_code: str,
                                       category: str):
@@ -15,38 +55,12 @@ async def get_predicted_closing_score(db, institute_code: str,
     Phase 3 research confirmed this is the best available method
     for pre-counselling prediction (MAE=42, beats all ML models).
     """
-    records = await db["ccmt_cutoffs"].find({
-        "institute_code": institute_code,
-        "branch_code":    branch_code,
-        "category":       category
-    }, {"_id": 0}).to_list(length=1000)
-
-    if not records:
+    ref = await get_closing_reference(
+        db, institute_code, branch_code, category
+    )
+    if ref is None:
         return None, None, 0
-
-    by_year = {}
-    for r in records:
-        year  = r["year"]
-        score = r["min_score"]
-        if score is None:
-            continue
-        if year not in by_year or score < by_year[year]:
-            by_year[year] = score
-
-    if not by_year:
-        return None, None, 0
-
-    most_recent_year = max(by_year.keys())
-    reference_score  = by_year[most_recent_year]
-    years_available  = len(by_year)
-
-    scores  = list(by_year.values())
-    std_dev = (statistics.pstdev(scores)
-               if len(scores) > 1
-               else reference_score * 0.08)
-    std_dev = max(std_dev, 8.0)
-
-    return round(reference_score, 1), round(std_dev, 1), years_available
+    return ref["score"], ref["std_dev"], ref["years"]
 
 
 def probability_from_zscore(gate_score: float,
@@ -110,11 +124,17 @@ async def score_nit_programme(db, nit, programme, student,
         years_available   = len(
             round_table["cells"].get((nit_code, branch, cat_key), {})
         )
+        reference_year = round_fc["basis_year"]
     else:
-        predicted_closing, std_dev, years_available = \
-            await get_predicted_closing_score(
-                db, nit_code, branch, cat_key
-            )
+        ref = await get_closing_reference(
+            db, nit_code, branch, cat_key
+        )
+        if ref is None:
+            return None
+        predicted_closing = ref["score"]
+        std_dev           = ref["std_dev"]
+        years_available   = ref["years"]
+        reference_year    = ref["year"]
 
     if predicted_closing is None:
         return None
@@ -240,6 +260,8 @@ async def score_nit_programme(db, nit, programme, student,
         "nirf_rank_display":       nit.get("nirf_rank_display"),
         "nirf_rank_exact":         nit.get("nirf_rank_exact"),
         "predicted_closing_score": predicted_closing,
+        "reference_closing_score": predicted_closing,
+        "reference_year":          reference_year,
         "score_volatility":        std_dev,
         "years_of_data":           years_available,
         "forecast_method":         round_fc["method"] if round_fc else None,

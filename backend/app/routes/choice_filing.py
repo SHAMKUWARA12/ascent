@@ -121,7 +121,12 @@ async def get_choice_filing_part1(token: str):
 
 
 @router.get("/choice-filing/round-list")
-async def get_round_list(token: str, part: int = 1):
+async def get_round_list(
+    token: str,
+    part: int = 1,
+    current_nit: str = "",
+    current_branch: str = ""
+):
     """
     One endpoint for all three parts.
     Part 1: regular rounds, ranked with last year's closing score.
@@ -157,6 +162,26 @@ async def get_round_list(token: str, part: int = 1):
 
     preferences = generate_preference_list(scored)
 
+    # Student already holds a seat: keep only options ranked ABOVE it.
+    # Anything at or below the current seat can never be an upgrade.
+    current_pref_no = None
+    dropped_below   = 0
+    if current_nit and current_branch:
+        for p in preferences:
+            if (p["nit_name"].lower() == current_nit.strip().lower()
+                    and p["branch"].upper() ==
+                    current_branch.strip().upper()):
+                current_pref_no = p["preference_no"]
+                break
+        if current_pref_no:
+            kept          = [p for p in preferences
+                             if p["preference_no"] < current_pref_no]
+            dropped_below = len(preferences) - len(kept)
+            preferences   = [
+                {**p, "preference_no": i}
+                for i, p in enumerate(kept, 1)
+            ]
+
     titles = {
         1: "Part 1 — Regular Rounds (R1, R2, R3)",
         2: "Part 2 — Special Rounds (SR1, SR2)",
@@ -179,6 +204,8 @@ async def get_round_list(token: str, part: int = 1):
         "description":     notes[part],
         "forecast_round":  round_name,
         "removed_no_seats": removed,
+        "current_found":    current_pref_no is not None,
+        "dropped_at_or_below_current": dropped_below,
         "total":           len(preferences),
         "preferences":     preferences,
     }

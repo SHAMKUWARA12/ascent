@@ -45,8 +45,13 @@ export const getChoiceFilingPart1 = (token) =>
   API.get(`/choice-filing/part1?token=${token}`)
 
 // One endpoint for all three parts (1 regular, 2 special, 3 national spot)
-export const getRoundList = (token, part) =>
-  API.get(`/choice-filing/round-list?token=${encodeURIComponent(token)}&part=${part}`)
+export const getRoundList = (
+  token, part, currentNIT = '', currentBranch = ''
+) =>
+  API.get(
+    `/choice-filing/round-list?token=${encodeURIComponent(token)}&part=${part}` +
+    `&current_nit=${encodeURIComponent(currentNIT)}&current_branch=${encodeURIComponent(currentBranch)}`
+  )
 
 export const getChoiceFilingPart2 = (token, currentAllocation) =>
   API.post(
