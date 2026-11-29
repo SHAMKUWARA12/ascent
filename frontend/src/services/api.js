@@ -44,6 +44,10 @@ export const getRecommendations = (token) =>
 export const getChoiceFilingPart1 = (token) =>
   API.get(`/choice-filing/part1?token=${token}`)
 
+// One endpoint for all three parts (1 regular, 2 special, 3 national spot)
+export const getRoundList = (token, part) =>
+  API.get(`/choice-filing/round-list?token=${encodeURIComponent(token)}&part=${part}`)
+
 export const getChoiceFilingPart2 = (token, currentAllocation) =>
   API.post(
     `/choice-filing/part2?token=${encodeURIComponent(token)}&current_allocation=${encodeURIComponent(currentAllocation)}`
@@ -51,10 +55,10 @@ export const getChoiceFilingPart2 = (token, currentAllocation) =>
 
 // ---------- Advisor ----------
 export const getAdvisor = (
-  token, currentNIT, currentBranch, targetNIT, targetBranch
+  token, currentNIT, currentBranch, targetNIT, targetBranch, roundNo = 0
 ) =>
   API.post(
-    `/advisor?token=${encodeURIComponent(token)}&current_nit=${encodeURIComponent(currentNIT)}&current_branch=${encodeURIComponent(currentBranch)}&target_nit=${encodeURIComponent(targetNIT)}&target_branch=${encodeURIComponent(targetBranch)}`
+    `/advisor?token=${encodeURIComponent(token)}&current_nit=${encodeURIComponent(currentNIT)}&current_branch=${encodeURIComponent(currentBranch)}&target_nit=${encodeURIComponent(targetNIT)}&target_branch=${encodeURIComponent(targetBranch)}&round_no=${roundNo}`
   )
 
 // ---------- Update Profile ----------

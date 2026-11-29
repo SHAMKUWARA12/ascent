@@ -73,7 +73,14 @@ def probability_from_zscore(gate_score: float,
 
 
 async def score_nit_programme(db, nit, programme, student,
-                               sentiment_lookup=None):
+                               sentiment_lookup=None,
+                               round_name=None, round_table=None):
+    """
+    round_name / round_table are used ONLY by the Part 2 and Part 3
+    choice lists (special rounds). The normal recommendation and the
+    Part 1 list call this without them, so Factor 1 is unchanged
+    (last year's closing score).
+    """
 
     gate_score = student.get("gate_score", 0)
     category   = student.get("category", "UR").upper()
@@ -89,10 +96,25 @@ async def score_nit_programme(db, nit, programme, student,
     prog_id  = programme.get("program_id", "")
     branch   = programme.get("short_name", "")
 
-    predicted_closing, std_dev, years_available = \
-        await get_predicted_closing_score(
-            db, nit_code, branch, cat_key
+    round_fc = None
+    if round_name and round_table is not None:
+        from app.round_forecast import forecast
+        round_fc = forecast(
+            round_table, nit_code, branch, cat_key, round_name
         )
+        # No seats in this round last time -> programme is not offered
+        if round_fc is None or not round_fc["offered_before"]:
+            return None
+        predicted_closing = round_fc["predicted"]
+        std_dev           = round_fc["sd"]
+        years_available   = len(
+            round_table["cells"].get((nit_code, branch, cat_key), {})
+        )
+    else:
+        predicted_closing, std_dev, years_available = \
+            await get_predicted_closing_score(
+                db, nit_code, branch, cat_key
+            )
 
     if predicted_closing is None:
         return None
@@ -220,6 +242,11 @@ async def score_nit_programme(db, nit, programme, student,
         "predicted_closing_score": predicted_closing,
         "score_volatility":        std_dev,
         "years_of_data":           years_available,
+        "forecast_method":         round_fc["method"] if round_fc else None,
+        "forecast_low":            round_fc["low"] if round_fc else None,
+        "forecast_high":           round_fc["high"] if round_fc else None,
+        "forecast_basis_year":     (round_fc["basis_year"]
+                                    if round_fc else None),
         "your_score":              gate_score,
         "category":                cat_key,
         "admission_probability":   probability,

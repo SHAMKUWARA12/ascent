@@ -4,9 +4,24 @@ from app.auth import decode_token
 
 router = APIRouter()
 
+# Part -> round whose forecast drives that list.
+# Part 1 keeps Factor 1 as is (last year's closing score).
+# Part 2 is filed before Special Round 1, Part 3 before the National
+# Spot Round, so each list is ranked with that round's forecast.
+PART_ROUND = {
+    1: None,
+    2: "Special Round 1",
+    3: "National Spot Round",
+}
+# Round the student was allotted in (1-6) -> list used for that round
+ROUND_PART = {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 3}
 
-async def get_scored_nits(student, db):
+
+async def get_scored_nits(student, db, round_name=None):
     from app.routes.recommend import score_nit_programme
+    from app.round_forecast import load_table
+
+    round_table = await load_table(db) if round_name else None
 
     nits = await db["nits"].find(
         {}, {"_id": 0}
@@ -24,7 +39,8 @@ async def get_scored_nits(student, db):
     for nit in nits:
         for programme in nit.get("mtech_programs", []):
             result = await score_nit_programme(
-                db, nit, programme, student, sentiment_lookup
+                db, nit, programme, student, sentiment_lookup,
+                round_name=round_name, round_table=round_table
             )
             if result:
                 scored.append(result)
@@ -59,6 +75,9 @@ def generate_preference_list(scored: list) -> list:
             "nirf_rank":         nit.get("nirf_rank"),
             "nirf_display":      nirf_display,
             "predicted_closing": nit.get("predicted_closing_score"),
+            "forecast_method":   nit.get("forecast_method"),
+            "forecast_low":      nit.get("forecast_low"),
+            "forecast_high":     nit.get("forecast_high"),
         })
 
     return preferences
@@ -98,6 +117,70 @@ async def get_choice_filing_part1(token: str):
         ),
         "total":       len(preferences),
         "preferences": preferences
+    }
+
+
+@router.get("/choice-filing/round-list")
+async def get_round_list(token: str, part: int = 1):
+    """
+    One endpoint for all three parts.
+    Part 1: regular rounds, ranked with last year's closing score.
+    Part 2: Special Rounds, ranked with the Special Round 1 forecast;
+            programmes with no seats in special rounds last time are
+            removed (a seat that never opened cannot be allotted).
+    Part 3: National Spot Round, same idea with the NSR forecast.
+    """
+    if part not in PART_ROUND:
+        raise HTTPException(status_code=400, detail="part must be 1, 2 or 3")
+
+    db = get_db()
+    payload = decode_token(token)
+    email   = payload.get("sub")
+
+    student = await db["students"].find_one(
+        {"email": email}, {"_id": 0, "password": 0}
+    )
+    if not student:
+        raise HTTPException(status_code=404, detail="Student not found")
+    if not student.get("profile_complete"):
+        raise HTTPException(
+            status_code=400,
+            detail="Please complete your profile first"
+        )
+
+    round_name = PART_ROUND[part]
+    scored     = await get_scored_nits(student, db, round_name)
+    removed    = 0
+    if round_name:
+        all_scored = await get_scored_nits(student, db, None)
+        removed    = max(len(all_scored) - len(scored), 0)
+
+    preferences = generate_preference_list(scored)
+
+    titles = {
+        1: "Part 1 — Regular Rounds (R1, R2, R3)",
+        2: "Part 2 — Special Rounds (SR1, SR2)",
+        3: "Part 3 — National Spot Round",
+    }
+    notes = {
+        1: ("Submit before Round 1. The same list is valid for all "
+            "three regular rounds. Ambitious choices come first because "
+            "CCMT allots your highest eligible preference."),
+        2: ("Ranked with the Special Round 1 closing-score forecast. "
+            "Only programmes that had seats in special rounds last time "
+            "are listed."),
+        3: ("Ranked with the National Spot Round forecast. Only "
+            "programmes that had seats in this round last time are "
+            "listed."),
+    }
+    return {
+        "part":            titles[part],
+        "part_number":     part,
+        "description":     notes[part],
+        "forecast_round":  round_name,
+        "removed_no_seats": removed,
+        "total":           len(preferences),
+        "preferences":     preferences,
     }
 
 
@@ -167,8 +250,14 @@ async def advisor(
     current_nit: str    = "",
     current_branch: str = "",
     target_nit: str     = "",
-    target_branch: str  = "Any"
+    target_branch: str  = "Any",
+    round_no: int       = 0
 ):
+    """
+    round_no: the round (1-6) in which the student holds the current
+    allotment. The target is judged for the NEXT round. round_no=0
+    keeps the old behaviour (last year's closing score).
+    """
     db = get_db()
 
     payload = decode_token(token)
@@ -187,6 +276,11 @@ async def advisor(
             status_code=400,
             detail="Please provide current NIT, branch, and target NIT"
         )
+
+    # The frontend sends "Any branch"; treat every spelling the same.
+    if (target_branch or "").strip().lower() in ("", "any", "any branch"):
+        target_branch = "Any"
+    is_any_branch = target_branch == "Any"
 
     nits = await db["nits"].find(
         {}, {"_id": 0}
@@ -253,9 +347,7 @@ async def advisor(
 
     current_pref_idx = pref_index(current_branch)
     target_pref_idx  = (
-        pref_index(target_branch)
-        if target_branch and target_branch.lower() != "any"
-        else 999
+        pref_index(target_branch) if not is_any_branch else 999
     )
 
     same_nit    = (current_nit.strip().lower() ==
@@ -268,6 +360,10 @@ async def advisor(
         get_predicted_closing_score,
         probability_from_zscore
     )
+    from app.round_forecast import (
+        ROUND_ORDER, load_table,
+        forecast as round_forecast
+    )
 
     cat_map = {
         "UR": "UR", "GENERAL": "UR",
@@ -279,25 +375,78 @@ async def advisor(
     )
     gate_score = student.get("gate_score", 0)
 
-    target_branch_for_calc = (
-        target_branch
-        if target_branch and target_branch.lower() != "any"
-        else current_branch
-    )
     target_nit_code = target_nit_doc.get("nit_code", "")
 
-    predicted, std_dev, years = await get_predicted_closing_score(
-        db, target_nit_code, target_branch_for_calc, cat_key
-    )
+    next_round  = ROUND_ORDER[round_no] if 1 <= round_no < 6 else None
+    final_round = (round_no == 6)
 
-    probability = (
-        probability_from_zscore(gate_score, predicted, std_dev)
-        if predicted is not None else 50
-    )
+    forecast_info = None
+    predicted, std_dev, years = None, None, 0
+    probability = None
 
-    # Also get preference list so we can find current
-    # allocation's position in the student's list
-    scored      = await get_scored_nits(student, db)
+    if next_round:
+        # Round-aware: judge the target for the NEXT round
+        table = await load_table(db)
+        if is_any_branch:
+            cand = [
+                p.get("short_name")
+                for p in target_nit_doc.get("mtech_programs", [])
+                if p.get("short_name")
+            ]
+        else:
+            cand = [target_branch.strip().upper()]
+
+        best = None
+        for br in cand:
+            fc = round_forecast(
+                table, target_nit_code, br, cat_key, next_round
+            )
+            if not fc:
+                continue
+            prob = probability_from_zscore(
+                gate_score, fc["predicted"], fc["sd"]
+            )
+            rank = (fc["offered_before"], prob)
+            if best is None or rank > best[0]:
+                best = (rank, br, fc, prob)
+
+        if best:
+            _, used_branch, fc, probability = best
+            predicted, std_dev = fc["predicted"], fc["sd"]
+            years = len(table["cells"].get(
+                (target_nit_code, used_branch, cat_key), {}
+            ))
+            forecast_info = {
+                "round":  next_round,
+                "branch": used_branch,
+                **fc,
+            }
+    else:
+        # Legacy behaviour: last year's closing score
+        target_branch_for_calc = (
+            current_branch if is_any_branch else target_branch
+        )
+        predicted, std_dev, years = await get_predicted_closing_score(
+            db, target_nit_code, target_branch_for_calc, cat_key
+        )
+        probability = (
+            probability_from_zscore(gate_score, predicted, std_dev)
+            if predicted is not None else 50
+        )
+
+    if probability is None:
+        prob_text = "No cutoff history for this target, so no probability."
+    elif next_round:
+        prob_text = (
+            f"Probability of getting the target in {next_round}: "
+            f"{probability}%."
+        )
+    else:
+        prob_text = f"Probability of getting target: {probability}%."
+
+    # Preference list the student filed for the round they hold a seat in
+    list_round = PART_ROUND.get(ROUND_PART.get(round_no, 1))
+    scored      = await get_scored_nits(student, db, list_round)
     preferences = generate_preference_list(scored)
 
     # Find what preference number matches current allocation
@@ -308,9 +457,11 @@ async def advisor(
                 and p["branch"].upper() == current_branch.strip().upper()):
             current_pref_no = p["preference_no"]
         if (p["nit_name"].lower() == target_nit.strip().lower()
-                and p["branch"].upper() ==
-                target_branch.strip().upper()):
-            target_pref_no = p["preference_no"]
+                and (is_any_branch or p["branch"].upper() ==
+                     target_branch.strip().upper())):
+            # for "Any branch" keep the best (lowest) preference number
+            if target_pref_no is None:
+                target_pref_no = p["preference_no"]
 
     # Preferences BETTER than current allocation
     # (lower preference number = higher priority = better)
@@ -320,6 +471,27 @@ async def advisor(
             p for p in preferences
             if p["preference_no"] < current_pref_no
         ]
+
+    # ── LAST ROUND ──────────────────────────────────────────
+    if final_round:
+        return {
+            "recommendation":       "FREEZE",
+            "risk_level":           "NONE",
+            "reason":               (
+                "The National Spot Round is the last round, so there "
+                "is no later round to float or slide into. FREEZE to "
+                "confirm this seat."
+            ),
+            "current_nirf_display": current_nirf_display,
+            "target_nirf_display":  target_nirf_display,
+            "probability":          None,
+            "current_pref_no":      current_pref_no,
+            "target_pref_no":       target_pref_no,
+            "better_preferences":   better_preferences,
+            "next_round":           None,
+            "forecast":             None,
+            "all_options":          _all_options_explanation()
+        }
 
     # ── SAME SEAT ───────────────────────────────────────────
     if same_nit and same_branch:
@@ -337,6 +509,8 @@ async def advisor(
             "current_pref_no":      current_pref_no,
             "target_pref_no":       target_pref_no,
             "better_preferences":   better_preferences,
+            "next_round":           next_round,
+            "forecast":             forecast_info,
             "all_options":          _all_options_explanation()
         }
 
@@ -350,7 +524,7 @@ async def advisor(
                 f"SLIDE is completely safe — if {target_branch} "
                 f"cutoff is too high you automatically keep "
                 f"{current_branch}. "
-                f"Probability of getting {target_branch}: {probability}%."
+                f"{prob_text}"
             )
         else:
             recommendation = "FREEZE"
@@ -378,6 +552,8 @@ async def advisor(
             "current_pref_no":      current_pref_no,
             "target_pref_no":       target_pref_no,
             "better_preferences":   better_preferences,
+            "next_round":           next_round,
+            "forecast":             forecast_info,
             "all_options":          _all_options_explanation()
         }
 
@@ -408,7 +584,7 @@ async def advisor(
             f"FLOAT is completely safe — if you don't get "
             f"{target_nit} you automatically keep "
             f"{current_nit} — {current_branch}. "
-            f"Probability of getting target: {probability}%."
+            f"{prob_text}"
         )
     else:
         recommendation = "FREEZE"
@@ -440,6 +616,8 @@ async def advisor(
         "current_pref_no":      current_pref_no,
         "target_pref_no":       target_pref_no,
         "better_preferences":   better_preferences,
+        "next_round":           next_round,
+        "forecast":             forecast_info,
         "all_options":          _all_options_explanation()
     }
 

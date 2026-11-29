@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { getAdvisor, getChoiceFilingPart1, getChoiceFilingPart2, getAllNits } from '../services/api'
+import { getAdvisor, getRoundList, getAllNits } from '../services/api'
 
 const ROUND_OPTIONS = [
   { value: '1', label: 'Round 1 (R1) — Regular', part: 1 },
@@ -29,6 +29,7 @@ export default function Advisor() {
   // Preference list for selected round
   const [prefList,        setPrefList]         = useState([])
   const [prefListLoading, setPrefListLoading]  = useState(false)
+  const [listMeta,        setListMeta]         = useState(null)
 
   // Current allocation
   const [currentNIT,    setCurrentNIT]    = useState('')
@@ -94,18 +95,17 @@ export default function Advisor() {
     const part = roundObj.part
     setPartNumber(part)
 
-    // Fetch the preference list for this part
+    // Fetch the list for this part. Part 2 and Part 3 are built with
+    // their own round forecast and only keep programmes that had
+    // seats in those rounds last time.
     setPrefListLoading(true)
     try {
-      let res
-      if (part === 1) {
-        res = await getChoiceFilingPart1(token)
-      } else {
-        // Part 2 and 3 use same list for now
-        // Future: differentiate logic per part
-        res = await getChoiceFilingPart1(token)
-      }
+      const res = await getRoundList(token, part)
       setPrefList(res.data.preferences || [])
+      setListMeta({
+        removed: res.data.removed_no_seats || 0,
+        forecastRound: res.data.forecast_round || null,
+      })
       setStep(2)
     } catch (err) {
       setError('Could not load preference list. Please complete your profile first.')
@@ -113,6 +113,17 @@ export default function Advisor() {
       setPrefListLoading(false)
     }
   }
+
+  // Current-allotment dropdowns only offer what is in this round's list
+  const listNITs = [...new Set(prefList.map(p => p.nit_name))].sort()
+  const currentNITOptions = listNITs.length > 0 ? listNITs : nitList
+  const currentBranchOptions = currentNIT && prefList.length > 0
+    ? [...new Set(
+        prefList
+          .filter(p => p.nit_name.toLowerCase() === currentNIT.toLowerCase())
+          .map(p => p.branch)
+      )].sort()
+    : branchOptions.map(b => b.code)
 
   // ── Step 2: Current NIT selected ──────────────────────
   const handleCurrentNITChange = (nit) => {
@@ -212,7 +223,7 @@ export default function Advisor() {
     try {
       const res = await getAdvisor(
         token, currentNIT, currentBranch,
-        targetNIT, targetBranch
+        targetNIT, targetBranch, Number(selectedRound)
       )
       setResult(res.data)
     } catch (err) {
@@ -289,9 +300,11 @@ export default function Advisor() {
             Step 1 — Which round did you receive this allotment in?
           </p>
           <p className="text-xs text-gray-400 mb-3">
-            Rounds 1-3 use your Part 1 list.
-            Special Rounds 1-2 use your Part 2 list.
-            National Spot Round uses your Part 3 list.
+            Rounds 1-3 use your Part 1 list (ranked on last year's
+            closing scores). Special Rounds use a Part 2 list and the
+            National Spot Round a Part 3 list. Each is ranked with that
+            round's own forecast and keeps only programmes that had
+            seats in that round last time.
           </p>
           <select
             value={selectedRound}
@@ -318,6 +331,12 @@ export default function Advisor() {
                 ✓ Using your {partLabel} preference list
                 ({prefList.length} options)
               </p>
+              {listMeta && listMeta.removed > 0 && (
+                <p className="text-xs text-blue-600 mt-1">
+                  {listMeta.removed} option(s) removed: no seats in this
+                  round last time.
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -335,7 +354,7 @@ export default function Advisor() {
                 className="flex-1 border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-400"
               >
                 <option value="">Select NIT</option>
-                {nitList.map(n => (
+                {currentNITOptions.map(n => (
                   <option key={n} value={n}>{n}</option>
                 ))}
               </select>
@@ -346,9 +365,9 @@ export default function Advisor() {
                 className="flex-1 border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-400 disabled:opacity-40"
               >
                 <option value="">Select Branch</option>
-                {branchOptions.map(b => (
-                  <option key={b.code} value={b.code}>
-                    {b.code}
+                {currentBranchOptions.map(code => (
+                  <option key={code} value={code}>
+                    {code}
                   </option>
                 ))}
               </select>
@@ -509,11 +528,53 @@ export default function Advisor() {
                 <div className="bg-white bg-opacity-60 rounded-xl p-3">
                   <p className="text-xs opacity-50 mb-1">Probability</p>
                   <p className="font-bold text-lg">
-                    {result.probability}%
+                    {result.probability === null ||
+                     result.probability === undefined
+                      ? '—'
+                      : `${result.probability}%`}
                   </p>
+                  {result.next_round && (
+                    <p className="text-xs opacity-50">
+                      in {result.next_round}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
+
+            {/* Closing-score forecast for the next round */}
+            {result.forecast && (
+              <div className="bg-white rounded-2xl border border-gray-100 p-4 mb-4">
+                <p className="text-sm font-semibold text-gray-800 mb-1">
+                  Forecast closing score — {result.forecast.round}
+                </p>
+                <p className="text-xs text-gray-400 mb-3">
+                  {result.forecast.branch} at {result.target_nit || targetNIT} ·
+                  your GATE score is compared with this range.
+                </p>
+                <div className="grid grid-cols-3 gap-3 text-center mb-3">
+                  <div className="bg-gray-50 rounded-xl p-3">
+                    <p className="text-xs text-gray-400 mb-1">Low (80%)</p>
+                    <p className="font-semibold text-sm">{Math.round(result.forecast.low)}</p>
+                  </div>
+                  <div className="bg-blue-50 rounded-xl p-3">
+                    <p className="text-xs text-blue-500 mb-1">Expected</p>
+                    <p className="font-bold text-lg text-blue-900">{Math.round(result.forecast.predicted)}</p>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-3">
+                    <p className="text-xs text-gray-400 mb-1">High (80%)</p>
+                    <p className="font-semibold text-sm">{Math.round(result.forecast.high)}</p>
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500">
+                  {result.forecast.method === 'live'
+                    ? `Based on this year's Round 1 closing score × the usual drop to ${result.forecast.round} (typical error about 15-30 marks).`
+                    : result.forecast.method === 'history'
+                    ? `Based on ${result.forecast.basis_year} ${result.forecast.round} closing score. This year's Round 1 data is not loaded yet (typical error about 30-40 marks).`
+                    : `Estimated from ${result.forecast.basis_year} Round 1 × the usual round drop. This programme had no seats in ${result.forecast.round} then, so treat it with caution.`}
+                </p>
+              </div>
+            )}
 
             {/* Better preferences button */}
             {result.better_preferences?.length > 0 && (
