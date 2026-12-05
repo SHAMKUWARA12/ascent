@@ -12,6 +12,14 @@ async def get_closing_reference(db, institute_code: str,
     """
     Returns dict: score, std_dev, years, year (the most recent year
     used as the reference). Returns None when there is no data.
+
+    Reference = the most recent year's ROUND 1 closing score (lowest
+    min score over all Round 1 rows of that programme + category).
+    Round 1 is the stable, comparable point of each year; later and
+    special rounds close 5-20% lower and made probabilities too high.
+    std_dev = spread of the yearly Round 1 scores.
+    Falls back to the all-round minimum only when a programme has no
+    Round 1 row in any year.
     """
     records = await db["ccmt_cutoffs"].find({
         "institute_code": institute_code,
@@ -19,14 +27,22 @@ async def get_closing_reference(db, institute_code: str,
         "category":       category
     }, {"_id": 0}).to_list(length=1000)
 
-    by_year = {}
-    for r in records:
-        score = r.get("min_score")
-        if score is None:
-            continue
-        year = r["year"]
-        if year not in by_year or score < by_year[year]:
-            by_year[year] = score
+    def yearly_min(rows):
+        out = {}
+        for r in rows:
+            score = r.get("min_score")
+            if score is None:
+                continue
+            year = r["year"]
+            if year not in out or score < out[year]:
+                out[year] = score
+        return out
+
+    by_year = yearly_min(
+        [r for r in records if r.get("round") == "Round 1"]
+    )
+    if not by_year:
+        by_year = yearly_min(records)
 
     if not by_year:
         return None
@@ -84,6 +100,41 @@ def probability_from_zscore(gate_score: float,
         return 12
     else:
         return 5
+
+
+# Programmes whose newest closing-score data is this many years behind
+# the latest year are left out (they probably no longer run).
+STALE_YEARS = 2
+
+
+async def get_latest_year(db):
+    doc = await db["ccmt_cutoffs"].find_one(
+        {}, {"_id": 0, "year": 1}, sort=[("year", -1)]
+    )
+    return doc["year"] if doc else None
+
+
+def is_stale(result: dict, latest_year) -> bool:
+    ry = result.get("reference_year")
+    return bool(latest_year and ry is not None
+                and ry < latest_year - (STALE_YEARS - 1))
+
+
+def quality_score(n: dict) -> float:
+    """
+    Institute quality for ORDERING a list: NIRF + sentiment + branch
+    priority factors. Probability, location and home bonus are left out
+    so a safe or home-state NIT does not jump above a better institute.
+    The 5-factor total itself is not changed.
+    """
+    b = n["score_breakdown"]
+    return (b["nirf_factor"] + b["sentiment_factor"]
+            + b["branch_factor"])
+
+
+def quality_key(n: dict):
+    return (-quality_score(n), n.get("nirf_rank_sort") or 31,
+            n.get("nit_name") or "", n.get("branch") or "")
 
 
 async def score_nit_programme(db, nit, programme, student,
@@ -213,6 +264,32 @@ async def score_nit_programme(db, nit, programme, student,
     home_nit   = student.get("home_state_nit", "")
     home_bonus = 5 if nit.get("name") == home_nit else 0
 
+    # ── COST vs BUDGET (informational, NOT a scoring factor) ──
+    # Annual cost = approx annual fee for the student's category
+    # + hostel (2 semesters) when the student needs a hostel.
+    # Excludes mess, one-time fees and deposits (see NIT fee note).
+    annual_cost   = None
+    within_budget = None
+    budget_gap    = None
+    fee = nit.get("fee_structure") or {}
+    base_fee = (
+        fee.get("annual_approx_sc_st")
+        if cat_key in ("SC", "ST")
+        else fee.get("annual_approx_general_obc_ews")
+    )
+    if base_fee:
+        annual_cost = base_fee
+        if student.get("hostel_needed", True):
+            annual_cost += 2 * (
+                nit.get("hostel_per_semester")
+                or fee.get("hostel_per_semester")
+                or 0
+            )
+        budget = student.get("fee_budget")
+        if budget:
+            within_budget = annual_cost <= budget
+            budget_gap    = max(annual_cost - budget, 0)
+
     # ── 5-FACTOR TOTAL ────────────────────────────────────
     total_5_factor = (
         factor1 + factor2 + factor3 +
@@ -269,6 +346,9 @@ async def score_nit_programme(db, nit, programme, student,
         "forecast_high":           round_fc["high"] if round_fc else None,
         "forecast_basis_year":     (round_fc["basis_year"]
                                     if round_fc else None),
+        "annual_cost":             annual_cost,
+        "within_budget":           within_budget,
+        "budget_gap":              budget_gap,
         "your_score":              gate_score,
         "category":                cat_key,
         "admission_probability":   probability,
@@ -326,16 +406,21 @@ async def get_recommendations(token: str):
         {}, {"_id": 0}
     ).to_list(length=100)
 
+    latest_year = await get_latest_year(db)
+
     scored = []
     for nit in nits:
         for programme in nit.get("mtech_programs", []):
             result = await score_nit_programme(
                 db, nit, programme, student, sentiment_lookup
             )
-            if result:
+            if result and not is_stale(result, latest_year):
                 scored.append(result)
 
     scored.sort(key=lambda x: x["total_score"], reverse=True)
+
+    # One list, best institute first. Bucket stays on every row.
+    ranked = sorted(scored, key=quality_key)
 
     safe      = [n for n in scored if n["bucket"] == "Safe"]
     target    = [n for n in scored if n["bucket"] == "Target"]
@@ -355,6 +440,7 @@ async def get_recommendations(token: str):
             ) and student.get("cv_confirmed", False),
         },
         "total_eligible": len(scored),
+        "ranked":         ranked,
         "safe":           safe,
         "target":         target,
         "ambitious":      ambitious

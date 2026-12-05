@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from app.database import get_db
 from app.auth import decode_token
+from app.routes.recommend import quality_key
 
 router = APIRouter()
 
@@ -18,7 +19,9 @@ ROUND_PART = {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 3}
 
 
 async def get_scored_nits(student, db, round_name=None):
-    from app.routes.recommend import score_nit_programme
+    from app.routes.recommend import (
+        score_nit_programme, get_latest_year, is_stale
+    )
     from app.round_forecast import load_table
 
     round_table = await load_table(db) if round_name else None
@@ -35,6 +38,8 @@ async def get_scored_nits(student, db, round_name=None):
         for doc in sentiment_docs
     }
 
+    latest_year = await get_latest_year(db)
+
     scored = []
     for nit in nits:
         for programme in nit.get("mtech_programs", []):
@@ -42,19 +47,72 @@ async def get_scored_nits(student, db, round_name=None):
                 db, nit, programme, student, sentiment_lookup,
                 round_name=round_name, round_table=round_table
             )
-            if result:
+            # Skip programmes whose newest data is 2+ years old.
+            if result and not is_stale(result, latest_year):
                 scored.append(result)
 
     scored.sort(key=lambda x: x["total_score"], reverse=True)
     return scored
 
 
-def generate_preference_list(scored: list) -> list:
-    ambitious = [n for n in scored if n["bucket"] == "Ambitious"]
-    target    = [n for n in scored if n["bucket"] == "Target"]
-    safe      = [n for n in scored if n["bucket"] == "Safe"]
+# Risk appetite = how many low-probability (Ambitious) entries may
+# appear in the list. It does not change any probability or any of
+# the 5 factors. CCMT allots the highest eligible preference, so extra
+# Ambitious entries cost nothing; the cap only keeps the list focused
+# for students who prefer to play safe. When capped, the most
+# desirable Ambitious entries are kept.
+AMBITIOUS_CAP = {"Safe": 3, "Moderate": 8, "Ambitious": None}
+MIN_SAFE_OPTIONS = 3
 
-    ordered = ambitious + target + safe
+
+def list_warnings(preferences: list, check_safe: bool = True) -> list:
+    """
+    Plain-language checks on a generated list. check_safe is False when
+    the student already holds a seat (a list with no Safe options is then
+    fine, because the current seat is the safety net).
+    """
+    warnings = []
+    safe_n = sum(1 for p in preferences if p["bucket"] == "Safe")
+    if check_safe and safe_n < MIN_SAFE_OPTIONS:
+        warnings.append(
+            f"Only {safe_n} Safe option(s) in this list. If none of the "
+            "higher choices is allotted you may end up with no seat. "
+            "Consider adding safer NITs or branches."
+        )
+    over = sum(1 for p in preferences if p.get("within_budget") is False)
+    if over:
+        warnings.append(
+            f"{over} option(s) are above your yearly fee budget "
+            "(approx fee + hostel). They stay in the list but are marked."
+        )
+    return warnings
+
+
+def generate_preference_list(scored: list, student=None) -> list:
+    """
+    One list, best institute first (quality_key: NIRF + sentiment +
+    branch priority). CCMT allots the highest-ranked option the student
+    qualifies for, so a better seat must never sit below a weaker one.
+    Probability only sets the Safe / Target / Ambitious label and the
+    risk-appetite cap; it does not change the order.
+    """
+    cap = None
+    if student is not None:
+        cap = AMBITIOUS_CAP.get(student.get("risk_appetite", "Moderate"))
+
+    items = sorted(scored, key=quality_key)
+    if cap is not None:
+        kept_amb = 0
+        capped   = []
+        for n in items:
+            if n["bucket"] == "Ambitious":
+                if kept_amb >= cap:
+                    continue
+                kept_amb += 1
+            capped.append(n)
+        items = capped
+
+    ordered = items
 
     preferences = []
     for i, nit in enumerate(ordered, 1):
@@ -75,6 +133,9 @@ def generate_preference_list(scored: list) -> list:
             "nirf_rank":         nit.get("nirf_rank"),
             "nirf_display":      nirf_display,
             "predicted_closing": nit.get("predicted_closing_score"),
+            "annual_cost":       nit.get("annual_cost"),
+            "within_budget":     nit.get("within_budget"),
+            "budget_gap":        nit.get("budget_gap"),
             "forecast_method":   nit.get("forecast_method"),
             "forecast_low":      nit.get("forecast_low"),
             "forecast_high":     nit.get("forecast_high"),
@@ -104,16 +165,19 @@ async def get_choice_filing_part1(token: str):
         )
 
     scored      = await get_scored_nits(student, db)
-    preferences = generate_preference_list(scored)
+    preferences = generate_preference_list(scored, student)
 
     return {
         "part":        "Part 1 — Regular Rounds (R1, R2, R3)",
+        "important_note": " ".join(list_warnings(preferences)) or None,
         "description": (
             "Submit this list on the CCMT portal before "
             "Round 1 opens. The same list is valid for all "
-            "three regular rounds. Ambitious choices are "
-            "listed first — CCMT allots your highest eligible "
-            "preference automatically."
+            "three regular rounds. The list is ordered from the "
+            "seat you want most to the one you want least. CCMT "
+            "allots your highest eligible preference "
+            "automatically, so each seat's chance is shown but "
+            "does not change the order."
         ),
         "total":       len(preferences),
         "preferences": preferences
@@ -160,7 +224,7 @@ async def get_round_list(
         all_scored = await get_scored_nits(student, db, None)
         removed    = max(len(all_scored) - len(scored), 0)
 
-    preferences = generate_preference_list(scored)
+    preferences = generate_preference_list(scored, student)
 
     # Student already holds a seat: keep only options ranked ABOVE it.
     # Anything at or below the current seat can never be an upgrade.
@@ -182,6 +246,10 @@ async def get_round_list(
                 for i, p in enumerate(kept, 1)
             ]
 
+    list_note = " ".join(
+        list_warnings(preferences, check_safe=current_pref_no is None)
+    ) or None
+
     titles = {
         1: "Part 1 — Regular Rounds (R1, R2, R3)",
         2: "Part 2 — Special Rounds (SR1, SR2)",
@@ -189,20 +257,23 @@ async def get_round_list(
     }
     notes = {
         1: ("Submit before Round 1. The same list is valid for all "
-            "three regular rounds. Ambitious choices come first because "
-            "CCMT allots your highest eligible preference."),
-        2: ("Ranked with the Special Round 1 closing-score forecast. "
-            "Only programmes that had seats in special rounds last time "
+            "three regular rounds. Ordered from the seat you want most "
+            "to the one you want least; CCMT allots your highest "
+            "eligible preference, so chance does not change the order."),
+        2: ("Ordered from the seat you want most to the least. Chances "
+            "use the Special Round 1 closing-score forecast. Only "
+            "programmes that had seats in special rounds last time "
             "are listed."),
-        3: ("Ranked with the National Spot Round forecast. Only "
-            "programmes that had seats in this round last time are "
-            "listed."),
+        3: ("Ordered from the seat you want most to the least. Chances "
+            "use the National Spot Round forecast. Only programmes that "
+            "had seats in this round last time are listed."),
     }
     return {
         "part":            titles[part],
         "part_number":     part,
         "description":     notes[part],
         "forecast_round":  round_name,
+        "important_note":  list_note,
         "removed_no_seats": removed,
         "current_found":    current_pref_no is not None,
         "dropped_at_or_below_current": dropped_below,
@@ -236,7 +307,7 @@ async def get_choice_filing_part2(
 
     if not got_seat:
         scored      = await get_scored_nits(student, db)
-        preferences = generate_preference_list(scored)
+        preferences = generate_preference_list(scored, student)
         return {
             "part":               "Part 2 — Special Rounds (SR1, SR2)",
             "current_allocation": None,
@@ -255,7 +326,7 @@ async def get_choice_filing_part2(
         if n["nit_name"] not in current_allocation
         or n["branch"] not in current_allocation
     ]
-    preferences = generate_preference_list(upgrade)
+    preferences = generate_preference_list(upgrade, student)
 
     return {
         "part":               "Part 2 — Special Rounds (SR1, SR2)",
@@ -474,7 +545,7 @@ async def advisor(
     # Preference list the student filed for the round they hold a seat in
     list_round = PART_ROUND.get(ROUND_PART.get(round_no, 1))
     scored      = await get_scored_nits(student, db, list_round)
-    preferences = generate_preference_list(scored)
+    preferences = generate_preference_list(scored, student)
 
     # Find what preference number matches current allocation
     current_pref_no = None

@@ -382,6 +382,11 @@ function ChoiceFilingList({ token }) {
               <span className="text-xs text-gray-400 ml-2">
                 {p.branch} · {p.category}
               </span>
+              {p.within_budget === false && (
+                <span className="text-xs text-red-600 ml-2">
+                  · over budget
+                </span>
+              )}
               {p.forecast_method && (
                 <span className="text-xs text-gray-400 ml-2">
                   · forecast {Math.round(p.predicted_closing)}
@@ -1023,46 +1028,17 @@ export default function Dashboard() {
         {/* Recommendations Tab */}
         {activeTab === 'recommendations' && (
           <div>
-            {data?.safe?.length > 0 && (
-              <div className="mb-6">
-                <h2 className="text-sm font-semibold text-green-700 uppercase tracking-widest mb-3">
-                  🟢 Safe Choices
-                </h2>
-                {data.safe.map((nit, i) => (
-                  <NITCard key={nit.programme_id} nit={nit} rank={i + 1} />
-                ))}
-              </div>
-            )}
-
-            {data?.target?.length > 0 && (
-              <div className="mb-6">
-                <h2 className="text-sm font-semibold text-amber-700 uppercase tracking-widest mb-3">
-                  🟡 Target Choices
-                </h2>
-                {data.target.map((nit, i) => (
-                  <NITCard
-                    key={nit.programme_id}
-                    nit={nit}
-                    rank={data.safe.length + i + 1}
-                  />
-                ))}
-              </div>
-            )}
-
-            {data?.ambitious?.length > 0 && (
-              <div className="mb-6">
-                <h2 className="text-sm font-semibold text-red-600 uppercase tracking-widest mb-3">
-                  🔴 Ambitious Choices
-                </h2>
-                {data.ambitious.map((nit, i) => (
-                  <NITCard
-                    key={nit.programme_id}
-                    nit={nit}
-                    rank={data.safe.length + data.target.length + i + 1}
-                  />
-                ))}
-              </div>
-            )}
+            <p className="text-xs text-gray-400 mb-3">
+              Ranked best institute first. The tag on each card shows
+              your chance: Safe, Target or Ambitious.
+            </p>
+            {(data?.ranked || []).map((nit, i) => (
+              <NITCard
+                key={nit.programme_id}
+                nit={nit}
+                rank={i + 1}
+              />
+            ))}
           </div>
         )}
 
