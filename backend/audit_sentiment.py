@@ -76,6 +76,12 @@ def pct(a, b):
     return "n/a" if b == 0 else f"{100 * a / b:.0f}%"
 
 
+def measured(d, key):
+    """Measured value if the document has one, else the app value."""
+    return d.get("measured_" + key, d.get(key + "_score" if key != "overall"
+                                           else "overall_score"))
+
+
 def main():
     db = MongoClient(MONGODB_URL)[DATABASE_NAME]
     docs = list(db["nit_sentiment"].find({}, {"_id": 0}))
@@ -88,13 +94,13 @@ def main():
         print("No records. Nothing to audit.")
         return
 
-    docs.sort(key=lambda d: d.get("overall_score", 0), reverse=True)
-    print(f"{'code':<8}{'overall':>8}{'raw':>7}{'place':>7}{'campus':>7}"
+    docs.sort(key=lambda d: measured(d, "overall") or 0, reverse=True)
+    print(f"{'code':<8}{'measured':>9}{'raw':>7}{'place':>7}{'campus':>7}"
           f"{'fac':>6}{'posts':>7}{'videos':>7}  flags")
     for d in docs:
         n = d.get("posts_analysed", 0)
-        p, c, f = (d.get("placement_score"), d.get("campus_score"),
-                   d.get("faculty_score"))
+        p, c, f = (measured(d, "placement"), measured(d, "campus"),
+                   measured(d, "faculty"))
         tc = d.get("topic_counts") or {}
         flags = []
         if n == 0:
@@ -106,7 +112,7 @@ def main():
         thin = [t for t, v in tc.items() if v < 10]
         if thin:
             flags.append("THIN-TOPIC:" + ",".join(thin))
-        print(f"{str(d.get('nit_code')):<8}{d.get('overall_score', 0):>8}"
+        print(f"{str(d.get('nit_code')):<8}{measured(d, 'overall'):>9}"
               f"{d.get('overall_score_raw', '-')!s:>7}"
               f"{p!s:>7}{c!s:>7}{f!s:>6}{n:>7}"
               f"{d.get('videos_used', '-')!s:>7}  {' '.join(flags)}")
@@ -116,11 +122,18 @@ def main():
     low = [d for d in real if d["posts_analysed"] < LOW_POSTS]
     scorers = Counter(d.get("scorer", "vader (old pipeline)") for d in docs)
 
+    pol = Counter(d.get("ranking_policy", "measured (old pipeline)")
+                  for d in docs)
+    print(f"\nRanking policy: {dict(pol)}")
+    app_vals = sorted({d["overall_score"] for d in docs})
+    print(f"overall_score the app reads: {app_vals[:6]}"
+          f"{' ...' if len(app_vals) > 6 else ''}")
+
     print("\n--- Evidence behind the scores ---")
     print(f"NITs with a fallback default (0 posts): {len(fallback)} of {len(docs)}")
     print(f"NITs with fewer than {LOW_POSTS} posts: {len(low)} of {len(real)} real")
     print(f"Scorer used: {dict(scorers)}")
-    shifts = [abs(d["overall_score"] - d["overall_score_raw"])
+    shifts = [abs(measured(d, "overall") - d["overall_score_raw"])
               for d in real if "overall_score_raw" in d]
     if shifts:
         print(f"Shrinkage moved overall by mean {sum(shifts)/len(shifts):.2f}, "
@@ -131,18 +144,21 @@ def main():
               f"{counts[len(counts) // 2]}, max {counts[-1]}")
 
     print("\n--- Spread of scores ---")
-    allv = [d["overall_score"] for d in docs]
-    realv = [d["overall_score"] for d in real]
-    print(f"All NITs : min {min(allv)}, max {max(allv)}, "
+    allv = [measured(d, "overall") for d in docs]
+    realv = [measured(d, "overall") for d in real]
+    appv = [d["overall_score"] for d in docs]
+    print(f"Measured, all NITs : min {min(allv)}, max {max(allv)}, "
           f"range {max(allv) - min(allv):.1f} points out of 10")
     if realv:
         m = sum(realv) / len(realv)
         sd = (sum((v - m) ** 2 for v in realv) / len(realv)) ** 0.5
         print(f"Real only: min {min(realv)}, max {max(realv)}, "
               f"mean {m:.2f}, sd {sd:.2f}")
-        print(f"F3 moves the final result by at most "
-              f"{(max(allv) - min(allv)) / 10 * F3_MAX:.1f} marks of 100 "
+        print(f"In the app, F3 moves the final result by at most "
+              f"{(max(appv) - min(appv)) / 10 * F3_MAX:.1f} marks of 100 "
               f"between best and worst NIT (F3 max is {F3_MAX:.0f}).")
+        print(f"The measured scores alone would move it by "
+              f"{(max(allv) - min(allv)) / 10 * F3_MAX:.1f} marks.")
         rho = spearman([d["posts_analysed"] for d in real], realv)
         if rho is not None:
             print(f"Rank correlation, posts vs score: {rho:+.2f} "

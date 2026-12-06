@@ -15,6 +15,9 @@ What this module does
 5. Shrinks each score toward the all-NIT average according to how
    many comments it rests on, so an NIT with few comments cannot sit
    at the top or the bottom by chance (see finalize_scores).
+6. Stores the measured scores, but by default ranks every NIT with the
+   same neutral value (RANKING_POLICY), because the NIT differences
+   were not reproducible when tested (sentiment_reliability.py).
 
 Why a transformer ensemble
 --------------------------
@@ -88,6 +91,27 @@ FALLBACK_SCORE = 6.0     # only used when no NIT has any comment on a topic
 LOW_EVIDENCE_POSTS = 60  # fewer scored comments than this is flagged
 
 SOURCE_LABEL = "YouTube comments"
+
+# How the sentiment score enters the ranking (factor F3).
+#   neutral  - every NIT gets NEUTRAL_SCORE. The measured scores are stored
+#              and shown, but not used to rank. This is the default
+#              because sentiment_reliability.py found the NIT differences
+#              in YouTube comments are not reproducible (video-split
+#              reliability 0.00 for the current method, 0.13 at best, on
+#              6,231 comments; 0.5 is the minimum for ranking).
+#   measured - the measured scores are used (set SENTIMENT_RANKING=measured
+#              before `python run_sentiment.py score`).
+RANKING_POLICY = os.getenv("SENTIMENT_RANKING", "neutral").strip().lower()
+if RANKING_POLICY not in ("neutral", "measured"):
+    RANKING_POLICY = "neutral"
+NEUTRAL_SCORE = 6.0  # same value recommend.py uses when a NIT has no data
+MEASURED_RELIABILITY = 0.0  # video-split, method A, 6 Dec 2026
+RANKING_NOTE = (
+    "Sentiment differences between NITs were not reproducible across "
+    "videos (reliability about 0 on a 0-1 scale; 0.5 is the minimum for "
+    "ranking), so every NIT gets the same neutral weight in the ranking. "
+    "The measured score is shown for information only."
+)
 
 
 def now_utc():
@@ -662,18 +686,25 @@ def summarise_nit(nit_code, nit_name, posts):
     return raw
 
 
-def _label(overall: float) -> str:
-    if overall >= 8:
-        return "Excellent"
-    if overall >= 7:
-        return "Good"
-    if overall >= 5:
-        return "Average"
-    return "Poor"
+def _label(measured: float) -> str:
+    """Label for the measured score. The scale is centred on 5 (neutral):
+    the models score a mostly neutral comment set close to 5."""
+    if measured >= 6.5:
+        return "Positive"
+    if measured >= 3.5:
+        return "Mixed or neutral"
+    return "Negative"
 
 
-def finalize_scores(raws, k=SHRINK_K):
+def finalize_scores(raws, k=SHRINK_K, policy=None):
     """Turn raw per-NIT summaries into nit_sentiment documents.
+
+    policy 'neutral' (default, see RANKING_POLICY): overall_score and the
+    three topic scores, which recommend.py and choice_filing.py read, are
+    NEUTRAL_SCORE for every NIT. The measured values are kept in
+    measured_overall, measured_placement, measured_campus and
+    measured_faculty. policy 'measured': the app fields hold the measured
+    values.
 
     Each topic score is pulled toward the all-NIT mean for that topic:
         shrunk = (n * score + k * prior) / (n + k)
@@ -688,6 +719,7 @@ def finalize_scores(raws, k=SHRINK_K):
                 if r["topic_raw"][t] is not None]
         prior[t] = sum(vals) / len(vals) if vals else FALLBACK_SCORE
 
+    policy = policy or RANKING_POLICY
     name = scorer_name()
     docs = []
     for r in raws:
@@ -704,12 +736,27 @@ def finalize_scores(raws, k=SHRINK_K):
         n_all = len(r["texts"])
         step = max(1, n_all // 15)
         picks = list(range(0, n_all, step))[:15]
+        neutral = policy == "neutral"
         docs.append({
             "nit_code": r["nit_code"], "nit_name": r["nit_name"],
-            "overall_score": round(overall, 1),
-            "placement_score": round(shrunk["placement"], 1),
-            "campus_score": round(shrunk["campus"], 1),
-            "faculty_score": round(shrunk["faculty"], 1),
+            # fields the app reads for ranking
+            "overall_score": (NEUTRAL_SCORE if neutral
+                              else round(overall, 1)),
+            "placement_score": (NEUTRAL_SCORE if neutral
+                                else round(shrunk["placement"], 1)),
+            "campus_score": (NEUTRAL_SCORE if neutral
+                             else round(shrunk["campus"], 1)),
+            "faculty_score": (NEUTRAL_SCORE if neutral
+                              else round(shrunk["faculty"], 1)),
+            # measured values (shown on the NIT page)
+            "measured_overall": round(overall, 1),
+            "measured_placement": round(shrunk["placement"], 1),
+            "measured_campus": round(shrunk["campus"], 1),
+            "measured_faculty": round(shrunk["faculty"], 1),
+            "ranking_policy": policy,
+            "used_in_ranking": not neutral,
+            "ranking_note": RANKING_NOTE if neutral else "",
+            "reliability_video_split": MEASURED_RELIABILITY,
             "posts_analysed": r["posts_analysed"],
             "label": _label(overall),
             "source": f"{SOURCE_LABEL}; {name}",

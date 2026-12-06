@@ -24,6 +24,12 @@ score    When every NIT is done, scores all stored comments with the
 Changing the model later needs only `score` again: the comments are
 already stored, so no YouTube quota is used.
 
+Ranking policy: by default every NIT gets the same neutral sentiment
+value in the ranking (overall_score = 6.0) and the measured scores are
+stored in measured_* fields for display. To rank with the measured
+scores instead, set SENTIMENT_RANKING=measured before `score`
+(PowerShell: $env:SENTIMENT_RANKING="measured").
+
 Options:
   --limit N      collect at most N NITs in this run
   --redo A,B     forget the stored comments of these NIT codes first
@@ -133,16 +139,24 @@ async def score(db, nits):
         await db["nit_sentiment"].replace_one(
             {"nit_code": doc["nit_code"]}, doc, upsert=True)
 
-    docs.sort(key=lambda d: d["overall_score"], reverse=True)
-    print(f"\n{'code':<8}{'overall':>8}{'raw':>7}{'place':>7}{'campus':>7}"
+    docs.sort(key=lambda d: d["measured_overall"], reverse=True)
+    print(f"\n{'code':<8}{'measured':>9}{'raw':>7}{'place':>7}{'campus':>7}"
           f"{'fac':>6}{'posts':>7}  note")
     for d in docs:
         note = "LOW EVIDENCE" if d["low_evidence"] else ""
-        print(f"{d['nit_code']:<8}{d['overall_score']:>8}"
-              f"{d['overall_score_raw']:>7}{d['placement_score']:>7}"
-              f"{d['campus_score']:>7}{d['faculty_score']:>6}"
+        print(f"{d['nit_code']:<8}{d['measured_overall']:>9}"
+              f"{d['overall_score_raw']:>7}{d['measured_placement']:>7}"
+              f"{d['measured_campus']:>7}{d['measured_faculty']:>6}"
               f"{d['posts_analysed']:>7}  {note}")
-    print(f"\nWrote {len(docs)} nit_sentiment documents. "
+    policy = docs[0]["ranking_policy"]
+    if policy == "neutral":
+        print(f"\nRanking policy: neutral. overall_score = "
+              f"{docs[0]['overall_score']} for every NIT; the measured "
+              "scores above are for display only.")
+    else:
+        print("\nRanking policy: measured. The scores above are used in "
+              "the ranking.")
+    print(f"Wrote {len(docs)} nit_sentiment documents. "
           "Run `python audit_sentiment.py` to check them.")
     return True
 

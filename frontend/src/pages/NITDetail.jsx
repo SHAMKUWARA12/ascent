@@ -57,11 +57,11 @@ export default function NITDetail() {
     }
   }
 
+  // The measured score is centred on 5 (neutral): most comments are neutral.
   const getSentimentLabel = (score) => {
-    if (score >= 8.5) return { label: 'Excellent', color: 'text-green-700' }
-    if (score >= 7.5) return { label: 'Good', color: 'text-blue-700' }
-    if (score >= 6.0) return { label: 'Average', color: 'text-amber-700' }
-    return { label: 'Poor', color: 'text-red-600' }
+    if (score >= 6.5) return { label: 'Positive', color: 'text-green-700' }
+    if (score >= 3.5) return { label: 'Mixed or neutral', color: 'text-amber-700' }
+    return { label: 'Negative', color: 'text-red-600' }
   }
 
   if (loading) {
@@ -87,7 +87,8 @@ export default function NITDetail() {
   }
 
   const sentiment = nit.sentiment
-  const sentLabel = sentiment ? getSentimentLabel(sentiment.overall_score) : null
+  const measuredOverall = sentiment ? (sentiment.measured_overall ?? sentiment.overall_score) : null
+  const sentLabel = sentiment ? getSentimentLabel(measuredOverall) : null
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -307,13 +308,14 @@ export default function NITDetail() {
               {sentiment && (
                 <p className="text-xs text-gray-400 mt-0.5">
                   Based on {sentiment.posts_analysed} YouTube comments
+                  {sentiment.used_in_ranking === false && ' (shown for information, not used to rank NITs)'}
                 </p>
               )}
             </div>
             {sentiment && (
               <div className="text-right">
                 <p className="text-2xl font-bold text-gray-800">
-                  {sentiment.overall_score}<span className="text-sm text-gray-400">/10</span>
+                  {measuredOverall}<span className="text-sm text-gray-400">/10</span>
                 </p>
                 <p className={`text-xs font-semibold ${sentLabel.color}`}>{sentLabel.label}</p>
               </div>
@@ -323,9 +325,9 @@ export default function NITDetail() {
           {sentiment ? (
             <div className="flex flex-col gap-3">
               {[
-                { label: 'Placements', score: sentiment.placement_score },
-                { label: 'Campus Life', score: sentiment.campus_score },
-                { label: 'Faculty', score: sentiment.faculty_score },
+                { label: 'Placements', score: sentiment.measured_placement ?? sentiment.placement_score },
+                { label: 'Campus Life', score: sentiment.measured_campus ?? sentiment.campus_score },
+                { label: 'Faculty', score: sentiment.measured_faculty ?? sentiment.faculty_score },
               ].map((item, i) => (
                 <div key={i}>
                   <div className="flex justify-between text-xs mb-1">
@@ -338,6 +340,9 @@ export default function NITDetail() {
                   </div>
                 </div>
               ))}
+              {sentiment.used_in_ranking === false && sentiment.ranking_note && (
+                <p className="text-xs text-gray-400 mt-1">{sentiment.ranking_note}</p>
+              )}
             </div>
           ) : (
             <p className="text-gray-400 text-sm">No sentiment data available</p>
