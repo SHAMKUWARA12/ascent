@@ -62,6 +62,17 @@ MODEL_NAMES = [
     if m.strip()
 ]
 FORCE_VADER = os.getenv("SENTIMENT_BACKEND", "").strip().lower() == "vader"
+# Romanised Hinglish comments are scored only by these models. The other
+# models are blind to them (cardiffnlp called 90% of 695 Hinglish
+# comments neutral), so averaging them in would pull every Hinglish-heavy
+# NIT toward the middle. English and Devanagari comments use all models.
+HINGLISH_MODELS = [
+    m.strip()
+    for m in os.getenv(
+        "SENTIMENT_HINGLISH_MODELS",
+        "shae2977/xlm-roberta-hinglish-sentiment-analysis").split(",")
+    if m.strip()
+]
 
 MAX_TOKENS = 128
 BATCH_SIZE = 32
@@ -106,6 +117,31 @@ def text_hash(text: str) -> str:
     """Hash of the comment with case, spaces and punctuation removed."""
     flat = re.sub(r"[\W_]+", "", clean_text(text).lower())
     return hashlib.sha1(flat.encode("utf-8")).hexdigest()
+
+
+# ── Language group ─────────────────────────────────────────
+
+_HINGLISH_WORDS = {
+    "hai", "hain", "nahi", "nhi", "ka", "ki", "ke", "bhai", "bhaiya",
+    "kya", "toh", "aur", "mein", "ko", "hota", "hoti", "bahut", "accha",
+    "acha", "ab", "abhi", "yaar", "tha", "thi", "raha", "rahi", "liye",
+    "bohot", "kaisa", "kaise", "lekin", "sab", "mast", "bekar", "bekaar",
+    "achha", "bakwas", "zabardast", "khana", "padhai", "kharab",
+    "badhiya", "badiya", "faltu", "ghatiya",
+}
+
+
+def language_group(text: str) -> str:
+    """'devanagari', 'hinglish' (romanised Hindi mixed with English, at
+    least two Hindi words) or 'english'. A simple word-list check."""
+    letters = [c for c in text if c.isalpha()]
+    if letters and sum("\u0900" <= c <= "\u097f" for c in letters) \
+            / len(letters) >= 0.3:
+        return "devanagari"
+    words = re.findall(r"[a-z]+", text.lower())
+    if sum(w in _HINGLISH_WORDS for w in words) >= 2:
+        return "hinglish"
+    return "english"
 
 
 # ── Scorers ────────────────────────────────────────────────
@@ -212,17 +248,56 @@ class VaderScorer:
 
 
 class Ensemble:
-    """Average of (p_positive - p_negative) over several scorers."""
+    """Average of (p_positive - p_negative) over several scorers.
 
-    def __init__(self, scorers, label):
+    With hinglish_names set, a romanised-Hinglish comment is scored only
+    by those scorers (all scorers if none of them is loaded); every
+    other comment is scored by all scorers."""
+
+    def __init__(self, scorers, label, hinglish_names=None):
         self.scorers = scorers
         self.label = label
+        self.hinglish_names = set(hinglish_names or [])
+
+    def _routes(self, texts):
+        """For each scorer, the indices of the texts it scores."""
+        names = [getattr(s, "name", "") for s in self.scorers]
+        route = (len(self.scorers) > 1 and
+                 any(n in self.hinglish_names for n in names))
+        groups = ([language_group(t) for t in texts] if route else None)
+        use = []
+        for name in names:
+            if groups is None:
+                use.append(list(range(len(texts))))
+            else:
+                ok = name in self.hinglish_names
+                use.append([i for i, g in enumerate(groups)
+                            if g != "hinglish" or ok])
+        return use
+
+    def combine(self, texts, full):
+        """Average per-scorer score lists (each covering all texts)."""
+        sets = [set(idx) for idx in self._routes(texts)]
+        out = []
+        for i in range(len(texts)):
+            vals = [full[k][i] for k in range(len(self.scorers))
+                    if i in sets[k]]
+            out.append(sum(vals) / len(vals))
+        return out
 
     def scores(self, texts):
         if not texts:
             return []
-        per = [s.scores(texts) for s in self.scorers]
-        return [sum(col) / len(col) for col in zip(*per)]
+        use = self._routes(texts)
+        total = [0.0] * len(texts)
+        count = [0] * len(texts)
+        for scorer, idx in zip(self.scorers, use):
+            if not idx:
+                continue
+            for i, sc in zip(idx, scorer.scores([texts[i] for i in idx])):
+                total[i] += sc
+                count[i] += 1
+        return [t / c for t, c in zip(total, count)]
 
 
 _scorer = None
@@ -253,8 +328,12 @@ def get_scorer():
         except Exception as exc:  # missing library, no download, bad labels
             print(f"  WARNING: could not load {name}: {str(exc)[:150]}")
     if loaded:
-        _scorer = Ensemble(
-            loaded, "ensemble: " + " + ".join(s.name for s in loaded))
+        label = "ensemble: " + " + ".join(s.name for s in loaded)
+        if len(loaded) > 1 and any(s.name in HINGLISH_MODELS
+                                   for s in loaded):
+            label += " (Hinglish: " + " + ".join(
+                s.name for s in loaded if s.name in HINGLISH_MODELS) + " only)"
+        _scorer = Ensemble(loaded, label, HINGLISH_MODELS)
     else:
         print("  WARNING: no transformer model available - using VADER "
               "(English only). Install torch and transformers.")

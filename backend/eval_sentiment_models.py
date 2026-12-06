@@ -42,24 +42,7 @@ POS_CUES = ["zabardast", "jabardast", "shandar", "lajawab", "kamaal",
 NEG_CUES = ["bakwas", "faltu", "ghatiya", "kharab", "bekaar", "bahut bura",
             "👎", "😡", "🤮", "😠", "🤬", "😤"]
 
-_HINGLISH = {"hai", "hain", "nahi", "nhi", "ka", "ki", "ke", "bhai",
-             "bhaiya", "kya", "toh", "aur", "mein", "me", "ko", "hota",
-             "hoti", "bahut", "accha", "acha", "ab", "abhi", "yaar", "hi",
-             "tha", "thi", "raha", "rahi", "liye", "bohot", "kaisa",
-             "kaise", "lekin", "par", "sab", "log", "mast", "bekar", "bekaar",
-             "achha", "bakwas", "zabardast", "khana", "padhai", "kharab",
-             "badhiya", "badiya", "faltu", "ghatiya"}
-
-
-def language_group(text: str) -> str:
-    letters = [c for c in text if c.isalpha()]
-    if letters and sum("ऀ" <= c <= "ॿ" for c in letters) \
-            / len(letters) >= 0.3:
-        return "devanagari"
-    words = re.findall(r"[a-z]+", text.lower())
-    if sum(w in _HINGLISH for w in words) >= 2:
-        return "hinglish"
-    return "english"
+language_group = sent.language_group
 
 
 def klass(score: float) -> str:
@@ -204,9 +187,14 @@ def main():
         loaded.append(m)
         scores[name] = m.scores(texts)
     if len(loaded) > 1:
-        scores["ensemble: " + " + ".join(m.name.split("/")[-1]
-                                         for m in loaded)] = [
-            sum(c) / len(c) for c in zip(*(scores[m.name] for m in loaded))]
+        ens = sent.Ensemble(loaded, "", sent.HINGLISH_MODELS)
+        names = [m.name for m in loaded]
+        label = "ensemble: " + " + ".join(n.split("/")[-1] for n in names)
+        if any(n in sent.HINGLISH_MODELS for n in names):
+            label += " (Hinglish: " + " + ".join(
+                n.split("/")[-1] for n in names
+                if n in sent.HINGLISH_MODELS) + " only)"
+        scores[label] = ens.combine(texts, [scores[n] for n in names])
     if not loaded:
         print("No transformer loaded. Install torch and transformers first.")
     analyse(texts, scores)
