@@ -306,8 +306,7 @@ export default function NITDetail() {
               <h2 className="font-semibold text-gray-800">Student Sentiment</h2>
               {sentiment && (
                 <p className="text-xs text-gray-400 mt-0.5">
-                  Based on {sentiment.posts_analysed} real posts
-                  (PaGaLGuY + YouTube)
+                  Based on {sentiment.posts_analysed} YouTube comments
                 </p>
               )}
             </div>
