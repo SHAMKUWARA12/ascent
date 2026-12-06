@@ -60,7 +60,7 @@ def nit_key(name):
         return None
     if "national institute of technology" not in n and not any(w in n for w in NIT_NAMES):
         return None
-    for k in NIT_WORDS:
+    for k in sorted(NIT_WORDS, key=len, reverse=True):   # longest first: surathkal before surat
         if k in n:
             return k
     return None

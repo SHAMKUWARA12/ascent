@@ -1,0 +1,104 @@
+{
+ "2025": {
+  "n_test_rows": 1600,
+  "n_test_round1": 318,
+  "n_train_rows": 3240,
+  "results": {
+   "Baseline: last year": {
+    "MAE_all_rounds": 45.73625,
+    "MAE_R1": 37.198113207547166,
+    "MAE_R2_R3": 46.015151515151516,
+    "MAE_late": 49.141909814323604
+   },
+   "Equivalent score (rule)": {
+    "MAE_all_rounds": 27.953698804073063,
+    "MAE_R1": 19.560941798833873,
+    "MAE_R2_R3": 24.079584125721375,
+    "MAE_late": 34.206257527993166
+   },
+   "Rule + 0.5 x ML (4 features)": {
+    "MAE_all_rounds": 26.176492011448204,
+    "MAE_R1": 20.84741361217906,
+    "MAE_R2_R3": 25.932823450864134,
+    "MAE_late": 28.59466698619088
+   },
+   "gain R1: Baseline: last year -> Equivalent score (rule)": {
+    "mae_drop": 17.637171408713296,
+    "ci_lo": 14.743552317238901,
+    "ci_hi": 20.229647992982407
+   },
+   "gain R1: Equivalent score (rule) -> Rule + 0.5 x ML (4 features)": {
+    "mae_drop": -1.286471813345188,
+    "ci_lo": -1.8690570225672525,
+    "ci_hi": -0.7706078973881184
+   },
+   "gain all rounds: Baseline: last year -> Equivalent score (rule)": {
+    "mae_drop": 17.78255119592693,
+    "ci_lo": 15.850918729990198,
+    "ci_hi": 19.632330953231595
+   },
+   "gain all rounds: Equivalent score (rule) -> Rule + 0.5 x ML (4 features)": {
+    "mae_drop": 1.77720679262487,
+    "ci_lo": 0.8642311746325558,
+    "ci_hi": 2.725880020011066
+   },
+   "in-counselling rule (Round 1 now x ratio)": {
+    "MAE_all_rounds": 21.26913802804283,
+    "MAE_R2_R3": 15.229064228498183,
+    "MAE_late": 25.521349982922256,
+    "MAE_equivalent_score_same_rows": 30.070652428487286
+   }
+  }
+ },
+ "2026": {
+  "n_test_rows": 1637,
+  "n_test_round1": 328,
+  "n_train_rows": 4840,
+  "results": {
+   "Baseline: last year": {
+    "MAE_all_rounds": 23.538179596823458,
+    "MAE_R1": 20.692073170731707,
+    "MAE_R2_R3": 21.204379562043794,
+    "MAE_late": 26.445466491458607
+   },
+   "Equivalent score (rule)": {
+    "MAE_all_rounds": 20.215788533252184,
+    "MAE_R1": 19.746227820512093,
+    "MAE_R2_R3": 19.316844982651695,
+    "MAE_late": 21.065508611449054
+   },
+   "Rule + 0.5 x ML (4 features)": {
+    "MAE_all_rounds": 19.933789026612214,
+    "MAE_R1": 19.853953400072633,
+    "MAE_R2_R3": 17.75774491763813,
+    "MAE_late": 21.53517964057119
+   },
+   "gain R1: Baseline: last year -> Equivalent score (rule)": {
+    "mae_drop": 0.9458453502196146,
+    "ci_lo": -0.7424782481715163,
+    "ci_hi": 2.588068014787931
+   },
+   "gain R1: Equivalent score (rule) -> Rule + 0.5 x ML (4 features)": {
+    "mae_drop": -0.10772557956054299,
+    "ci_lo": -1.2899663913532684,
+    "ci_hi": 0.9898080304608503
+   },
+   "gain all rounds: Baseline: last year -> Equivalent score (rule)": {
+    "mae_drop": 3.3223910635712737,
+    "ci_lo": 2.053234484715542,
+    "ci_hi": 4.523224312484025
+   },
+   "gain all rounds: Equivalent score (rule) -> Rule + 0.5 x ML (4 features)": {
+    "mae_drop": 0.28199950663996765,
+    "ci_lo": -0.6517897752291661,
+    "ci_hi": 1.2774869788354748
+   },
+   "in-counselling rule (Round 1 now x ratio)": {
+    "MAE_all_rounds": 18.240086442613755,
+    "MAE_R2_R3": 9.340701147802022,
+    "MAE_late": 24.69096361398522,
+    "MAE_equivalent_score_same_rows": 20.202118385647584
+   }
+  }
+ }
+}

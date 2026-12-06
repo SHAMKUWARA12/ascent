@@ -1,9 +1,105 @@
+import bisect
+import json
+import math
+import os
 import statistics
+import time
 from fastapi import APIRouter, HTTPException
 from app.database import get_db
 from app.auth import decode_token
 
 router = APIRouter()
+
+
+# ── GATE score <-> rank (used inside Factor 1 only) ──────────────────
+# The same GATE score is worth different amounts in different years, so
+# last year's closing score is moved to this year's scale through the
+# GATE CS score-to-rank tables: find the rank of last year's score in
+# last year's table, then read the score at that rank in this year's
+# table. Students still enter a score and every output is a score.
+# Backtest (CS/DA, Round 1, mean abs error): 2025 37.2 -> 19.6,
+# 2026 20.7 -> 19.7. See backend/MODEL_SELECTION.md.
+_GATE_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    "data", "raw", "gate", "gate_cs_da_2021_2026.json",
+)
+# Spread of the equivalent-score error, 1.4826 x median abs deviation
+# of Round 1 residuals: 19.1 to 21.8 in every year 2023-2026.
+EQUIVALENT_SCORE_SPREAD = 20.0
+_GATE_KNOTS = None
+
+
+def _gate_knots():
+    """{year: (scores, log1p(count at or above score), appeared)} for CS."""
+    global _GATE_KNOTS
+    if _GATE_KNOTS is None:
+        out = {}
+        try:
+            with open(_GATE_FILE, encoding="utf-8") as f:
+                for r in json.load(f):
+                    k = r.get("n_at_or_above_score")
+                    if r.get("paper") == "CS" and k:
+                        xs = sorted(int(x) for x in k)
+                        out[int(r["year"])] = (
+                            xs, [math.log1p(k[str(x)]) for x in xs],
+                            r["appeared"],
+                        )
+        except (OSError, ValueError, KeyError):
+            out = {}
+        _GATE_KNOTS = out
+    return _GATE_KNOTS
+
+
+def _gate_count(year, score):
+    """Candidates at or above `score` (log-linear between 100-pt knots)."""
+    xs, ly, appeared = _gate_knots()[year]
+    if score >= xs[-1]:
+        v = ly[-1]
+    elif score <= xs[0]:
+        v = ly[0] + (ly[1] - ly[0]) / (xs[1] - xs[0]) * (score - xs[0])
+    else:
+        i = bisect.bisect_right(xs, score) - 1
+        t = (score - xs[i]) / (xs[i + 1] - xs[i])
+        v = ly[i] + t * (ly[i + 1] - ly[i])
+    return min(math.expm1(v), appeared)
+
+
+def _gate_score_at(year, rank):
+    """GATE score of the candidate at `rank`."""
+    xs, ly, _ = _gate_knots()[year]
+    lr = math.log1p(max(rank, 1.0))
+    if lr >= ly[0]:
+        return xs[0] + (xs[1] - xs[0]) / (ly[1] - ly[0]) * (lr - ly[0])
+    if lr <= ly[-1]:
+        return float(xs[-1])
+    for i in range(len(xs) - 1):
+        if ly[i] >= lr >= ly[i + 1] and ly[i] > ly[i + 1]:
+            t = (ly[i] - lr) / (ly[i] - ly[i + 1])
+            return xs[i] + t * (xs[i + 1] - xs[i])
+    return float(xs[-1])
+
+
+def equivalent_score(last_score, last_year):
+    """
+    Last year's closing score on the next year's GATE scale, or None
+    when the table of either year is missing (then the caller keeps
+    last year's score unchanged).
+    """
+    tables = _gate_knots()
+    if last_year not in tables or (last_year + 1) not in tables:
+        return None
+    return _gate_score_at(last_year + 1, _gate_count(last_year, last_score))
+
+
+_LATEST = {"t": 0.0, "v": None}
+
+
+async def _latest_ccmt_year(db):
+    """Newest CCMT year in the database (cached for 5 minutes)."""
+    if _LATEST["v"] is None or time.time() - _LATEST["t"] > 300:
+        _LATEST["v"] = await get_latest_year(db)
+        _LATEST["t"] = time.time()
+    return _LATEST["v"]
 
 
 async def get_closing_reference(db, institute_code: str,
@@ -20,6 +116,11 @@ async def get_closing_reference(db, institute_code: str,
     std_dev = spread of the yearly Round 1 scores.
     Falls back to the all-round minimum only when a programme has no
     Round 1 row in any year.
+
+    When this year's GATE score-to-rank table is published and the
+    programme has data for the newest CCMT year, the reference is moved
+    to this year's GATE scale (equivalent_score) and std_dev becomes
+    EQUIVALENT_SCORE_SPREAD. Otherwise nothing changes.
     """
     records = await db["ccmt_cutoffs"].find({
         "institute_code": institute_code,
@@ -41,6 +142,7 @@ async def get_closing_reference(db, institute_code: str,
     by_year = yearly_min(
         [r for r in records if r.get("round") == "Round 1"]
     )
+    round1_only = bool(by_year)
     if not by_year:
         by_year = yearly_min(records)
 
@@ -54,6 +156,13 @@ async def get_closing_reference(db, institute_code: str,
                if len(scores) > 1
                else reference_score * 0.08)
     std_dev = max(std_dev, 8.0)
+
+    if round1_only and most_recent_year == await _latest_ccmt_year(db):
+        moved = equivalent_score(reference_score, most_recent_year)
+        if moved is not None:
+            reference_score = moved
+            std_dev = EQUIVALENT_SCORE_SPREAD
+
     return {
         "score":   round(reference_score, 1),
         "std_dev": round(std_dev, 1),
@@ -67,9 +176,11 @@ async def get_predicted_closing_score(db, institute_code: str,
                                       category: str):
     """
     Returns (most_recent_year_score, std_dev, years_of_data).
-    Uses ONLY the most recent year's closing score as reference.
-    Phase 3 research confirmed this is the best available method
-    for pre-counselling prediction (MAE=42, beats all ML models).
+    Uses ONLY the most recent year's Round 1 closing score as reference,
+    moved to this year's GATE scale when this year's table exists.
+    Phase 3 research: this beats all ML models tried (CS/DA Round 1
+    error 19.6 and 19.7 in 2025 and 2026 against 37.2 and 20.7 for last
+    year's score). See backend/MODEL_SELECTION.md.
     """
     ref = await get_closing_reference(
         db, institute_code, branch_code, category
@@ -143,8 +254,9 @@ async def score_nit_programme(db, nit, programme, student,
     """
     round_name / round_table are used ONLY by the Part 2 and Part 3
     choice lists (special rounds). The normal recommendation and the
-    Part 1 list call this without them, so Factor 1 is unchanged
-    (last year's closing score).
+    Part 1 list call this without them, so Factor 1 uses last year's
+    Round 1 closing score, moved to this year's GATE scale when this
+    year's table is published (see get_closing_reference).
     """
 
     gate_score = student.get("gate_score", 0)

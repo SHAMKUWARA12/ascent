@@ -1,0 +1,952 @@
+[
+ {
+  "year": 2021,
+  "paper": "CS",
+  "appeared": 101922,
+  "mean": 14.0,
+  "sd": 12.1,
+  "qual_marks": {
+   "GEN": 26.1,
+   "OBC_EWS": 23.4,
+   "SC_ST_PwD": 17.4
+  },
+  "qualified_pct": 17.73,
+  "qualified_derived": 18071,
+  "source": "GATE 2021 result summary (2 pages); normalised marks out of 100; no score or rank tables",
+  "note": "qualified count is derived from the printed percentage"
+ },
+ {
+  "year": 2022,
+  "paper": "CS",
+  "registered": 115458,
+  "appeared": 77257,
+  "qualified": 12725,
+  "mt": 66.785897,
+  "mean": 13.64,
+  "sd": 10.74,
+  "qual_marks": {
+   "GEN": 25,
+   "OBC_EWS": 22.5,
+   "SC_ST_PwD": 16.6
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 319,
+   "SC_ST_PwD": 240
+  },
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 30
+   },
+   "[800-900)": {
+    "start": 31,
+    "end": 167
+   },
+   "[700-800)": {
+    "start": 180,
+    "end": 578
+   },
+   "[600-700)": {
+    "start": 605,
+    "end": 1375
+   },
+   "[500-600)": {
+    "start": 1420,
+    "end": 3006
+   },
+   "[400-500)": {
+    "start": 3112,
+    "end": 6553
+   },
+   "[300-400)": {
+    "start": 6767,
+    "end": 14349
+   },
+   "[200-300)": {
+    "start": 14885,
+    "end": 23386
+   }
+  },
+  "source": "GATE 2022 report (scanned PDF; values read from page images)",
+  "n_at_or_above_score": {
+   "300": 14884,
+   "400": 6766,
+   "500": 3111,
+   "600": 1419,
+   "700": 604,
+   "800": 179,
+   "900": 30,
+   "1000": 0
+  }
+ },
+ {
+  "year": 2023,
+  "paper": "CS",
+  "registered": 99555,
+  "appeared": 75679,
+  "qualified": 14797,
+  "sd": 12.51,
+  "mean": 20.03,
+  "mt": 81.320526,
+  "qual_marks": {
+   "GEN": 32.5,
+   "OBC_EWS": 29.2,
+   "SC_ST_PwD": 21.6
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 313,
+   "SC_ST_PwD": 227
+  },
+  "by_category": {
+   "GEN": {
+    "registered": 42944,
+    "appeared": 31026,
+    "qualified": 6063
+   },
+   "GEN_EWS": {
+    "registered": 8574,
+    "appeared": 7217,
+    "qualified": 1716
+   },
+   "OBC_NCL": {
+    "registered": 31587,
+    "appeared": 25034,
+    "qualified": 4116
+   },
+   "SC": {
+    "registered": 12865,
+    "appeared": 9677,
+    "qualified": 2316
+   },
+   "ST": {
+    "registered": 3585,
+    "appeared": 2725,
+    "qualified": 586
+   }
+  },
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 34
+   },
+   "[800-900)": {
+    "start": 38,
+    "end": 135
+   },
+   "[700-800)": {
+    "start": 139,
+    "end": 448
+   },
+   "[600-700)": {
+    "start": 460,
+    "end": 1210
+   },
+   "[500-600)": {
+    "start": 1267,
+    "end": 2986
+   },
+   "[400-500)": {
+    "start": 3067,
+    "end": 6923
+   },
+   "[300-400)": {
+    "start": 7138,
+    "end": 15938
+   },
+   "[200-300)": {
+    "start": 16457,
+    "end": 28510
+   },
+   "[100-200)": {
+    "start": null,
+    "end": null
+   },
+   "[0-100)": {
+    "start": null,
+    "end": null
+   },
+   "(<0)": {
+    "start": null,
+    "end": null
+   }
+  },
+  "n_at_or_above_score": {
+   "300": 16456,
+   "400": 7137,
+   "500": 3066,
+   "600": 1266,
+   "700": 459,
+   "800": 138,
+   "900": 37,
+   "1000": 0
+  },
+  "source": "GATE 2023 official statistical/performance report"
+ },
+ {
+  "year": 2024,
+  "paper": "CS",
+  "registered": 152652,
+  "appeared": 123967,
+  "qualified": 21949,
+  "mt": 78.03,
+  "mean": 14.92,
+  "sd": 12.69,
+  "qual_marks": {
+   "GEN": 27.6,
+   "OBC_EWS": 24.8,
+   "SC_ST_PwD": 18.4
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 319,
+   "SC_ST_PwD": 189
+  },
+  "by_category": {
+   "GEN": {
+    "registered": 66040,
+    "appeared": 51263,
+    "qualified": 9823
+   },
+   "GEN_EWS": {
+    "registered": 13571,
+    "appeared": 11698,
+    "qualified": 2404
+   },
+   "OBC_NCL": {
+    "registered": 49027,
+    "appeared": 41538,
+    "qualified": 6331
+   },
+   "SC": {
+    "registered": 18677,
+    "appeared": 15170,
+    "qualified": 2719
+   },
+   "ST": {
+    "registered": 5337,
+    "appeared": 4298,
+    "qualified": 672
+   }
+  },
+  "appeared_by_marks": [
+   6219,
+   46197,
+   38416,
+   18573,
+   8337,
+   3609,
+   1695,
+   686,
+   205,
+   29,
+   1
+  ],
+  "appeared_by_score": [
+   891,
+   22175,
+   47156,
+   27733,
+   13672,
+   6727,
+   3156,
+   1501,
+   669,
+   240,
+   47
+  ],
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 45
+   },
+   "[800-900)": {
+    "start": 48,
+    "end": 280
+   },
+   "[700-800)": {
+    "start": 288,
+    "end": 941
+   },
+   "[600-700)": {
+    "start": 957,
+    "end": 2416
+   },
+   "[500-600)": {
+    "start": 2458,
+    "end": 5543
+   },
+   "[400-500)": {
+    "start": 5614,
+    "end": 12153
+   },
+   "[300-400)": {
+    "start": 12341,
+    "end": 25671
+   },
+   "[200-300)": {
+    "start": 26013,
+    "end": 37511
+   },
+   "[100-200)": {
+    "start": null,
+    "end": null
+   },
+   "[0-100)": {
+    "start": null,
+    "end": null
+   },
+   "(<0)": {
+    "start": null,
+    "end": null
+   }
+  },
+  "n_at_or_above_score": {
+   "300": 26012,
+   "400": 12340,
+   "500": 5613,
+   "600": 2457,
+   "700": 956,
+   "800": 287,
+   "900": 47,
+   "1000": 0
+  },
+  "source": "GATE 2024 official statistical/performance report"
+ },
+ {
+  "year": 2024,
+  "paper": "DA",
+  "registered": 52493,
+  "appeared": 39210,
+  "qualified": 8377,
+  "mt": 76.99,
+  "mean": 23.43,
+  "sd": 13.76,
+  "qual_marks": {
+   "GEN": 37.1,
+   "OBC_EWS": 33.3,
+   "SC_ST_PwD": 24.7
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 298,
+   "SC_ST_PwD": 243
+  },
+  "by_category": {
+   "GEN": {
+    "registered": 25257,
+    "appeared": 17763,
+    "qualified": 3912
+   },
+   "GEN_EWS": {
+    "registered": 4729,
+    "appeared": 3915,
+    "qualified": 974
+   },
+   "OBC_NCL": {
+    "registered": 15053,
+    "appeared": 11993,
+    "qualified": 2260
+   },
+   "SC": {
+    "registered": 5933,
+    "appeared": 4405,
+    "qualified": 1012
+   },
+   "ST": {
+    "registered": 1521,
+    "appeared": 1134,
+    "qualified": 219
+   }
+  },
+  "appeared_by_marks": [
+   399,
+   5841,
+   11603,
+   9955,
+   6255,
+   3368,
+   1325,
+   386,
+   73,
+   4,
+   1
+  ],
+  "appeared_by_score": [
+   8337,
+   8312,
+   7973,
+   5844,
+   4049,
+   2406,
+   1376,
+   614,
+   221,
+   62,
+   16
+  ],
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 15
+   },
+   "[800-900)": {
+    "start": 17,
+    "end": 75
+   },
+   "[700-800)": {
+    "start": 79,
+    "end": 282
+   },
+   "[600-700)": {
+    "start": 300,
+    "end": 871
+   },
+   "[500-600)": {
+    "start": 914,
+    "end": 2210
+   },
+   "[400-500)": {
+    "start": 2290,
+    "end": 4559
+   },
+   "[300-400)": {
+    "start": 4696,
+    "end": 8507
+   },
+   "[200-300)": {
+    "start": 8745,
+    "end": 14287
+   },
+   "[100-200)": {
+    "start": 14589,
+    "end": 15566
+   },
+   "[0-100)": {
+    "start": null,
+    "end": null
+   },
+   "(<0)": {
+    "start": null,
+    "end": null
+   }
+  },
+  "n_at_or_above_score": {
+   "200": 14588,
+   "300": 8744,
+   "400": 4695,
+   "500": 2289,
+   "600": 913,
+   "700": 299,
+   "800": 78,
+   "900": 16,
+   "1000": 0
+  },
+  "source": "GATE 2024 official statistical/performance report"
+ },
+ {
+  "year": 2025,
+  "paper": "CS",
+  "registered": 207851,
+  "appeared": 170825,
+  "qualified": 27518,
+  "mt": 83.24,
+  "mean": 16.46,
+  "sd": 12.83,
+  "qual_marks": {
+   "GEN": 29.2,
+   "OBC_EWS": 26.2,
+   "SC_ST_PwD": 19.4
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 319,
+   "SC_ST_PwD": 250
+  },
+  "by_category": {
+   "GEN": {
+    "registered": 82743,
+    "appeared": 64833,
+    "qualified": 11503
+   },
+   "GEN_EWS": {
+    "registered": 20185,
+    "appeared": 17452,
+    "qualified": 3213
+   },
+   "OBC_NCL": {
+    "registered": 72606,
+    "appeared": 61961,
+    "qualified": 8421
+   },
+   "SC": {
+    "registered": 25167,
+    "appeared": 20704,
+    "qualified": 3492
+   },
+   "ST": {
+    "registered": 7150,
+    "appeared": 5875,
+    "qualified": 889
+   }
+  },
+  "appeared_by_marks": [
+   12894,
+   57356,
+   54496,
+   25594,
+   11038,
+   5060,
+   2536,
+   1305,
+   424,
+   114,
+   8
+  ],
+  "appeared_by_score": [
+   2157,
+   32672,
+   63685,
+   39554,
+   17829,
+   7967,
+   3755,
+   1907,
+   949,
+   278,
+   72
+  ],
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 70
+   },
+   "[800-900)": {
+    "start": 73,
+    "end": 342
+   },
+   "[700-800)": {
+    "start": 351,
+    "end": 1282
+   },
+   "[600-700)": {
+    "start": 1300,
+    "end": 3156
+   },
+   "[500-600)": {
+    "start": 3207,
+    "end": 6858
+   },
+   "[400-500)": {
+    "start": 6962,
+    "end": 14740
+   },
+   "[300-400)": {
+    "start": 14929,
+    "end": 32356
+   },
+   "[200-300)": {
+    "start": 32758,
+    "end": 48285
+   },
+   "[100-200)": {
+    "start": null,
+    "end": null
+   },
+   "[0-100)": {
+    "start": null,
+    "end": null
+   }
+  },
+  "n_at_or_above_score": {
+   "300": 32757,
+   "400": 14928,
+   "500": 6961,
+   "600": 3206,
+   "700": 1299,
+   "800": 350,
+   "900": 72,
+   "1000": 0
+  },
+  "source": "GATE 2025 official statistical/performance report"
+ },
+ {
+  "year": 2025,
+  "paper": "DA",
+  "registered": 75854,
+  "appeared": 57054,
+  "qualified": 11007,
+  "mt": 75.89,
+  "mean": 17.7,
+  "sd": 11.39,
+  "qual_marks": {
+   "GEN": 29,
+   "OBC_EWS": 26.1,
+   "SC_ST_PwD": 19.3
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 316,
+   "SC_ST_PwD": 236
+  },
+  "by_category": {
+   "GEN": {
+    "registered": 33118,
+    "appeared": 23406,
+    "qualified": 4928
+   },
+   "GEN_EWS": {
+    "registered": 7682,
+    "appeared": 6260,
+    "qualified": 1225
+   },
+   "OBC_NCL": {
+    "registered": 24281,
+    "appeared": 19302,
+    "qualified": 3059
+   },
+   "SC": {
+    "registered": 8535,
+    "appeared": 6390,
+    "qualified": 1476
+   },
+   "ST": {
+    "registered": 2238,
+    "appeared": 1696,
+    "qualified": 319
+   }
+  },
+  "appeared_by_marks": [
+   1534,
+   15365,
+   20311,
+   12098,
+   5173,
+   1784,
+   546,
+   176,
+   55,
+   11,
+   1
+  ],
+  "appeared_by_score": [
+   1253,
+   10673,
+   18606,
+   13705,
+   7383,
+   3443,
+   1228,
+   492,
+   176,
+   68,
+   27
+  ],
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 25
+   },
+   "[800-900)": {
+    "start": 28,
+    "end": 90
+   },
+   "[700-800)": {
+    "start": 96,
+    "end": 261
+   },
+   "[600-700)": {
+    "start": 272,
+    "end": 729
+   },
+   "[500-600)": {
+    "start": 764,
+    "end": 1911
+   },
+   "[400-500)": {
+    "start": 1992,
+    "end": 5246
+   },
+   "[300-400)": {
+    "start": 5435,
+    "end": 12411
+   },
+   "[200-300)": {
+    "start": 12818,
+    "end": 20425
+   },
+   "[100-200)": {
+    "start": null,
+    "end": null
+   },
+   "[0-100)": {
+    "start": null,
+    "end": null
+   }
+  },
+  "n_at_or_above_score": {
+   "300": 12817,
+   "400": 5434,
+   "500": 1991,
+   "600": 763,
+   "700": 271,
+   "800": 95,
+   "900": 27,
+   "1000": 0
+  },
+  "source": "GATE 2025 official statistical/performance report"
+ },
+ {
+  "year": 2026,
+  "paper": "CS",
+  "registered": 259922,
+  "appeared": 211020,
+  "qualified": 40661,
+  "mt": 77.03,
+  "mean": 18.51,
+  "sd": 11.58,
+  "qual_marks": {
+   "GEN": 30,
+   "OBC_EWS": 27,
+   "SC_ST_PwD": 20
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 315,
+   "SC_ST_PwD": 233
+  },
+  "by_category": {
+   "GEN": {
+    "registered": 100301,
+    "appeared": 76990,
+    "qualified": 14738
+   },
+   "GEN_EWS": {
+    "registered": 25596,
+    "appeared": 21933,
+    "qualified": 4728
+   },
+   "OBC_NCL": {
+    "registered": 93970,
+    "appeared": 79469,
+    "qualified": 12758
+   },
+   "SC": {
+    "registered": 31277,
+    "appeared": 25470,
+    "qualified": 6724
+   },
+   "ST": {
+    "registered": 8778,
+    "appeared": 7158,
+    "qualified": 1713
+   }
+  },
+  "appeared_by_marks": [
+   6243,
+   39077,
+   83614,
+   52475,
+   19271,
+   6685,
+   2485,
+   875,
+   253,
+   38,
+   4
+  ],
+  "appeared_by_score": [
+   6817,
+   29726,
+   68723,
+   59684,
+   27469,
+   10940,
+   4473,
+   2018,
+   805,
+   281,
+   84
+  ],
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 77
+   },
+   "[800-900)": {
+    "start": 85,
+    "end": 360
+   },
+   "[700-800)": {
+    "start": 366,
+    "end": 1157
+   },
+   "[600-700)": {
+    "start": 1171,
+    "end": 3124
+   },
+   "[500-600)": {
+    "start": 3189,
+    "end": 7514
+   },
+   "[400-500)": {
+    "start": 7662,
+    "end": 18337
+   },
+   "[300-400)": {
+    "start": 18602,
+    "end": 45212
+   },
+   "[200-300)": {
+    "start": 46071,
+    "end": 81014
+   },
+   "[100-200)": {
+    "start": null,
+    "end": null
+   },
+   "[0-100)": {
+    "start": null,
+    "end": null
+   }
+  },
+  "n_at_or_above_score": {
+   "300": 46070,
+   "400": 18601,
+   "500": 7661,
+   "600": 3188,
+   "700": 1170,
+   "800": 365,
+   "900": 84,
+   "1000": 0
+  },
+  "source": "GATE 2026 official statistical/performance report"
+ },
+ {
+  "year": 2026,
+  "paper": "DA",
+  "registered": 91764,
+  "appeared": 69242,
+  "qualified": 12849,
+  "mt": 72.01,
+  "mean": 15.45,
+  "sd": 11,
+  "qual_marks": {
+   "GEN": 26.4,
+   "OBC_EWS": 23.7,
+   "SC_ST_PwD": 17.5
+  },
+  "qual_score": {
+   "GEN": 350,
+   "OBC_EWS": 317,
+   "SC_ST_PwD": 243
+  },
+  "by_category": {
+   "GEN": {
+    "registered": 38899,
+    "appeared": 27272,
+    "qualified": 5529
+   },
+   "GEN_EWS": {
+    "registered": 8910,
+    "appeared": 7302,
+    "qualified": 1475
+   },
+   "OBC_NCL": {
+    "registered": 30149,
+    "appeared": 24119,
+    "qualified": 3580
+   },
+   "SC": {
+    "registered": 10868,
+    "appeared": 8331,
+    "qualified": 1823
+   },
+   "ST": {
+    "registered": 2938,
+    "appeared": 2218,
+    "qualified": 442
+   }
+  },
+  "appeared_by_marks": [
+   2121,
+   21175,
+   26668,
+   12272,
+   4595,
+   1644,
+   556,
+   173,
+   34,
+   3,
+   1
+  ],
+  "appeared_by_score": [
+   843,
+   10134,
+   24630,
+   18337,
+   8725,
+   3866,
+   1635,
+   696,
+   260,
+   88,
+   28
+  ],
+  "rank_bands": {
+   "[900-1000]": {
+    "start": 1,
+    "end": 26
+   },
+   "[800-900)": {
+    "start": 29,
+    "end": 111
+   },
+   "[700-800)": {
+    "start": 117,
+    "end": 362
+   },
+   "[600-700)": {
+    "start": 377,
+    "end": 1030
+   },
+   "[500-600)": {
+    "start": 1073,
+    "end": 2604
+   },
+   "[400-500)": {
+    "start": 2708,
+    "end": 6358
+   },
+   "[300-400)": {
+    "start": 6574,
+    "end": 14761
+   },
+   "[200-300)": {
+    "start": 15299,
+    "end": 23342
+   },
+   "[100-200)": {
+    "start": null,
+    "end": null
+   },
+   "[0-100)": {
+    "start": null,
+    "end": null
+   }
+  },
+  "n_at_or_above_score": {
+   "300": 15298,
+   "400": 6573,
+   "500": 2707,
+   "600": 1072,
+   "700": 376,
+   "800": 116,
+   "900": 28,
+   "1000": 0
+  },
+  "source": "GATE 2026 official statistical/performance report"
+ }
+]

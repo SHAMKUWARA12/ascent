@@ -1,0 +1,870 @@
+<html xmlns="http://www.w3.org/1999/xhtml" class=" dk_fouc" style="font-size: 14px !important;"><head id="ctl00_Head1"><link href="../App_Themes/Modern/css/accessibility.css" type="text/css" rel="stylesheet"><link href="../App_Themes/Modern/css/bootstrap.css" type="text/css" rel="stylesheet"><link href="../App_Themes/Modern/css/bootstrap-glyphicons.css" type="text/css" rel="stylesheet"><link href="../App_Themes/Modern/css/chosen.css" type="text/css" rel="stylesheet"><link href="../App_Themes/Modern/css/chosen_New.css" type="text/css" rel="stylesheet"><link href="../App_Themes/Modern/css/style.css" type="text/css" rel="stylesheet"><title>
+	Online Counselling System
+</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge"><link rel="shortcut icon" type="image/x-icon" href="../Image/favicon.ico"><link href="../FaIcons/css/font-awesome.min.css" rel="stylesheet"><link rel="stylesheet" href="../Bootstrap/css/flexslider.css" type="text/css" media="screen">
+    <script src="../Bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../Bootstrap/js/jquery-3.5.1.min.js"></script>
+    <script src="../Bootstrap/js/bootstrap3.3.7.min.js" type="text/javascript"></script>
+    <!--Start data table css and js-->
+    <link href="../DataTables-1.10.23/css/jquery.dataTables.min.css" rel="stylesheet">
+    <script src="../DataTables-1.10.23/js/jquery.dataTables.min.js"></script>
+    <script src="../DataTables-1.10.23/datatables.min.js"></script>
+    <link href="../DataTables-1.10.23/datatables.css" rel="stylesheet"><link href="../DataTables-1.10.23/customdatatable.css" rel="stylesheet">
+    <script src="../DataTables-1.10.23/dataTables.buttons.min.js"></script>
+    <script src="../DataTables-1.10.23/jszip.min.js"></script>
+    <script src="../DataTables-1.10.23/buttons.html5.min.js"></script>
+    <script type="text/javascript" language="javascript" src="../Scripts/md5.js"></script>
+    <script type="text/javascript" language="javascript" src="../Scripts/sha256.js"></script>
+    <script type="text/javascript" language="javascript" src="../Scripts/candlogin.js"></script>
+    <script type="text/javascript" language="javascript" src="../Scripts/validation.js"></script>
+    <script type="text/javascript" language="javascript" src="../Scripts/ForgetPwd.js"></script>
+    <script type="text/javascript">
+        window.history.forward(); function noBack() { window.history.forward(); }
+        function burstCache() {
+            if (!navigator.onLine) {
+                window.location = "../SessionExpire.aspx";
+            }
+        }
+        history.go(1); /* undo user navigation (ex: IE Back Button) */
+    </script>
+    
+<link rel="stylesheet" href="https://translation-plugin.bhashini.co.in/v3/website_translation_utility.css"><style><br>    .bhashini-toast {<br>        position: fixed;<br>        left: 50%;<br>        bottom: 20px;<br>        transform: translateX(-50%);<br>        background-color: rgba(0, 0, 0, 0.7);<br>        color: white;<br>        padding: 10px 20px;<br>        border-radius: 5px;<br>        opacity: 0;<br>        transition: opacity 0.3s ease, bottom 0.3s ease;<br>        z-index: 10000;<br>    }<br>    .bhashini-toast.visible {<br>        opacity: 1;<br>        bottom: 40px;<br>    }<br>  <br>    #bhashiniLanguageDropdown .language-option {<br>        list-style: none;<br>    }<br></style></head>
+<body onload="burstCache();" style="font-size: 14px !important;">
+    <form name="aspnetForm" method="post" action="./SeatMapping.aspx?boardid=105012621" id="aspnetForm" autocomplete="off">
+<div>
+<input type="hidden" name="_TSM_HiddenField_" id="_TSM_HiddenField_" value="2GFwlGU9ATlFIxrdsXRzcja58_1t5F8HSleaZM4ZQwk1">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTE5ODc3MDE3MDYPZBYCZg9kFgICAQ9kFgwCBQ8PFgIeCEltYWdlVXJsBSp+L0hhbmRsZXIvTGVmdExvZ28uYXNoeD82MzkzMjE1NDc5Mzg0NzQ2MDhkZAIHDw8WAh4EVGV4dAU7Q2VudHJhbGl6ZWQgQ291bnNlbGxpbmcgZm9yIE0uVGVjaC9NLkFyY2gvTS5QbGFuIEFkbWlzc2lvbnNkZAIJDw8WAh8BBRVDQ01UIENvdW5zZWxsaW5nIDIwMjZkZAILDw8WAh4LTmF2aWdhdGVVcmwFIn4vcm9vdC9ob21lLmFzcHg/Ym9hcmRJZD0xMDUwMTI2MjFkZAIPD2QWCAIDDxAPFgYeDURhdGFUZXh0RmllbGQFCWluc3RpdHV0ZR4ORGF0YVZhbHVlRmllbGQFAmlkHgtfIURhdGFCb3VuZGdkEBVVCi0tU2VsZWN0LS08RHIuIEIgUiBBbWJlZGthciBOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSwgSmFsYW5kaGFyME1hbGF2aXlhIE5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5IEphaXB1cjRNYXVsYW5hIEF6YWQgTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgQmhvcGFsOE1vdGlsYWwgTmVocnUgTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgQWxsYWhhYmFkKk5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5ICBBZ2FydGFsYShOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSBDYWxpY3V0Jk5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5IERlbGhpKU5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5IER1cmdhcHVyJE5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5IEdvYSlOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSBIYW1pcnB1cjVOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSBLYXJuYXRha2EsIFN1cmF0aGthbCpOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSBNZWdoYWxheWEpTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgTmFnYWxhbmQmTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgUGF0bmErTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgUHVkdWNoZXJyeSdOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSBSYWlwdXInTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgU2lra2ltM05hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5IEFydW5hY2hhbCBQcmFkZXNoICxOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSwgSmFtc2hlZHB1ci1OYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSwgS3VydWtzaGV0cmEpTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3ksIE1hbmlwdXIoTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgTWl6b3JhbSpOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSwgUm91cmtlbGEpTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3ksIFNpbGNoYXIqTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3ksIFNyaW5hZ2FyMU5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5LCBUaXJ1Y2hpcmFwcGFsbGksTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgVXR0YXJha2hhbmQqTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3ksIFdhcmFuZ2FsOlNhcmRhciBWYWxsYWJoYmhhaSBOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSwgU3VyYXQ1VmlzdmVzdmFyYXlhIE5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5LCBOYWdwdXIwTmF0aW9uYWwgSW5zdGl0dXRlIG9mIFRlY2hub2xvZ3kgQW5kaHJhIFByYWRlc2ggUEluZGlhbiBJbnN0aXR1dGUgb2YgRW5naW5lZXJpbmcgU2NpZW5jZSBhbmQgVGVjaG5vbG9neSwgU2hpYnB1ciwgRGlzdHJpY3QgSG93cmFoVEF0YWwgQmloYXJpIFZhanBheWVlIEluZGlhbiBJbnN0aXR1dGUgb2YgSW5mb3JtYXRpb24gVGVjaG5vbG9neSAmIE1hbmFnZW1lbnQgR3dhbGlvcjVJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIEFsbGFoYWJhZFhJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIERlc2lnbiAmIE1hbnVmYWN0dXJpbmcgS2FuY2hlZXB1cmFtLCBDaGVubmFpZFB0LiBEd2Fya2EgUHJhc2FkIE1pc2hyYSBJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIERlc2lnbiAmIE1hbnVmYWN0dXJpbmcgSmFiYWxwdXI6SW5kaWFuIEluc3RpdHV0ZSBvZiBJbmZvcm1hdGlvbiBUZWNobm9sb2d5IFRpcnVjaGlyYXBwYWxsaTNJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIEx1Y2tub3c0SW5kaWFuIEluc3RpdHV0ZSBvZiBJbmZvcm1hdGlvbiBUZWNobm9sb2d5ICwgS2FseWFuaU1JbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIERlc2lnbiBhbmQgTWFudWZhY3R1cmluZywgS3Vybm9vbDBJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIFB1bmU8SW5kaWFuIEluc3RpdHV0ZSBvZiBJbmZvcm1hdGlvbiBUZWNobm9sb2d5LCBCaGFnYWxwdXIsIEJpaGFyL0luZGlhbiBJbnN0aXR1dGUgb2YgSW5mb3JtYXRpb24gVGVjaG5vbG9neSwgVW5hMEluZGlhbiBJbnN0aXR1dGUgb2YgSW5mb3JtYXRpb24gVGVjaG5vbG9neSwgS290YTJJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIEJob3BhbEhJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3ksIFZhZG9kYXJhLCBHYW5kaGluYWdhciBDYW1wdXNASW5kaWFuIEluc3RpdHV0ZSBvZiBJbmZvcm1hdGlvbiBUZWNobm9sb2d5LCBWYWRvZGFyYSwgRGl1IENhbXB1czdJbmRpYW4gSW5zdGl0dXRlIG9mIEluZm9ybWF0aW9uIFRlY2hub2xvZ3kgKElJSVQpIFN1cmF0SU5hdGlvbmFsIEluc3RpdHV0ZSBvZiBFbGVjdHJvbmljcyBhbmQgSW5mb3JtYXRpb24gVGVjaG5vbG9neSwgQXVyYW5nYWJhZCBGTmF0aW9uYWwgSW5zdGl0dXRlIG9mIEFkdmFuY2VkIG1hbnVmYWN0dXJpbmcgVGVjaG5vbG9neSwgSGF0aWEsIFJhbmNoaTVTYW50IExvbmdvd2FsIEluc3RpdHV0ZSBvZiBFbmdpbmVlcmluZyBhbmQgVGVjaG5vbG9neT5JbnRlcm5hdGlvbmFsIEluc3RpdHV0ZSBvZiBJbmZvcm1hdGlvbiBUZWNobm9sb2d5LCBOYXlhIFJhaXB1chdVbml2ZXJzaXR5IG9mIEh5ZGVyYWJhZCZQdW5qYWIgRW5naW5lZXJpbmcgQ29sbGVnZSwgQ2hhbmRpZ2FyaD5JbnRlcm5hdGlvbmFsIEluc3RpdHV0ZSBvZiBJbmZvcm1hdGlvbiBUZWNobm9sb2d5LCBCaHViYW5lc3dhcipDZW50cmFsIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5LCBLb2tyYWpoYXIfQ2VudHJhbCBVbml2ZXJzaXR5IG9mIFJhamFzdGhhblNEZWZlbmNlIEluc3RpdHV0ZSBvZiBBZHZhbmNlZCBUZWNobm9sb2d5IChEZWVtZWQgdG8gYmUgVW5pdmVyc2l0eSksIEdpcmluYWdhciwgUHVuZS5DZW50cmFsIFVuaXZlcnNpdHkgb2YgUHVuamFiLCBCYXRoaW5kYSwgUHVuamFiJ0d1cnUgR2hhc2lkYXMgVmlzaHdhdmlkeWFsYXlhLCBCaWxhc3B1cktJbnN0aXR1dGUgb2YgSW5mcmFzdHJ1Y3R1cmUsIFRlY2hub2xvZ3ksIFJlc2VhcmNoIEFuZCBNYW5hZ2VtZW50LCBBaG1lZGFiYWRESW5kaWFuIEluc3RpdHV0ZSBvZiBTcGFjZSBTY2llbmNlIGFuZCBUZWNobm9sb2d5LCBUaGlydXZhbmFudGhhcHVyYW1IU2FyZGFyIFBhdGVsIFVuaXZlcnNpdHkgb2YgUG9saWNlLCBTZWN1cml0eSBhbmQgQ3JpbWluYWwgSnVzdGljZSBKb2RocHVyRU5hdGlvbmFsIEluc3RpdHV0ZSBvZiBUZWNobmljYWwgVGVhY2hlcnMgVHJhaW5pbmcgJiBSZXNlYXJjaCwgS29sa2F0YVVOYXRpb25hbCBJbnN0aXR1dGUgb2YgVGVjaG5pY2FsIFRlYWNoZXLigJlzIFRyYWluaW5nIGFuZCBSZXNlYXJjaCAoTklUVFRSKSwNCg0KQmhvcGFsJkphd2FoYXJsYWwgTmVocnUgVW5pdmVyc2l0eSwgTmV3IERlbGhpJU5JRUxJVCBEZWVtZWQgdG8gYmUgVW5pdmVyc2l0eS0gUm9wYXIlTklFTElUIERlZW1lZCB0byBiZSBVbml2ZXJzaXR5LSBBam1lcilOSUVMSVQgRGVlbWVkIHRvIGJlIFVuaXZlcnNpdHktIEdvcmFraHB1cihOSUVMSVQgRGVlbWVkIHRvIGJlIFVuaXZlcnNpdHktIFNyaW5hZ2FyRU5hdGlvbmFsIEluc3RpdHV0ZSBvZiBFbGVjdHJvbmljcyBhbmQgSW5mb3JtYXRpb24gVGVjaG5vbG9neSwgQ2FsaWN1dB1DZW50cmFsIFVuaXZlcnNpdHkgT2YgS2FzaG1pciVOSUVMSVQgRGVlbWVkIHRvIGJlIFVuaXZlcnNpdHkgSW1waGFsJU5JRUxJVCBEZWVtZWQgdG8gYmUgVW5pdmVyc2l0eSBLb2hpbWEnTklFTElUIERlZW1lZCB0byBiZSBVbml2ZXJzaXR5IEFnYXJ0YWxhJ05JRUxJVCBEZWVtZWQgdG8gYmUgVW5pdmVyc2l0eSBJdGFuYWdhclhTcmVlIENoaXRyYSBUaXJ1bmFsIEluc3RpdHV0ZSBmb3IgTWVkaWNhbCBTY2llbmNlcyBhbmQgVGVjaG5vbG9neSAoU0NUSU1TVCksIFRyaXZhbmRydW0uTU5hdGlvbmFsIEluc3RpdHV0ZSBvZiBFbGVjdHJvbmljcyBhbmQgSW5mb3JtYXRpb24gVGVjaG5vbG9neSAoTklFTElUKSwgQWl6YXdsLUNlbnRyYWwgVW5pdmVyc2l0eSBvZiBLYXJuYXRha2EuIEthbGFidXJhZ2kNCj5HaGFuaSBLaGFuIENob3VkaHVyeSBJbnN0aXR1dGUgb2YgRW5naW5lZXJpbmcgYW5kIFRlY2hub2xvZ3kNCilHdXJ1a3VsYSBLYW5ncmkgVmlzaHdhdmlkeWFsYXlhLCBIYXJpZHdhciFTaW5kaHUgQ2VudHJhbCBVbml2ZXJzaXR5LCBMYWRha2gtU2hyaSBNYXRhIFZhaXNobm8gRGV2aSBVbml2ZXJzaXR5LCBLYXRyYSwgSiZLG0NlbnRyYWwgVW5pdmVyc2l0eSBvZiBKYW1tdRVVCi0tU2VsZWN0LS0GMjAxOTk5BjIwMjk5OQYyMDM5OTkGMjA0OTk5BjIwNTk5OQYyMDY5OTkGMjA3OTk5BjIwODk5OQYyMDk5OTkGMjEwOTk5BjIxMTk5OQYyMTI5OTkGMjEzOTk5BjIxNDk5OQYyMTU5OTkGMjE2OTk5BjIxNzk5OQYyMTg5OTkGMjE5OTk5BjIyMDk5OQYyMjE5OTkGMjIyOTk5BjIyMzk5OQYyMjQ5OTkGMjI1OTk5BjIyNjk5OQYyMjc5OTkGMjI4OTk5BjIyOTk5OQYyMzA5OTkGMjMxOTk5BjIzMjk5OQYzMDE5OTkGMzA5OTk5BjMxMDk5OQYzMTE5OTkGMzE0OTk5BjMxNTk5OQYzMTY5OTkGMzE3OTk5BjMyMTk5OQYzMjI5OTkGMzIzOTk5BjMyNDk5OQYzMjU5OTkGMzI2OTk5BjMyNzk5OQYzMjg5OTkGNDA4OTk5BjQwOTk5OQY0MTA5OTkGNDIwOTk5BjQyMTk5OQY0MjI5OTkGNDI0OTk5BjQyNTk5OQY0Mjg5OTkGNDM0OTk5BjQzNTk5OQY0MzY5OTkGNDM4OTk5BjQ0MDk5OQY0NDE5OTkGNDQyOTk5BjQ0NDk5OQY0NDU5OTkGNDQ2OTk5BjQ0Nzk5OQY0NDg5OTkGNDQ5OTk5BjQ1MDk5OQY0NTI5OTkGNDUzOTk5BjQ1NDk5OQY0NTU5OTkGNDU2OTk5BjQ1Nzk5OQY0NTg5OTkGNDU5OTk5BjQ2MDk5OQY0NjE5OTkGNDYyOTk5BjQ2Mzk5OQY0NjQ5OTkUKwNVZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZxYBAgFkAgUPEA8WBh8EBQxkZXBhcnRtZW50SWQfAwUETmFtZR8FZ2QQFQ4KLS1TZWxlY3QtLQNBTEwhRGVwYXJ0bWVudCBvZiAgQmlvdGVjaG5vbG9neSAoQlQpJURlcGFydG1lbnQgb2YgIENpdmlsIEVuZ2luZWVyaW5nIChDRSkoRGVwYXJ0bWVudCBvZiAgQ2hlbWljYWwgRW5naW5lZXJpbmcgKENIKTJEZXBhcnRtZW50IG9mICBDb21wdXRlciBTY2llbmNlICYgRW5naW5lZXJpbmcgKENUKR5NYXRoZW1hdGljcyBhbmQgQ29tcHV0aW5nIChEUCk7RGVwYXJ0bWVudCBvZiAgRWxlY3Ryb25pY3MgJiBDb21tdW5pY2F0aW9uIEVuZ2luZWVyaW5nIChFQykqRGVwYXJ0bWVudCBvZiAgRWxlY3RyaWNhbCBFbmdpbmVlcmluZyAoRUUpOURlcGFydG1lbnQgb2YgIEluc3RydW1lbnRhdGlvbiAmIENvbnRyb2wgRW5naW5lZXJpbmcgKElDKTdEZXBhcnRtZW50IG9mICBJbmR1c3RyaWFsICYgUHJvZHVjdGlvbiBFbmdpbmVlcmluZyAoSVApKkRlcGFydG1lbnQgb2YgIEluZm9ybWF0aW9uIFRlY2hub2xvZ3kgKElUKSpEZXBhcnRtZW50IG9mICBNZWNoYW5pY2FsIEVuZ2luZWVyaW5nIChNRSknRGVwYXJ0bWVudCBvZiAgVGV4dGlsZSBFbmdpbmVlcmluZyAoVEUpFQ4BMANBTEwCQlQCQ0UCQ0gCQ1QCRFACRUMCRUUCSUMCSVACSVQCTUUCVEUUKwMOZ2dnZ2dnZ2dnZ2dnZ2cWAQIFZAIJDxAPFgYfBAUEQnJDZB8DBQRCck5tHwVnZBAVBQotLVNlbGVjdC0tA0FMTDpDb21wdXRlciBTY2llbmNlICYgRW5naW5lZXJpbmcgKEluZm9ybWF0aW9uIFNlY3VyaXR5KSAoWEYpI0NvbXB1dGVyIFNjaWVuY2UgJiBFbmdpbmVlcmluZyAoWEcpH0RhdGEgU2NpZW5jZSAmIEVuZ2luZWVyaW5nIChTMikVBQEwA0FMTAJYRgJYRwJTMhQrAwVnZ2dnZxYBAgJkAgsPEA8WBh8EBQdHcm91cENkHwMFCUdyb3VwTmFtZR8FZ2QQFQgKLS1TZWxlY3QtLQNBTEwHR3JvdXAgMQdHcm91cCAyB0dyb3VwIDMHR3JvdXAgNAdHcm91cCA1B0dyb3VwIDYVCAEwA0FMTAJHMQJHMgJHMwJHNAJHNQJHNhQrAwhnZ2dnZ2dnZxYBAgJkAhEPDxYCHwEFO0NlbnRyYWxpemVkIENvdW5zZWxsaW5nIGZvciBNLlRlY2gvTS5BcmNoL00uUGxhbiBBZG1pc3Npb25zZGQYAQUjY3RsMDAkQ29udGVudFBsYWNlSG9sZGVyMSRndk1hcHBpbmcPPCsADAMGFQEGaW5zdGNkBxQrAAIUKwABBQYyMDE5OTkUKwABBQYyMDE5OTkIAgFkpl8GX8gINOqwi/51Cr64gqfMs4Q=">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/CCMT/Applicant/WebResource.axd?d=P8YdepA6iynV7IzrTUtwhMnaq6FF-dDxt8gWHfkhyeOjv8F3NLMX8zz4oYtxqBgLUXgGtMUgwN84dQJkxhT-Cxx8Dig1&amp;t=639191031332169432" type="text/javascript"></script>
+
+
+<script src="/CCMT/Applicant/ScriptResource.axd?d=t_LMw8Qp7GYTCC8OEOCNJcIxhNbBfSHaVHbo-1yBOdtCxGliND_x-hoRNSpa1x-UusWENMI5RNspcIMnyqZCUmxxi7uSHCCSqGcIWYD2gsM4EIed0&amp;t=51e37521" type="text/javascript"></script>
+<script src="/CCMT/Applicant/ScriptResource.axd?d=Fslu5kRD0_MJla-vTRBCoaRajWmkvQVMLIJtRJRR-i7Ud7h2asIJVNmNLchRt4I__Smg2Q7uQ9PYlBRpXtY2KEm1huuaCxeWVIokMcDopuSbzBDmzObr013sGqs7jrO55Wkxgg2&amp;t=51e37521" type="text/javascript"></script>
+<script src="/CCMT/Applicant/Report/SeatMapping.aspx?_TSM_CombinedScripts_=True&amp;v=2GFwlGU9ATlFIxrdsXRzcja58_1t5F8HSleaZM4ZQwk1&amp;_TSM_Bundles_=&amp;cdn=False" type="text/javascript"></script>
+<script src="/CCMT/Applicant/ScriptResource.axd?d=M0D_doGKqtgTfM0Uhg6_qDMI8uo5BDEyPsj4_slP5x7cL0drnKize1Chha5sQMaX5oDCiimhRAH3G-IrqwjSmsnXLsk5KVGQ026BzHKYBCEJYNwbgZzFjLK6kiLNS05tg7Xdog2&amp;t=51e37521" type="text/javascript"></script>
+<script src="/CCMT/Applicant/ScriptResource.axd?d=uIGPDTh9cnpemJznkKmpjOax1CWY-KkH19rnAodQpyEXQgkEZRbBkfCLgXxk20O_-j3_PLt6rWAyy4h6mUP7DGK3m8qieHB5Pge3f79cwbElyDUIVgmyiGmvHjo6Zo5Hru6aEg2&amp;t=51e37521" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA5C2695">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAIIB2O41Wy9B//jpAJPablta4JJBzoN6CpwGuYpPil8CR1zMmJ3Eyr8FtLSNSacDUOJfkw9/z0CQhTCZIOY7HrU98TilpX0062SOPcmwi5Bj5X0DEg+e7TOljmPREQW+eiRR1q/y8YyyIhtyZ+Wyq6pC5xjBO+RxygK4YTvOBp/uiXO7QZZGDJ9bbggffch2daG4wKyy4bh4xIFaEHab2xHGJUHHTtJ98F8qO5+f6qOQj6Z7GhexRZVlmCVtk1Zpnma1qWR6ONINSbHjAWesvQ8lRuFCa1AcJ1re0TGuo1dxdTiCnRJjQxUzJNPy8ulMjnN4AJVV3KyqZ0YgRDJrQeJgoweTYkbFhFlxC77sT0mykIL6YbNMi2UKhm4duML9lYZFow1Y73iefQTRs0xCGH+/7j96T5Bam8Yoq8xyyOKozs+v4ZDZkSD+pwSXLIzY/9fyuQloKCKLF5vyWzHtOEbdhbld+wzkkx5/3yS93xPinKmo7NH5elaHcr6Dbdpb3ffj3Rpi2cZbSEMxerTslHf4RKl9O8wMXOK5TV0FdniQUATF+GJCxXFFE5EQcOneKhKrjJS1bObpRXJllwCLL+CBaohKuKoU5acrJLXcgu8x4nh9mK2l8J93f+rXe3zunPMYR9QT9onoT1BFZ8XQRiXtIFyUNdFOOQk8TeR6XkayOQ4h5EyCaxa/5MBOld0deem4Hz3viRpsMrFDrSK6iihaNnWaGm9l01bxusJbSQxN7BJCKOUdcQN58QgfZyKjH+mYF2sNCZsy6kZqQkCePuMbZ+7NqNfEiHG/zgttOAo++RKZDHNhsegEVorPjkaPJM89WLlKqb+FEivqzaO1cZvgRXH+ISdT2m0mT+v5D+XJklzTP0vmp+EhtTJf2IW0ldEW3ZqNcXSIrxLtlNfj39c7lC5cOJ4Ay4MaQU3tZpzxzRGFZmrA8xdl13VEzyM1Bzfj21rDAMmC8zfdRPJE5dPDWKDcmu5+PUIgf5A1ZrrHSGnGFNpVloiNU49riVkDQxCJpjq5K+7vl8PlGle7tTYM6CIeLufCP1qy+mb2GMUEnrGq+3NzzhcBrlTZMU/FYVnMU2uMPF6QvOT/8cC8Byw0n4f0ngEwhDKq+BKpuhvLWMaIZNvJj+rqct7cqBQwnobAznWy+UruiT7hOjOMSD4/JGVZQx+AicyoZsNMwdwVc8GJUWY/huV1vLQAKAIC8yfblpyl6ef9Wh25zThPFucVQz5cYMzAkBoyFx0ge82Qej4CbJHYWKA9SKKgJGVuQ8GkQUXKImehnoKqC4khLbMo/yYB5DU3sf3y2k2HCmBVnovMLDk0jscBDVGlVwq2y7sEEoi7e7/7jFTvMWthKV2yraCSBKJ/E5W2aakruj9Ym7b9rfJ6t5O3gzd0f0tfpp24tYYuBYOuyIdFESeidBZuvZdy0J/QU6Ak+Soid5dYTlsBc5E3GivtYuNHAmp8itFuyIqhHYRa/ul2t8shXkFhf5aKBPjc5Q92VCdcz8535IUC3VT56IbyQ/StI/6igtf9v+62++HQpRprjPYzG8tGp8YlvzXEDQuYKX+szBd0TyCQg3x6ZxfD6L8i+bbgtDNmtTmww+LV0Pg2taS+vG+MUcT4Omz1QFYpOv2KqnDpJFO3ZOg2fcAWQECZEifwksLUQ50wb87BCrNbuXTIvUh4IzwqcTPEc9tDU7DrxMInLCRM8/AAMQ09qlO2SZY50c538H8iv5f16izx8vwYePjqT0M3+AUBd57NjTr7o1eaQ0pNg3r5A12b7ShAybvoCMk3DW2XN1HDmfeceIz12H/x1e2kzkdNcVAWEwlbTc35HkNachsBuPchjmi6gqXdiKGhvWyjc9Jiq9yHge580PHafGQ1eb/w/GAx9laWZzu9NlFqpT8bkQNCb0TEQDmV0X02i7nrzUoczsjFVRC+59bX1x4ZBzlrZqatees88JEecRiFcudGQwVWHvWPdkl1nANpSiky7bAKfdT+qMQ/4NhWqyLjKgHQT6lFxuM1JaLgOf/0EkwGQomZVWGqhq6eHwT6IQ6VQVhA51HZpDfioGgsE5w7lh0tAo6bfTN+tl6FqkGKlYe5YxGk8/FO0iuJGPnG4Ph24twW7jOQWHEPOw0fyjO0disyKamYQtY2uDgr+BDCV7hairNhaeN2AbDiSZJbCR8R7K6L3E9wKqgKcmtYhX2RADgD8vPH1e1Jrz411nR8gdrbKxHye/Hu4VFYxSp3CNfTrsOg+aM5IJe6vLqZgNa2jW1cvfl/qARl9JE1X/GzON1pfQYfemr85Zltmrr3RuhaXH9JodWIleqWwIOeceqN2DSCiOny+z6wBWn7srliqZJcMHfWWRPfKX00ffT/MGzG5rH239eD2D2EQu51XsIAh4LaYv8Ulm8x6bmG6ti4NgWQHDqNrjrmdQjuOFZhrOjp+LX6uCSPNTojORsancw5B4FLSvqgCFrL7uD+ugPOeQ+OOcSk/4H47MmwF5F0YCjg5sGMMXlR9h9oU+0IRpkmC+w3yNwPbLm1R9ylIGOocktDhma2mtZBAIZ1FEqAbC7RWQOi1LnBHTEADuxmtOj/LCpbBWVyMzAsitdxx8006BYC/7QrgmqHy4aJPM4YybntUqewT+5vkblQjR8wauht+o0bj5fV1wJcSMsx4skPJKnH0xbG4caiG+faf44yBsOsyUl+Oy5emngA9FjLhDwk+sAfSxTMKEPqAQkAewsEikETZcczHCEG6IcME93O22pvpRbyyD9ma9dDdlfZoCxknptrPXeGOAFi64Gzzg0CqHJq">
+</div>
+        <input type="hidden" name="ctl00$hdnSecKey" id="ctl00_hdnSecKey">
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ToolkitScriptManager1', 'aspnetForm', [], [], [], 3600, 'ctl00');
+//]]>
+</script>
+
+        <!-- TOP ACCESSIBILITY BAR -->
+        <div class="top-access-bar">
+            <div class="container">
+                <div class="row">
+                    <!-- CENTER LINKS -->
+                    <div class="col-sm-6 top-left">
+                        <a href="#main-content">Skip to Main Content</a>
+                        <span class="divider">|</span>
+                        <a href="#">Screen Reader Access</a>
+                    </div>
+
+                    <!-- RIGHT CONTROLS -->
+                    <div class="col-sm-6 text-right top-controls">
+                        <ul class="nav navbar-nav navbar-right">
+                            <li>
+                                <!-- BHASHINI Plugin Container -->
+                                <div class="bhashini-plugin-container"><div class="dont-translate bhashini-skip-translation bhashini-dropdown" id="bhashini-translation" title="Translate this page!">
+        <button role="combobox" aria-label="Language Translator" aria-expanded="false" aria-haspopup="listbox" aria-controls="bhashiniLanguageDropdown" class="bhashini-dropdown-btn">
+          <div class="bhashini-dropdown-btn-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img"><path d="M14.125 3.735V12H12.91V3.735H11.815V2.67H15.685V3.735H14.125ZM8.47 2.52C9.25 2.52 9.845 2.715 10.255 3.105C10.675 3.495 10.885 3.985 10.885 4.575C10.885 5.005 10.77 5.395 10.54 5.745C10.32 6.085 9.99 6.355 9.55 6.555C9.11 6.755 8.56 6.865 7.9 6.885L7.825 5.835C8.505 5.815 8.985 5.695 9.265 5.475C9.555 5.255 9.7 4.96 9.7 4.59C9.7 4.23 9.58 3.97 9.34 3.81C9.11 3.65 8.84 3.57 8.53 3.57C8.16 3.57 7.825 3.62 7.525 3.72C7.225 3.82 6.905 3.955 6.565 4.125L6.19 3.09C6.45 2.95 6.77 2.82 7.15 2.7C7.54 2.58 7.98 2.52 8.47 2.52ZM11.05 8.73C11.05 9.19 10.945 9.575 10.735 9.885C10.525 10.195 10.24 10.425 9.88 10.575C9.53 10.725 9.13 10.8 8.68 10.8C8.11 10.8 7.58 10.66 7.09 10.38C6.61 10.1 6.15 9.655 5.71 9.045C5.28 8.435 4.855 7.64 4.435 6.66L5.5 6.27C5.79 6.98 6.09 7.595 6.4 8.115C6.72 8.625 7.06 9.02 7.42 9.3C7.78 9.57 8.165 9.705 8.575 9.705C8.955 9.705 9.265 9.62 9.505 9.45C9.745 9.27 9.865 8.985 9.865 8.595C9.865 8.115 9.7 7.7 9.37 7.35C9.04 7 8.64 6.68 8.17 6.39L9.055 6.345L9.7 6.21C9.84 6.33 9.995 6.475 10.165 6.645C10.335 6.815 10.47 6.985 10.57 7.155L10.645 7.44C10.775 7.63 10.875 7.83 10.945 8.04C11.015 8.25 11.05 8.48 11.05 8.73ZM11.29 6.75C11.77 6.75 12.185 6.715 12.535 6.645C12.885 6.565 13.295 6.44 13.765 6.27V7.35C13.335 7.54 12.945 7.665 12.595 7.725C12.255 7.785 11.88 7.815 11.47 7.815C11.32 7.815 11.145 7.805 10.945 7.785C10.745 7.755 10.555 7.725 10.375 7.695C10.205 7.655 10.08 7.62 10 7.59L9.295 6.75L9.385 6.525C9.675 6.595 9.98 6.65 10.3 6.69C10.62 6.73 10.95 6.75 11.29 6.75Z" fill="#1D0A69"></path><path d="M19.63 22L18.426 18.906H14.464L13.274 22H12L15.906 11.962H17.04L20.932 22H19.63ZM18.048 17.786L16.928 14.762C16.9 14.6873 16.8533 14.552 16.788 14.356C16.7227 14.16 16.6573 13.9593 16.592 13.754C16.536 13.5393 16.4893 13.376 16.452 13.264C16.3773 13.5533 16.298 13.838 16.214 14.118C16.1393 14.3887 16.074 14.6033 16.018 14.762L14.884 17.786H18.048Z" fill="#1D0A69"></path></svg>
+          </div>
+        </button>
+        <ul class="bhashini-dropdown-content" id="bhashiniLanguageDropdown" role="listbox" aria-label="Select language"><li class="dont-translate language-option" data-value="en" tabindex="0" role="option" aria-selected="false">English </li><li class="dont-translate language-option" data-value="as" tabindex="0" role="option" aria-selected="false">Assamese <span lang="as">(অসমীয়া)</span></li><li class="dont-translate language-option" data-value="bn" tabindex="0" role="option" aria-selected="false">Bengali <span lang="bn">(বাংলা)</span></li><li class="dont-translate language-option" data-value="brx" tabindex="0" role="option" aria-selected="false">Bodo <span lang="brx">(बड़ो)</span></li><li class="dont-translate language-option" data-value="doi" tabindex="0" role="option" aria-selected="false">Dogri <span lang="doi">(डोगरी)</span></li><li class="dont-translate language-option" data-value="gom" tabindex="0" role="option" aria-selected="false">Goan Konkani <span lang="gom">(गोवा कोंकणी)</span></li><li class="dont-translate language-option" data-value="gu" tabindex="0" role="option" aria-selected="false">Gujarati <span lang="gu">(ગુજરાતી)</span></li><li class="dont-translate language-option" data-value="hi" tabindex="0" role="option" aria-selected="false">Hindi <span lang="hi">(हिन्दी)</span></li><li class="dont-translate language-option" data-value="kn" tabindex="0" role="option" aria-selected="false">Kannada <span lang="kn">(ಕನ್ನಡ)</span></li><li class="dont-translate language-option" data-value="ks" tabindex="0" role="option" aria-selected="false">Kashmiri <span lang="ks">(कश्मीरी)</span></li><li class="dont-translate language-option" data-value="mai" tabindex="0" role="option" aria-selected="false">Maithili <span lang="mai">(मैथिली)</span></li><li class="dont-translate language-option" data-value="ml" tabindex="0" role="option" aria-selected="false">Malayalam <span lang="ml">(മലയാളം)</span></li><li class="dont-translate language-option" data-value="mni" tabindex="0" role="option" aria-selected="false">Manipuri <span lang="mni">(মণিপুরী)</span></li><li class="dont-translate language-option" data-value="mr" tabindex="0" role="option" aria-selected="false">Marathi <span lang="mr">(मराठी)</span></li><li class="dont-translate language-option" data-value="ne" tabindex="0" role="option" aria-selected="false">Nepali <span lang="ne">(नेपाली)</span></li><li class="dont-translate language-option" data-value="or" tabindex="0" role="option" aria-selected="false">Odia <span lang="or">(ଓଡ଼ିଆ)</span></li><li class="dont-translate language-option" data-value="pa" tabindex="0" role="option" aria-selected="false">Punjabi <span lang="pa">(ਪੰਜਾਬੀ)</span></li><li class="dont-translate language-option" data-value="sa" tabindex="0" role="option" aria-selected="false">Sanskrit <span lang="sa">(संस्कृत)</span></li><li class="dont-translate language-option" data-value="sat" tabindex="0" role="option" aria-selected="false">Santali <span lang="sat">(संताली)</span></li><li class="dont-translate language-option" data-value="sd" tabindex="0" role="option" aria-selected="false">Sindhi <span lang="sd">(سنڌي)</span></li><li class="dont-translate language-option" data-value="ta" tabindex="0" role="option" aria-selected="false">Tamil <span lang="ta">(தமிழ்)</span></li><li class="dont-translate language-option" data-value="te" tabindex="0" role="option" aria-selected="false">Telugu <span lang="te">(తెలుగు)</span></li><li class="dont-translate language-option" data-value="ur" tabindex="0" role="option" aria-selected="false">Urdu <span lang="ur">(اردو)</span></li><div class="bhashini-branding"><div class="bhashini-feedback-div" title="Feedback"><button class="bhashini-feedback-button " title="Feedback"><img src="https://translation-plugin.bhashini.co.in/v3/feedback.svg" alt="feedback"></button></div><span>Powered by</span><a href="https://bhashini.gov.in" target="_blank" rel="noopener noreferrer" aria-label="Visit Bhashini website"><img src="https://translation-plugin.bhashini.co.in/v3/bhashini-logo.png" alt="Bhashini Logo"></a></div></ul>
+    </div></div>
+                            </li>
+                            <li>
+                                <button class="dropdown-toggle" type="button" id="dropdownMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="../Image/accessibilityicon/accessibility.svg" class="mainicon">
+                                </button>
+                                <div class="dropdown-menu p-4 shadow mega-box" aria-labelledby="dropdownMenuBtn">
+                                    <div class="row">
+                                        <h6 class="text-center">Accessibility Tools</h6>
+                                        <!-- Close Button -->
+                                        <!-- <div class="col-sm-12 text-end">
+                                                <button type="button" class="btn-close" aria-label="Close"
+                                                    id="dropdownCloseBtn"></button>
+                                            </div> -->
+                                        <div class="col-sm-12">
+                                            <h6 class="m-0 p-0">Color Contrast</h6>
+                                        </div>
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="contrastOn">
+                                                <img src="../Image/accessibilityicon/highcontrast.svg">
+                                                <span>High Contrast</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="contrastOff" class="toggle-active">
+                                                <img src="../Image/accessibilityicon/normalcontrast.svg">
+                                                <span>Normal Contrast</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="highlightLinks">
+                                                <img src="../Image/accessibilityicon/highlightlinks.svg">
+                                                <span>Highlight Links</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="invertColors">
+                                                <img src="../Image/accessibilityicon/invert.svg">
+                                                <span>Invert</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="highSaturation">
+                                                <img src="../Image/accessibilityicon/saturation.svg">
+                                                <span>Saturation</span>
+                                            </button>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <h6 class="mt-3 mb-1 p-0">Text Size</h6>
+                                        </div>
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="fontIncrease">
+                                                <img src="../Image/accessibilityicon/fontsizeincrease.svg">
+                                                <span>Font Size Increase</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="fontDecrease">
+                                                <img src="../Image/accessibilityicon/fontsizedecrease.svg">
+                                                <span>Font Size Decrease</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="fontNormal" class="toggle-active">
+                                                <img src="../Image/accessibilityicon/normalfont.svg">
+                                                <span>Normal Font</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="textSpacing">
+                                                <img src="../Image/accessibilityicon/textspacing.svg">
+                                                <span>Text Spacing</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="lineHeight">
+                                                <img src="../Image/accessibilityicon/lineheight.svg">
+                                                <span>Line Height</span>
+                                            </button>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <h6 class="mt-3 mb-1 p-0">Others</h6>
+                                        </div>
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="hideImages">
+                                                <img src="../Image/accessibilityicon/hideimages.svg">
+                                                <span>Hide Images</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="col-sm-4 box-item">
+                                            <button type="button" id="bigCursor">
+                                                <img src="../Image/accessibilityicon/bigcursor.svg">
+                                                <span>Big Cursor</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <section class="headerfirst">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12 logotext">
+                        <img id="ctl00_imgLogoLeft" class="img-responsive logofirst" src="../Handler/LeftLogo.ashx?639321547938474608" alt="logo" style="border-width:0px;">
+                        <div>
+                            <h1>
+                                <span id="ctl00_lblHeader">Centralized Counselling for M.Tech/M.Arch/M.Plan Admissions</span>
+                            </h1>
+                            <h3>
+                                <span id="ctl00_lblSubHeader">CCMT Counselling 2026</span>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+                        <img src="../Image/e-counsellig-logo2020.png" class="img-responsive pull-right">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clearfix"></div>
+        <nav class="navbar navbar-inverse">
+            <div class="container">
+                <div class="row">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+                    <div class="collapse navbar-collapse" id="myNavbar">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a id="ctl00_HyperlinkHome" title="Click here for Candidate Default Page" href="../root/home.aspx?boardId=105012621" target="_self"><i class="fa fa-home"></i> Home </a>
+                            </li>
+                        </ul>
+                        
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!---------------Start Script to Use active class in Each menu --------------->
+        <script type="text/javascript">
+            $(document).ready(function () {
+
+                var url = window.location;
+                $('ul.nav li a').each(function () {
+                    if (this.href == url) {
+                        $("ul.nav li").each(function () {
+                            if ($(this).hasClass("active")) {
+                                $(this).removeClass("active");
+                            }
+                        });
+                        $(this).parents().addClass('active');
+                    }
+
+                });
+
+            });
+        </script>
+        <!---------------End Script to Use active class in Each menu --------------->
+        <div class="clearfix"></div>
+        
+    <div class="container-fluid contentmid">
+        <div class="row">
+
+
+            <h4>
+                <span id="ctl00_ContentPlaceHolder1_lbltitle">View Mapping of [Institute, Department, PG Program] VS [GATE Paper &amp; Qualifying Degree]</span>
+            </h4>
+
+            <div class="form-horizontal">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <div class="form-group">
+                        <label>
+                            Institutes 
+                        </label>
+                        <select name="ctl00$ContentPlaceHolder1$ddlInstitutes" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlInstitutes\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlInstitutes" class="chosen-select" style="width: 550px; display: none;">
+	<option value="--Select--">--Select--</option>
+	<option selected="selected" value="201999">Dr. B R Ambedkar National Institute of Technology, Jalandhar</option>
+	<option value="202999">Malaviya National Institute of Technology Jaipur</option>
+	<option value="203999">Maulana Azad National Institute of Technology Bhopal</option>
+	<option value="204999">Motilal Nehru National Institute of Technology Allahabad</option>
+	<option value="205999">National Institute of Technology  Agartala</option>
+	<option value="206999">National Institute of Technology Calicut</option>
+	<option value="207999">National Institute of Technology Delhi</option>
+	<option value="208999">National Institute of Technology Durgapur</option>
+	<option value="209999">National Institute of Technology Goa</option>
+	<option value="210999">National Institute of Technology Hamirpur</option>
+	<option value="211999">National Institute of Technology Karnataka, Surathkal</option>
+	<option value="212999">National Institute of Technology Meghalaya</option>
+	<option value="213999">National Institute of Technology Nagaland</option>
+	<option value="214999">National Institute of Technology Patna</option>
+	<option value="215999">National Institute of Technology Puducherry</option>
+	<option value="216999">National Institute of Technology Raipur</option>
+	<option value="217999">National Institute of Technology Sikkim</option>
+	<option value="218999">National Institute of Technology Arunachal Pradesh </option>
+	<option value="219999">National Institute of Technology, Jamshedpur</option>
+	<option value="220999">National Institute of Technology, Kurukshetra</option>
+	<option value="221999">National Institute of Technology, Manipur</option>
+	<option value="222999">National Institute of Technology Mizoram</option>
+	<option value="223999">National Institute of Technology, Rourkela</option>
+	<option value="224999">National Institute of Technology, Silchar</option>
+	<option value="225999">National Institute of Technology, Srinagar</option>
+	<option value="226999">National Institute of Technology, Tiruchirappalli</option>
+	<option value="227999">National Institute of Technology Uttarakhand</option>
+	<option value="228999">National Institute of Technology, Warangal</option>
+	<option value="229999">Sardar Vallabhbhai National Institute of Technology, Surat</option>
+	<option value="230999">Visvesvaraya National Institute of Technology, Nagpur</option>
+	<option value="231999">National Institute of Technology Andhra Pradesh </option>
+	<option value="232999">Indian Institute of Engineering Science and Technology, Shibpur, District Howrah</option>
+	<option value="301999">Atal Bihari Vajpayee Indian Institute of Information Technology &amp; Management Gwalior</option>
+	<option value="309999">Indian Institute of Information Technology, Allahabad</option>
+	<option value="310999">Indian Institute of Information Technology, Design &amp; Manufacturing Kancheepuram, Chennai</option>
+	<option value="311999">Pt. Dwarka Prasad Mishra Indian Institute of Information Technology, Design &amp; Manufacturing Jabalpur</option>
+	<option value="314999">Indian Institute of Information Technology Tiruchirappalli</option>
+	<option value="315999">Indian Institute of Information Technology, Lucknow</option>
+	<option value="316999">Indian Institute of Information Technology , Kalyani</option>
+	<option value="317999">Indian Institute of Information Technology, Design and Manufacturing, Kurnool</option>
+	<option value="321999">Indian Institute of Information Technology, Pune</option>
+	<option value="322999">Indian Institute of Information Technology, Bhagalpur, Bihar</option>
+	<option value="323999">Indian Institute of Information Technology, Una</option>
+	<option value="324999">Indian Institute of Information Technology, Kota</option>
+	<option value="325999">Indian Institute of Information Technology, Bhopal</option>
+	<option value="326999">Indian Institute of Information Technology, Vadodara, Gandhinagar Campus</option>
+	<option value="327999">Indian Institute of Information Technology, Vadodara, Diu Campus</option>
+	<option value="328999">Indian Institute of Information Technology (IIIT) Surat</option>
+	<option value="408999">National Institute of Electronics and Information Technology, Aurangabad </option>
+	<option value="409999">National Institute of Advanced manufacturing Technology, Hatia, Ranchi</option>
+	<option value="410999">Sant Longowal Institute of Engineering and Technology</option>
+	<option value="420999">International Institute of Information Technology, Naya Raipur</option>
+	<option value="421999">University of Hyderabad</option>
+	<option value="422999">Punjab Engineering College, Chandigarh</option>
+	<option value="424999">International Institute of Information Technology, Bhubaneswar</option>
+	<option value="425999">Central Institute of Technology, Kokrajhar</option>
+	<option value="428999">Central University of Rajasthan</option>
+	<option value="434999">Defence Institute of Advanced Technology (Deemed to be University), Girinagar, Pune</option>
+	<option value="435999">Central University of Punjab, Bathinda, Punjab</option>
+	<option value="436999">Guru Ghasidas Vishwavidyalaya, Bilaspur</option>
+	<option value="438999">Institute of Infrastructure, Technology, Research And Management, Ahmedabad</option>
+	<option value="440999">Indian Institute of Space Science and Technology, Thiruvananthapuram</option>
+	<option value="441999">Sardar Patel University of Police, Security and Criminal Justice Jodhpur</option>
+	<option value="442999">National Institute of Technical Teachers Training &amp; Research, Kolkata</option>
+	<option value="444999">National Institute of Technical Teacher’s Training and Research (NITTTR),
+
+Bhopal</option>
+	<option value="445999">Jawaharlal Nehru University, New Delhi</option>
+	<option value="446999">NIELIT Deemed to be University- Ropar</option>
+	<option value="447999">NIELIT Deemed to be University- Ajmer</option>
+	<option value="448999">NIELIT Deemed to be University- Gorakhpur</option>
+	<option value="449999">NIELIT Deemed to be University- Srinagar</option>
+	<option value="450999">National Institute of Electronics and Information Technology, Calicut</option>
+	<option value="452999">Central University Of Kashmir</option>
+	<option value="453999">NIELIT Deemed to be University Imphal</option>
+	<option value="454999">NIELIT Deemed to be University Kohima</option>
+	<option value="455999">NIELIT Deemed to be University Agartala</option>
+	<option value="456999">NIELIT Deemed to be University Itanagar</option>
+	<option value="457999">Sree Chitra Tirunal Institute for Medical Sciences and Technology (SCTIMST), Trivandrum.</option>
+	<option value="458999">National Institute of Electronics and Information Technology (NIELIT), Aizawl</option>
+	<option value="459999">Central University of Karnataka. Kalaburagi
+</option>
+	<option value="460999">Ghani Khan Choudhury Institute of Engineering and Technology
+</option>
+	<option value="461999">Gurukula Kangri Vishwavidyalaya, Haridwar</option>
+	<option value="462999">Sindhu Central University, Ladakh</option>
+	<option value="463999">Shri Mata Vaishno Devi University, Katra, J&amp;K</option>
+	<option value="464999">Central University of Jammu</option>
+
+</select><div class="chosen-container chosen-container-single" style="width: 550px;" title="" id="ctl00_ContentPlaceHolder1_ddlInstitutes_chosen"><a class="chosen-single" tabindex="-1"><span>Dr. B R Ambedkar National Institute of Technology, Jalandhar</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off"></div><ul class="chosen-results"></ul></div></div>
+                    </div>
+                </div>
+                <div class="col-sm-8 col-sm-offset-2">
+                    <div class="form-group">
+                        <label>
+                            Department
+                        </label>
+                        <select name="ctl00$ContentPlaceHolder1$ddlDepartment" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlDepartment\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlDepartment" class="chosen-select" style="width: 550px; display: none;">
+	<option value="0">--Select--</option>
+	<option value="ALL">ALL</option>
+	<option value="BT">Department of  Biotechnology (BT)</option>
+	<option value="CE">Department of  Civil Engineering (CE)</option>
+	<option value="CH">Department of  Chemical Engineering (CH)</option>
+	<option selected="selected" value="CT">Department of  Computer Science &amp; Engineering (CT)</option>
+	<option value="DP">Mathematics and Computing (DP)</option>
+	<option value="EC">Department of  Electronics &amp; Communication Engineering (EC)</option>
+	<option value="EE">Department of  Electrical Engineering (EE)</option>
+	<option value="IC">Department of  Instrumentation &amp; Control Engineering (IC)</option>
+	<option value="IP">Department of  Industrial &amp; Production Engineering (IP)</option>
+	<option value="IT">Department of  Information Technology (IT)</option>
+	<option value="ME">Department of  Mechanical Engineering (ME)</option>
+	<option value="TE">Department of  Textile Engineering (TE)</option>
+
+</select><div class="chosen-container chosen-container-single" style="width: 550px;" title="" id="ctl00_ContentPlaceHolder1_ddlDepartment_chosen"><a class="chosen-single" tabindex="-1"><span>Department of Computer Science &amp; Engineering (CT)</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off"></div><ul class="chosen-results"></ul></div></div>
+                    </div>
+                </div>
+
+                <div class="col-sm-8 col-sm-offset-2">
+                    <div class="form-group">
+                        <label>
+                            <span id="ctl00_ContentPlaceHolder1_lblMEProgram">PG Program Name</span>
+                        </label>
+                        <select name="ctl00$ContentPlaceHolder1$ddlMEProgram" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlMEProgram\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlMEProgram" class="chosen-select" style="width: 550px; display: none;">
+	<option value="0">--Select--</option>
+	<option value="ALL">ALL</option>
+	<option selected="selected" value="XF">Computer Science &amp; Engineering (Information Security) (XF)</option>
+	<option value="XG">Computer Science &amp; Engineering (XG)</option>
+	<option value="S2">Data Science &amp; Engineering (S2)</option>
+
+</select><div class="chosen-container chosen-container-single" style="width: 550px;" title="" id="ctl00_ContentPlaceHolder1_ddlMEProgram_chosen"><a class="chosen-single" tabindex="-1"><span>Computer Science &amp; Engineering (Information Security) (XF)</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off"></div><ul class="chosen-results"></ul></div></div>
+                    </div>
+                </div>
+
+                <div class="col-sm-8 col-sm-offset-2">
+                    <div class="form-group">
+                        <label>
+                            Group Name</label>
+                        <select name="ctl00$ContentPlaceHolder1$ddlGroupList" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlGroupList\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlGroupList" class="chosen-select" style="width: 550px; display: none;">
+	<option value="0">--Select--</option>
+	<option value="ALL">ALL</option>
+	<option selected="selected" value="G1">Group 1</option>
+	<option value="G2">Group 2</option>
+	<option value="G3">Group 3</option>
+	<option value="G4">Group 4</option>
+	<option value="G5">Group 5</option>
+	<option value="G6">Group 6</option>
+
+</select><div class="chosen-container chosen-container-single" style="width: 550px;" title="" id="ctl00_ContentPlaceHolder1_ddlGroupList_chosen"><a class="chosen-single" tabindex="-1"><span>Group 1</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off"></div><ul class="chosen-results"></ul></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ctl00_ContentPlaceHolder1_pnlseatmatrix">
+	
+
+            <div class="table table-responsive">
+                <div>
+		<table class="table table-bordered table-condensed" cellspacing="10" cellpadding="0" border="0" id="ctl00_ContentPlaceHolder1_gvMapping" style="border-width:0px;width:100%;">
+			<tbody><tr class="bg-info">
+				<th align="left" scope="col">S.No.</th><th align="left" scope="col">Institute</th><th align="left" scope="col">Department</th><th align="left" scope="col">PG Program</th><th align="left" scope="col">Group</th><th align="left" scope="col">Qualifying Degree</th><th align="left" scope="col">GATE Paper</th>
+			</tr><tr valign="top">
+				<td style="width:5%;">
+                                1
+                            </td><td style="background-color:WhiteSmoke;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_lblInstName">Dr. B R Ambedkar National Institute of Technology, Jalandhar</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl02$hdnInstCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_hdnInstCode" value="201999">
+                            </td><td style="background-color:WhiteSmoke;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_lblDeptName">Department of  Computer Science &amp; Engineering-(CT)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl02$hdnDeptCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_hdnDeptCode" value="CT">
+                            </td><td style="background-color:WhiteSmoke;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_lblProgramName">Computer Science &amp; Engineering (Information Security)-(XF)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl02$hdnProgramCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_hdnProgramCode" value="XF">
+                            </td><td style="background-color:WhiteSmoke;width:6%;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_lblGroupName">Group 1</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl02$hdnGroupCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_hdnGroupCode" value="G1">
+                            </td><td>
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_lblDegree">B.E./B.Tech. in Any of the disciplines in B.E./B.Tech. degree-(T999)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl02$hdnDegreeCd" id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_hdnDegreeCd" value="T999">
+                            </td><td>
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_lblGate">Computer Science and Information Technology -(CS)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl02$hdnGateCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl02_hdnGateCode" value="CS">
+                            </td>
+			</tr><tr valign="top">
+				<td style="width:5%;">
+                                2
+                            </td><td style="background-color:WhiteSmoke;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_lblInstName">Dr. B R Ambedkar National Institute of Technology, Jalandhar</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl03$hdnInstCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_hdnInstCode" value="201999">
+                            </td><td style="background-color:WhiteSmoke;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_lblDeptName">Department of  Computer Science &amp; Engineering-(CT)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl03$hdnDeptCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_hdnDeptCode" value="CT">
+                            </td><td style="background-color:WhiteSmoke;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_lblProgramName">Computer Science &amp; Engineering (Information Security)-(XF)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl03$hdnProgramCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_hdnProgramCode" value="XF">
+                            </td><td style="background-color:WhiteSmoke;width:6%;">
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_lblGroupName">Group 1</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl03$hdnGroupCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_hdnGroupCode" value="G1">
+                            </td><td>
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_lblDegree">B.E./B.Tech. in Any of the disciplines in B.E./B.Tech. degree-(T999)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl03$hdnDegreeCd" id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_hdnDegreeCd" value="T999">
+                            </td><td>
+                                <span id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_lblGate">Data Science and Artificial Intelligence-(DA)</span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$gvMapping$ctl03$hdnGateCode" id="ctl00_ContentPlaceHolder1_gvMapping_ctl03_hdnGateCode" value="DA">
+                            </td>
+			</tr>
+		</tbody></table>
+	</div>
+
+
+
+
+
+            </div>
+        
+</div>
+        
+
+        <script src="../JQry/chosen.jquery.js" type="text/javascript"></script>
+        <script type="text/javascript">
+            var config = { '.chosen-select': {} }
+            for (var selector in config) {
+                $(selector).chosen(config[selector]);
+            }
+            //On UpdatePanel Refresh
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            if (prm != null) {
+                prm.add_endRequest(function (sender, e) {
+                    if (sender._postBackSettings.panelsToUpdate != null) {
+                        $(".chosen-select").chosen();
+                    }
+                    else {
+                        $(".chosen-select").chosen();
+                    }
+                });
+            };
+        </script>
+    </div>
+
+        <div class="clearfix"></div>
+        <section class="footerthird">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12 linkcenter">
+                        <ul class="list-unstyled list-inline">
+                            <li class="list-inline-item">
+                                <a href="../FooterPoliciesPages/TermsConditions.aspx" target="_blank">Terms and Conditions
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="../FooterPoliciesPages/hyperlinkPolicy.aspx" target="_blank">Hyperlink Policy
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="../FooterPoliciesPages/privacyPolicy.aspx" target="_blank">Privacy Policy
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="../FooterPoliciesPages/copyrightPolicy.aspx" target="_blank">Copyright Policy
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="../FooterPoliciesPages/disclaimer.aspx" target="_blank">Disclaimer
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clearfix"></div>
+       <section class="footersec">
+            <div class="container footersec">
+                <div class="row">
+                    <div class="col-xs-12 text-center">
+                        <div class="copyRights">
+                            <div class="disclaimerText">
+                                <p>
+                                    Content Owned and Maintained by
+                                    <span id="ctl00_lblFooterDisclaimer">Centralized Counselling for M.Tech/M.Arch/M.Plan Admissions</span>
+                                    .
+                                    <br>
+                                    Designed, Developed and Hosted by <a href="http://www.nic.in/" target="_blank" onclick="return confirm('You are being redirected to an external website. ');" title="National Informatics Centre">National Informatics Centre</a>,
+                                    <br>
+                                    <a href="http://meity.gov.in/" target="_blank" onclick="return confirm('You are being redirected to an external website. ');" title="Ministry of Electronics &amp; Information Technology">Ministry of Electronics &amp; Information Technology</a>, Government of India
+                                </p>
+                            </div>
+
+                            <div class="disclaimerLogo">
+                                <a href="https://ecounselling.nic.in/" onclick="return confirm('You are being redirected to an external website. ');" title="https://s3waas.gov.in/" target="_blank">
+                                    <img src="../Image/ecounselling_white.png" alt="e-Counselling">
+                                </a>
+                                <a href="http://www.nic.in/" onclick="return confirm('You are being redirected to an external website. ');" title="http://www.nic.in/" target="_blank">
+                                    <img src="../Image/nicLogo.png" alt="National Informatics Centre">
+                                </a>
+                                <a href="http://www.digitalindia.gov.in/" onclick="return confirm('You are being redirected to an external website. ');" title="http://www.digitalindia.gov.in/" target="_blank">
+                                    <img src="../Image/digitalIndia_white.png" alt="Digital India">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </form>
+    <script src="../Scripts/jquery.dropkick-min.js"></script>
+    
+    <script src="https://translation-plugin.bhashini.co.in/v3/website_translation_utility.js"></script><div class="bhashini-feedback-modal">
+  <div class="bhashini-feedback-content">
+    <div class="close-modal-container">
+        <span class="close-modal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <mask id="mask0_10985_128804" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="16">
+    <rect width="16" height="16" fill="#D9D9D9"></rect>
+  </mask>
+  <g mask="url(#mask0_10985_128804)">
+    <path d="M3.11214 13.8657L2.1875 12.9411L7.10099 8.02758L2.1875 3.11409L3.11214 2.18945L8.02562 7.10294L12.9391 2.18945L13.8637 3.11409L8.95026 8.02758L13.8637 12.9411L12.9391 13.8657L8.02562 8.95221L3.11214 13.8657Z" fill="#424242"></path>
+  </g>
+</svg>
+        </span>
+    </div>
+      <div class="bhashini-feedback-form">
+      <div class="bhashini-feedback-star-container">
+      <h2 class="bhashini-feedback-heading">Rate this translation</h2>
+      <div class="star-rating">
+         <span class="star" data-value="1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="29" viewBox="0 0 30 29" fill="none">
+            <path d="M13.0925 1.83921C13.8757 0.262891 16.1243 0.262888 16.9075 1.83921L19.8162 7.69337C20.1263 8.31759 20.7223 8.75057 21.4118 8.85265L27.8783 9.80991C29.6194 10.0677 30.3143 12.2063 29.0572 13.4382L24.3884 18.0136C23.8905 18.5014 23.6629 19.202 23.7789 19.8893L24.8667 26.3351C25.1596 28.0707 23.3404 29.3925 21.7803 28.5775L15.9861 25.5511C15.3683 25.2284 14.6317 25.2284 14.0139 25.5511L8.21972 28.5775C6.65956 29.3925 4.84036 28.0707 5.13328 26.3351L6.22111 19.8893C6.3371 19.202 6.10947 18.5014 5.61164 18.0136L0.942831 13.4382C-0.314316 12.2063 0.380554 10.0677 2.12174 9.80991L8.58821 8.85265C9.27772 8.75057 9.87367 8.31759 10.1838 7.69337L13.0925 1.83921Z"></path>
+          </svg>
+        </span>
+          <span class="star" data-value="2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="29" viewBox="0 0 30 29" fill="none">
+            <path d="M13.0925 1.83921C13.8757 0.262891 16.1243 0.262888 16.9075 1.83921L19.8162 7.69337C20.1263 8.31759 20.7223 8.75057 21.4118 8.85265L27.8783 9.80991C29.6194 10.0677 30.3143 12.2063 29.0572 13.4382L24.3884 18.0136C23.8905 18.5014 23.6629 19.202 23.7789 19.8893L24.8667 26.3351C25.1596 28.0707 23.3404 29.3925 21.7803 28.5775L15.9861 25.5511C15.3683 25.2284 14.6317 25.2284 14.0139 25.5511L8.21972 28.5775C6.65956 29.3925 4.84036 28.0707 5.13328 26.3351L6.22111 19.8893C6.3371 19.202 6.10947 18.5014 5.61164 18.0136L0.942831 13.4382C-0.314316 12.2063 0.380554 10.0677 2.12174 9.80991L8.58821 8.85265C9.27772 8.75057 9.87367 8.31759 10.1838 7.69337L13.0925 1.83921Z"></path>
+          </svg>
+        </span>
+         <span class="star" data-value="3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="29" viewBox="0 0 30 29" fill="none">
+            <path d="M13.0925 1.83921C13.8757 0.262891 16.1243 0.262888 16.9075 1.83921L19.8162 7.69337C20.1263 8.31759 20.7223 8.75057 21.4118 8.85265L27.8783 9.80991C29.6194 10.0677 30.3143 12.2063 29.0572 13.4382L24.3884 18.0136C23.8905 18.5014 23.6629 19.202 23.7789 19.8893L24.8667 26.3351C25.1596 28.0707 23.3404 29.3925 21.7803 28.5775L15.9861 25.5511C15.3683 25.2284 14.6317 25.2284 14.0139 25.5511L8.21972 28.5775C6.65956 29.3925 4.84036 28.0707 5.13328 26.3351L6.22111 19.8893C6.3371 19.202 6.10947 18.5014 5.61164 18.0136L0.942831 13.4382C-0.314316 12.2063 0.380554 10.0677 2.12174 9.80991L8.58821 8.85265C9.27772 8.75057 9.87367 8.31759 10.1838 7.69337L13.0925 1.83921Z"></path>
+          </svg>
+        </span>
+          <span class="star" data-value="4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="29" viewBox="0 0 30 29" fill="none">
+            <path d="M13.0925 1.83921C13.8757 0.262891 16.1243 0.262888 16.9075 1.83921L19.8162 7.69337C20.1263 8.31759 20.7223 8.75057 21.4118 8.85265L27.8783 9.80991C29.6194 10.0677 30.3143 12.2063 29.0572 13.4382L24.3884 18.0136C23.8905 18.5014 23.6629 19.202 23.7789 19.8893L24.8667 26.3351C25.1596 28.0707 23.3404 29.3925 21.7803 28.5775L15.9861 25.5511C15.3683 25.2284 14.6317 25.2284 14.0139 25.5511L8.21972 28.5775C6.65956 29.3925 4.84036 28.0707 5.13328 26.3351L6.22111 19.8893C6.3371 19.202 6.10947 18.5014 5.61164 18.0136L0.942831 13.4382C-0.314316 12.2063 0.380554 10.0677 2.12174 9.80991L8.58821 8.85265C9.27772 8.75057 9.87367 8.31759 10.1838 7.69337L13.0925 1.83921Z"></path>
+          </svg>
+        </span>
+          <span class="star" data-value="5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="29" viewBox="0 0 30 29" fill="none">
+            <path d="M13.0925 1.83921C13.8757 0.262891 16.1243 0.262888 16.9075 1.83921L19.8162 7.69337C20.1263 8.31759 20.7223 8.75057 21.4118 8.85265L27.8783 9.80991C29.6194 10.0677 30.3143 12.2063 29.0572 13.4382L24.3884 18.0136C23.8905 18.5014 23.6629 19.202 23.7789 19.8893L24.8667 26.3351C25.1596 28.0707 23.3404 29.3925 21.7803 28.5775L15.9861 25.5511C15.3683 25.2284 14.6317 25.2284 14.0139 25.5511L8.21972 28.5775C6.65956 29.3925 4.84036 28.0707 5.13328 26.3351L6.22111 19.8893C6.3371 19.202 6.10947 18.5014 5.61164 18.0136L0.942831 13.4382C-0.314316 12.2063 0.380554 10.0677 2.12174 9.80991L8.58821 8.85265C9.27772 8.75057 9.87367 8.31759 10.1838 7.69337L13.0925 1.83921Z"></path>
+          </svg>
+        </span>
+      </div>
+        </div>
+
+       <!-- <div style="margin-top: 1rem;">
+          <p> 
+            <strong> Page URL: </strong> 
+            <span id="current-page-url" style="text-decoration: underline;"> </span> 
+          </p>
+        </div> -->
+
+
+     
+      <textarea style="display: none;" class="feedback-textarea" placeholder="Describe your issues here..."></textarea>
+        <div class="suggested-feedback-container" style="display: none;">
+        <input type="checkbox" id="suggested-feedback-checkbox">
+
+      <label for="suggested-feedback-checkbox">Do you like to give feedback</label>
+       
+
+     
+    <!-- <div style="margin-top: 1rem;">
+      <span class="feedback-disclaimer">
+       <strong style=" margin-right: 0.25rem;">Disclaimer:</strong>Please report any issues related to BHASHINI translated content only.
+      </span>
+     </div> -->
+
+
+       <textarea style="display: none;" class="feedback-suggested-feedback" placeholder="Suggested Feedback"></textarea>
+        </div>
+      <button class="submit-feedback">Submit</button>
+      </div>
+  </div>
+</div>
+
+
+    
+
+    <script type="text/javascript" charset="utf-8">
+        $(document).ready(function () {
+            $('.select').dropkick();
+
+            $('.black').dropkick({
+                theme: 'black'
+            });
+
+            $('.change').dropkick({
+                change: function (value, label) {
+                    alert('You picked: ' + label + ':' + value);
+                }
+            });
+            $('.existing_event').dropkick();
+
+            $('.custom_theme').dropkick({
+                theme: 'black',
+                change: function (value, label) {
+                    $(this).dropkick('theme', value);
+                }
+            });
+            $('.dk_container').first().focus();
+        });
+        //On UpdatePanel Refresh
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        if (prm != null) {
+            prm.add_endRequest(function (sender, e) {
+                if (sender._postBackSettings.panelsToUpdate != null) {
+                    $(".select").dropkick();
+                }
+                else {
+                    $(".select").dropkick();
+                }
+            });
+        };
+    </script>
+
+    
+    <script>
+
+        /* ---------- Load Saved States on Page Load ---------- */
+        window.addEventListener("DOMContentLoaded", () => {
+
+            /* ---- FIXED: Contrast Mode Loader ---- */
+            const contrastMode = localStorage.getItem("contrastMode");
+
+            if (contrastMode === "high") {
+                document.body.classList.add("high-contrast");
+                document.getElementById("contrastOn").classList.add("toggle-active");
+            } else {
+                document.body.classList.remove("high-contrast");
+                document.getElementById("contrastOff").classList.add("toggle-active");
+            }
+
+            /* ---- Other Toggles ---- */
+            applySavedState("highlightLinksMode", "highlight-links", "highlightLinks");
+            applySavedState("invertMode", "invert-mode", "invertColors");
+            applySavedState("saturationMode", "saturation-mode", "highSaturation");
+            applySavedState("textSpacingMode", "text-spacing", "textSpacing");
+            applySavedState("lineHeightMode", "line-height-mode", "lineHeight");
+            applySavedState("hideImagesMode", "hide-images", "hideImages");
+            applySavedState("bigCursorMode", "big-cursor", "bigCursor");
+        });
+
+        /* ---------- Helper Function For ON/OFF Toggles ---------- */
+        function applySavedState(key, className, buttonId) {
+            if (localStorage.getItem(key) === "on") {
+                document.body.classList.add(className);
+                document.getElementById(buttonId).classList.add("toggle-active");
+            }
+        }
+
+        /* ---------- High Contrast Buttons ---------- */
+        const btnContrastOn = document.getElementById("contrastOn");
+        const btnContrastOff = document.getElementById("contrastOff");
+
+        btnContrastOn.addEventListener("click", () => {
+            document.body.classList.add("high-contrast");
+            btnContrastOn.classList.add("toggle-active");
+            btnContrastOff.classList.remove("toggle-active");
+
+            localStorage.setItem("contrastMode", "high");
+        });
+
+        btnContrastOff.addEventListener("click", () => {
+            document.body.classList.remove("high-contrast");
+            btnContrastOff.classList.add("toggle-active");
+            btnContrastOn.classList.remove("toggle-active");
+
+            localStorage.setItem("contrastMode", "normal");
+        });
+
+        /* ---------- Generic ON/OFF Toggles ---------- */
+        function setupToggle(buttonId, className, storageKey) {
+            const button = document.getElementById(buttonId);
+            button.addEventListener("click", () => {
+                document.body.classList.toggle(className);
+                button.classList.toggle("toggle-active");
+
+                localStorage.setItem(storageKey,
+                    document.body.classList.contains(className) ? "on" : "off"
+                );
+            });
+        }
+
+        setupToggle("highlightLinks", "highlight-links", "highlightLinksMode");
+        setupToggle("invertColors", "invert-mode", "invertMode");
+        setupToggle("highSaturation", "saturation-mode", "saturationMode");
+        setupToggle("textSpacing", "text-spacing", "textSpacingMode");
+        setupToggle("lineHeight", "line-height-mode", "lineHeightMode");
+        setupToggle("hideImages", "hide-images", "hideImagesMode");
+        setupToggle("bigCursor", "big-cursor", "bigCursorMode");
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const step = 2;
+            const max = 2;
+            const min = -2;
+
+            let steps = 0;
+            const defaultSize = 14;
+
+            const btnInc = document.getElementById("fontIncrease");
+            const btnDec = document.getElementById("fontDecrease");
+            const btnNormal = document.getElementById("fontNormal");
+            const allBtns = [btnInc, btnDec, btnNormal];
+
+            /* Load saved steps */
+            const savedSteps = localStorage.getItem("fontSteps");
+            if (savedSteps !== null) steps = parseInt(savedSteps);
+
+            function setActive(btn) {
+                allBtns.forEach(b => b.classList.remove("toggle-active"));
+                btn.classList.add("toggle-active");
+            }
+
+            function updateFont() {
+                const currentSize = defaultSize + (steps * step);
+
+                // Apply to html and body with !important to override external CSS
+                document.documentElement.style.setProperty('font-size', currentSize + 'px', 'important');
+                document.body.style.setProperty('font-size', currentSize + 'px', 'important');
+
+                btnInc.disabled = steps >= max;
+                btnDec.disabled = steps <= min;
+
+                if (steps === 0) setActive(btnNormal);
+                else if (steps > 0) setActive(btnInc);
+                else setActive(btnDec);
+
+                localStorage.setItem("fontSteps", steps);
+            }
+
+            btnInc.addEventListener("click", () => {
+                if (steps < max) { steps++; updateFont(); }
+            });
+
+            btnDec.addEventListener("click", () => {
+                if (steps > min) { steps--; updateFont(); }
+            });
+
+            btnNormal.addEventListener("click", () => {
+                steps = 0; updateFont();
+            });
+
+            updateFont();
+        });
+    </script>
+
+    <script>
+        // Prevent dropdown from closing automatically when clicking outside
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+        dropdownMenu.addEventListener('click', (e) => e.stopPropagation());
+
+        // Get dropdown toggle and instance
+        const dropdownToggle = document.getElementById('dropdownMenuBtn');
+        const bsDropdown = bootstrap.Dropdown.getOrCreateInstance(dropdownToggle);
+
+        // Close dropdown only via close button
+        // document.getElementById('dropdownCloseBtn').addEventListener('click', () => {
+        //     bsDropdown.hide();
+        // });
+    </script>
+    
+
+
+</body></html>
