@@ -7,20 +7,27 @@ year's closing score; see phase3_final.py for the evidence).
 
 TWO MODES (decided per programme + round)
 
-1. LIVE   : this year's Round 1 is already in ccmt_cutoffs, but the
-            requested round has not happened yet.
-            forecast = this year's R1 closing score x round ratio
-            (ratio = median of round_score / R1_score over past years).
-2. HISTORY: no live R1 yet.
-            forecast = most recent year's score for the SAME round
+1. LIVE   : some of this year's rounds are already in ccmt_cutoffs, but
+            the requested round has not happened yet.
+            forecast = this year's closing score of the LATEST FINISHED
+            round x ratio, where ratio = 0.7 x median of
+            (round_score / that round's score) over past years
+            + 0.3 x the same ratio for this programme last year
+            (median only when the programme has no last-year pair).
+2. HISTORY: no live data for this round yet.
+            forecast = most recent year's score for the SAME round,
+            moved to this year's GATE scale (see equivalent_score in
+            routes/recommend.py) when this year's GATE table is
+            published; unchanged otherwise.
             (falls back to that year's R1 x ratio if the round did
             not exist for this programme).
 
-Back-test (phase3 experiments, 2025 and 2026 test years):
-  LIVE    : Round 2 MAE about 15, Round 3 about 18, SR1 about 27,
-            SR2 about 28, NSR about 30
-  HISTORY : Round 2 about 29, Round 3 about 31, SR1 about 34,
-            SR2 about 39, NSR about 37
+Back-test, CS/DA programmes, mean abs error, 2025 / 2026:
+  LIVE    : was R1 x ratio, 25.4 / 24.0 over rounds 2 to NSR;
+            now latest finished round x blended ratio, 13.8 / 12.9
+            (Special Round 2 32.7 -> 12.2 and 34.2 -> 10.0)
+  HISTORY : was last year's score, 45.6 / 22.2; with the GATE-scale
+            move, 23.5 / 18.1
 
 Each forecast carries sd = pooled error of that mode and round, so
 the app can show an interval (80% = forecast +/- 1.28 sd).
@@ -43,6 +50,19 @@ Z80 = 1.2816  # one-sided z for an 80% two-sided interval
 _cache = {"key": None, "table": None}
 
 
+def _move_to_next_year(score, year):
+    """
+    `score` of `year` on the next year's GATE scale, or None when the
+    GATE tables of those two years are not available. Uses the same
+    equivalent_score as Factor 1 (routes/recommend.py).
+    """
+    try:
+        from app.routes.recommend import equivalent_score
+        return equivalent_score(score, year)
+    except Exception:
+        return None
+
+
 def build_table(docs):
     """
     docs: iterable of dicts with year, round, institute_code,
@@ -50,7 +70,8 @@ def build_table(docs):
     Returns dict with:
       cells[(nit, branch, cat)][year][round] = min score
       latest_year, rounds_done[year] = set(rounds seen in that year)
-      ratio[round], sd_live[round], sd_hist[round]
+      ratio[round] (round / Round 1), ratio_pair[(earlier, round)],
+      sd_live[round], sd_hist[round], sd_hist_adj[round]
     """
     cells = defaultdict(lambda: defaultdict(dict))
     rounds_done = defaultdict(set)
@@ -87,32 +108,56 @@ def build_table(docs):
     ratio = {r: statistics.median(v) for r, v in ratios.items() if len(v) >= 30}
     ratio["Round 1"] = 1.0
 
+    # Ratio between any two rounds of the same year (round / earlier round)
+    pairs = defaultdict(list)
+    for k, by_year in cells.items():
+        for y in complete:
+            rr = by_year.get(y, {})
+            for i, base in enumerate(ROUND_ORDER[:-1]):
+                if not rr.get(base):
+                    continue
+                for rnd in ROUND_ORDER[i + 1:]:
+                    if rr.get(rnd):
+                        pairs[(base, rnd)].append(rr[rnd] / rr[base])
+    ratio_pair = {p: statistics.median(v) for p, v in pairs.items()
+                  if len(v) >= 30}
+
     # Pooled errors (in marks) of each mode
     live_err = defaultdict(list)
     hist_err = defaultdict(list)
+    adj_err = defaultdict(list)
     for k, by_year in cells.items():
         ys = sorted(by_year)
         for y in complete:
-            r1 = by_year.get(y, {}).get("Round 1")
+            rr = by_year.get(y, {})
             for rnd in ROUND_ORDER:
-                v = by_year.get(y, {}).get(rnd)
+                v = rr.get(rnd)
                 if not v:
                     continue
-                if r1 and rnd != "Round 1" and rnd in ratio:
-                    live_err[rnd].append(v - r1 * ratio[rnd])
+                done = [b for b in ROUND_ORDER[:ROUND_NO[rnd] - 1]
+                        if rr.get(b) and (b, rnd) in ratio_pair]
+                if done:
+                    b = done[-1]
+                    live_err[rnd].append(v - rr[b] * ratio_pair[(b, rnd)])
                 prev = by_year.get(y - 1, {}).get(rnd)
                 if prev:
                     hist_err[rnd].append(v - prev)
+                    moved = _move_to_next_year(prev, y - 1)
+                    if moved is not None:
+                        adj_err[rnd].append(v - moved)
     sd_live = {r: statistics.pstdev(v) for r, v in live_err.items() if len(v) >= 30}
     sd_hist = {r: statistics.pstdev(v) for r, v in hist_err.items() if len(v) >= 30}
+    sd_hist_adj = {r: statistics.pstdev(v) for r, v in adj_err.items() if len(v) >= 30}
 
     return {
         "cells": cells,
         "latest_year": latest,
         "rounds_done": rounds_done,
         "ratio": ratio,
+        "ratio_pair": ratio_pair,
         "sd_live": sd_live,
         "sd_hist": sd_hist,
+        "sd_hist_adj": sd_hist_adj,
     }
 
 
@@ -148,22 +193,41 @@ def forecast(table, nit, branch, cat, round_name):
     offered_before = any(round_name in by_year[y] for y in by_year
                          if y != latest or round_name in done_latest)
 
-    # LIVE: latest year has R1 for this programme, requested round not yet held
-    live_r1 = by_year.get(latest, {}).get("Round 1")
-    if (round_name != "Round 1" and live_r1 and ratio
-            and round_name not in done_latest):
-        sd = table["sd_live"].get(round_name, 30.0)
-        pred = live_r1 * ratio
-        return _pack(pred, sd, "live", latest, offered_before)
+    # LIVE: this year's latest finished round for this programme is known,
+    # the requested round is not yet held
+    if round_name != "Round 1" and round_name not in done_latest:
+        cur = by_year.get(latest, {})
+        prev_year = by_year.get(latest - 1, {})
+        for b in reversed(ROUND_ORDER[:ROUND_NO[round_name] - 1]):
+            med = table["ratio_pair"].get((b, round_name))
+            if not (cur.get(b) and med):
+                continue
+            ratio_used = med
+            if prev_year.get(round_name) and prev_year.get(b):
+                ratio_used = (0.3 * prev_year[round_name] / prev_year[b]
+                              + 0.7 * med)
+            sd = table["sd_live"].get(round_name, 30.0)
+            return _pack(cur[b] * ratio_used, sd, "live", latest,
+                         offered_before, basis_round=b)
 
     # HISTORY: most recent year with this round for this programme
+    # target year = latest if this round is not yet held there, else the next
+    target_year = latest + 1 if round_name in done_latest else latest
     for y in sorted(by_year, reverse=True):
         if y == latest and round_name not in done_latest:
             continue
         v = by_year[y].get(round_name)
         if v:
+            if y + 1 == target_year:
+                moved = _move_to_next_year(float(v), y)
+                if moved is not None:
+                    sd = table["sd_hist_adj"].get(
+                        round_name, table["sd_hist"].get(round_name, 38.0) * 0.8)
+                    return _pack(moved, sd, "history", y, True,
+                                 basis_round=round_name)
             sd = table["sd_hist"].get(round_name, 38.0)
-            return _pack(float(v), sd, "history", y, True)
+            return _pack(float(v), sd, "history", y, True,
+                         basis_round=round_name)
 
     # Fallback: that year's R1 x ratio (programme had no seats in this round)
     if ratio:
@@ -175,7 +239,7 @@ def forecast(table, nit, branch, cat, round_name):
     return None
 
 
-def _pack(pred, sd, method, year, offered_before):
+def _pack(pred, sd, method, year, offered_before, basis_round=None):
     return {
         "predicted": round(pred, 1),
         "sd": round(sd, 1),
@@ -184,4 +248,5 @@ def _pack(pred, sd, method, year, offered_before):
         "method": method,
         "basis_year": year,
         "offered_before": offered_before,
+        "basis_round": basis_round,
     }
