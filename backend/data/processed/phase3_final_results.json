@@ -6,130 +6,130 @@
       2023,
       2024
     ],
-    "n_train": 19232,
-    "n_test": 6855,
+    "n_train": 19487,
+    "n_test": 6938,
     "overall": {
       "Baseline (last year, same round)": {
-        "MAE": 34.62,
-        "RMSE": 45.01,
-        "R2": 0.834
+        "MAE": 34.38,
+        "RMSE": 44.55,
+        "R2": 0.84
       },
       "Ridge on delta": {
-        "MAE": 60.75,
-        "RMSE": 74.45,
-        "R2": 0.547
+        "MAE": 62.46,
+        "RMSE": 76.21,
+        "R2": 0.532
       },
       "Random Forest on delta": {
-        "MAE": 39.19,
-        "RMSE": 52.06,
-        "R2": 0.778
+        "MAE": 38.67,
+        "RMSE": 50.75,
+        "R2": 0.792
       },
       "Gradient Boosting (L1) on delta": {
-        "MAE": 36.03,
-        "RMSE": 47.17,
-        "R2": 0.818
+        "MAE": 35.65,
+        "RMSE": 46.62,
+        "R2": 0.825
       },
       "Ensemble Ridge+RF+GBM": {
-        "MAE": 39.07,
-        "RMSE": 51.38,
-        "R2": 0.784
+        "MAE": 38.86,
+        "RMSE": 50.98,
+        "R2": 0.79
       },
       "Baseline + 0.5 x GBM (shrunk)": {
-        "MAE": 34.1,
-        "RMSE": 44.17,
-        "R2": 0.84
+        "MAE": 33.76,
+        "RMSE": 43.67,
+        "R2": 0.846
       }
     },
     "per_round": {
       "Round 1": {
-        "n": 2002,
-        "Baseline (last year, same round)": 29.6,
-        "Ridge on delta": 53.7,
-        "Random Forest on delta": 37.0,
-        "Gradient Boosting (L1) on delta": 33.7,
-        "Ensemble Ridge+RF+GBM": 35.9,
-        "Baseline + 0.5 x GBM (shrunk)": 30.7
+        "n": 2031,
+        "Baseline (last year, same round)": 29.1,
+        "Ridge on delta": 54.9,
+        "Random Forest on delta": 36.5,
+        "Gradient Boosting (L1) on delta": 32.9,
+        "Ensemble Ridge+RF+GBM": 34.9,
+        "Baseline + 0.5 x GBM (shrunk)": 29.9
       },
       "Round 2": {
-        "n": 1461,
+        "n": 1480,
         "Baseline (last year, same round)": 30.9,
-        "Ridge on delta": 57.2,
-        "Random Forest on delta": 38.2,
-        "Gradient Boosting (L1) on delta": 34.6,
-        "Ensemble Ridge+RF+GBM": 37.3,
-        "Baseline + 0.5 x GBM (shrunk)": 31.9
+        "Ridge on delta": 59.0,
+        "Random Forest on delta": 37.8,
+        "Gradient Boosting (L1) on delta": 34.1,
+        "Ensemble Ridge+RF+GBM": 36.8,
+        "Baseline + 0.5 x GBM (shrunk)": 31.5
       },
       "Round 3": {
-        "n": 910,
-        "Baseline (last year, same round)": 37.0,
-        "Ridge on delta": 66.5,
-        "Random Forest on delta": 45.0,
-        "Gradient Boosting (L1) on delta": 40.0,
-        "Ensemble Ridge+RF+GBM": 44.3,
-        "Baseline + 0.5 x GBM (shrunk)": 37.7
+        "n": 918,
+        "Baseline (last year, same round)": 36.6,
+        "Ridge on delta": 68.5,
+        "Random Forest on delta": 44.1,
+        "Gradient Boosting (L1) on delta": 39.2,
+        "Ensemble Ridge+RF+GBM": 43.9,
+        "Baseline + 0.5 x GBM (shrunk)": 37.0
       },
       "Special Round 1": {
-        "n": 1190,
-        "Baseline (last year, same round)": 34.4,
-        "Ridge on delta": 62.6,
-        "Random Forest on delta": 38.5,
-        "Gradient Boosting (L1) on delta": 34.5,
-        "Ensemble Ridge+RF+GBM": 37.7,
-        "Baseline + 0.5 x GBM (shrunk)": 33.0
+        "n": 1205,
+        "Baseline (last year, same round)": 34.5,
+        "Ridge on delta": 64.5,
+        "Random Forest on delta": 38.3,
+        "Gradient Boosting (L1) on delta": 34.8,
+        "Ensemble Ridge+RF+GBM": 38.4,
+        "Baseline + 0.5 x GBM (shrunk)": 33.5
       },
       "Special Round 2": {
-        "n": 664,
-        "Baseline (last year, same round)": 43.8,
-        "Ridge on delta": 72.3,
-        "Random Forest on delta": 41.4,
-        "Gradient Boosting (L1) on delta": 39.3,
-        "Ensemble Ridge+RF+GBM": 44.0,
-        "Baseline + 0.5 x GBM (shrunk)": 39.1
+        "n": 671,
+        "Baseline (last year, same round)": 43.9,
+        "Ridge on delta": 74.8,
+        "Random Forest on delta": 41.3,
+        "Gradient Boosting (L1) on delta": 39.6,
+        "Ensemble Ridge+RF+GBM": 44.8,
+        "Baseline + 0.5 x GBM (shrunk)": 39.3
       },
       "National Spot Round": {
-        "n": 628,
-        "Baseline (last year, same round)": 46.5,
-        "Ridge on delta": 67.5,
-        "Random Forest on delta": 39.1,
-        "Gradient Boosting (L1) on delta": 40.8,
-        "Ensemble Ridge+RF+GBM": 43.3,
-        "Baseline + 0.5 x GBM (shrunk)": 41.6
+        "n": 633,
+        "Baseline (last year, same round)": 46.1,
+        "Ridge on delta": 69.1,
+        "Random Forest on delta": 38.0,
+        "Gradient Boosting (L1) on delta": 40.3,
+        "Ensemble Ridge+RF+GBM": 43.6,
+        "Baseline + 0.5 x GBM (shrunk)": 41.3
       }
     },
     "paired_gain_vs_baseline": {
       "Ridge on delta": {
-        "mean_gain": -26.13,
+        "mean_gain": -28.08,
         "ci95": [
-          -27.02,
-          -25.3
+          -29.03,
+          -27.2
         ]
       },
       "Random Forest on delta": {
-        "mean_gain": -4.57,
+        "mean_gain": -4.29,
         "ci95": [
-          -5.37,
-          -3.89
+          -4.94,
+          -3.56
         ]
       },
       "Gradient Boosting (L1) on delta": {
-        "mean_gain": -1.41,
+        "mean_gain": -1.27,
         "ci95": [
-          -1.98,
-          -0.86
+          -1.8,
+          -0.76
         ]
       },
       "Ensemble Ridge+RF+GBM": {
-        "mean_gain": -4.45,
+        "mean_gain": -4.48,
         "ci95": [
-          -5.09,
-          -3.88
+          -5.07,
+          -3.93
         ]
       },
       "Baseline + 0.5 x GBM (shrunk)": {
-        "mean_gain": 0.53,
+        "mean_gain": 0.62,
         "ci95": [
-          0.2,
-          0.79
+          0.32,
+          0.93
         ]
       }
     }
@@ -142,130 +142,130 @@
       2024,
       2025
     ],
-    "n_train": 26087,
-    "n_test": 6523,
+    "n_train": 26425,
+    "n_test": 6595,
     "overall": {
       "Baseline (last year, same round)": {
-        "MAE": 31.5,
-        "RMSE": 43.25,
-        "R2": 0.856
-      },
-      "Ridge on delta": {
-        "MAE": 38.85,
-        "RMSE": 49.35,
-        "R2": 0.812
-      },
-      "Random Forest on delta": {
-        "MAE": 32.38,
-        "RMSE": 42.93,
-        "R2": 0.858
-      },
-      "Gradient Boosting (L1) on delta": {
-        "MAE": 31.68,
-        "RMSE": 42.56,
+        "MAE": 31.18,
+        "RMSE": 42.77,
         "R2": 0.86
       },
+      "Ridge on delta": {
+        "MAE": 38.24,
+        "RMSE": 48.6,
+        "R2": 0.819
+      },
+      "Random Forest on delta": {
+        "MAE": 32.95,
+        "RMSE": 43.46,
+        "R2": 0.855
+      },
+      "Gradient Boosting (L1) on delta": {
+        "MAE": 31.3,
+        "RMSE": 42.02,
+        "R2": 0.864
+      },
       "Ensemble Ridge+RF+GBM": {
-        "MAE": 29.85,
-        "RMSE": 40.56,
-        "R2": 0.873
+        "MAE": 29.6,
+        "RMSE": 40.13,
+        "R2": 0.876
       },
       "Baseline + 0.5 x GBM (shrunk)": {
-        "MAE": 30.49,
-        "RMSE": 41.65,
-        "R2": 0.866
+        "MAE": 30.26,
+        "RMSE": 41.29,
+        "R2": 0.869
       }
     },
     "per_round": {
       "Round 1": {
-        "n": 1933,
-        "Baseline (last year, same round)": 29.5,
-        "Ridge on delta": 36.7,
-        "Random Forest on delta": 32.7,
-        "Gradient Boosting (L1) on delta": 31.7,
-        "Ensemble Ridge+RF+GBM": 30.3,
-        "Baseline + 0.5 x GBM (shrunk)": 30.0
-      },
-      "Round 2": {
-        "n": 1365,
-        "Baseline (last year, same round)": 28.6,
-        "Ridge on delta": 36.7,
-        "Random Forest on delta": 32.7,
-        "Gradient Boosting (L1) on delta": 31.7,
-        "Ensemble Ridge+RF+GBM": 29.4,
+        "n": 1958,
+        "Baseline (last year, same round)": 28.9,
+        "Ridge on delta": 35.9,
+        "Random Forest on delta": 33.2,
+        "Gradient Boosting (L1) on delta": 30.9,
+        "Ensemble Ridge+RF+GBM": 29.8,
         "Baseline + 0.5 x GBM (shrunk)": 29.5
       },
+      "Round 2": {
+        "n": 1383,
+        "Baseline (last year, same round)": 28.4,
+        "Ridge on delta": 36.2,
+        "Random Forest on delta": 33.7,
+        "Gradient Boosting (L1) on delta": 31.2,
+        "Ensemble Ridge+RF+GBM": 29.3,
+        "Baseline + 0.5 x GBM (shrunk)": 29.2
+      },
       "Round 3": {
-        "n": 748,
-        "Baseline (last year, same round)": 28.8,
-        "Ridge on delta": 39.5,
-        "Random Forest on delta": 33.5,
-        "Gradient Boosting (L1) on delta": 32.7,
-        "Ensemble Ridge+RF+GBM": 29.6,
-        "Baseline + 0.5 x GBM (shrunk)": 29.8
+        "n": 757,
+        "Baseline (last year, same round)": 28.4,
+        "Ridge on delta": 38.6,
+        "Random Forest on delta": 34.2,
+        "Gradient Boosting (L1) on delta": 31.8,
+        "Ensemble Ridge+RF+GBM": 29.2,
+        "Baseline + 0.5 x GBM (shrunk)": 29.3
       },
       "Special Round 1": {
-        "n": 1190,
+        "n": 1202,
         "Baseline (last year, same round)": 32.0,
-        "Ridge on delta": 39.5,
-        "Random Forest on delta": 31.0,
-        "Gradient Boosting (L1) on delta": 30.4,
+        "Ridge on delta": 39.0,
+        "Random Forest on delta": 31.4,
+        "Gradient Boosting (L1) on delta": 30.5,
         "Ensemble Ridge+RF+GBM": 28.9,
-        "Baseline + 0.5 x GBM (shrunk)": 29.6
+        "Baseline + 0.5 x GBM (shrunk)": 29.8
       },
       "Special Round 2": {
-        "n": 607,
-        "Baseline (last year, same round)": 37.3,
-        "Ridge on delta": 43.6,
-        "Random Forest on delta": 32.3,
-        "Gradient Boosting (L1) on delta": 32.0,
-        "Ensemble Ridge+RF+GBM": 30.4,
+        "n": 612,
+        "Baseline (last year, same round)": 37.0,
+        "Ridge on delta": 43.1,
+        "Random Forest on delta": 32.6,
+        "Gradient Boosting (L1) on delta": 32.2,
+        "Ensemble Ridge+RF+GBM": 30.1,
         "Baseline + 0.5 x GBM (shrunk)": 32.7
       },
       "National Spot Round": {
-        "n": 680,
-        "Baseline (last year, same round)": 40.0,
-        "Ridge on delta": 43.1,
-        "Random Forest on delta": 32.0,
-        "Gradient Boosting (L1) on delta": 32.2,
-        "Ensemble Ridge+RF+GBM": 31.0,
-        "Baseline + 0.5 x GBM (shrunk)": 34.1
+        "n": 683,
+        "Baseline (last year, same round)": 39.9,
+        "Ridge on delta": 42.6,
+        "Random Forest on delta": 32.2,
+        "Gradient Boosting (L1) on delta": 32.4,
+        "Ensemble Ridge+RF+GBM": 30.9,
+        "Baseline + 0.5 x GBM (shrunk)": 34.3
       }
     },
     "paired_gain_vs_baseline": {
       "Ridge on delta": {
-        "mean_gain": -7.36,
+        "mean_gain": -7.06,
         "ci95": [
-          -7.95,
-          -6.76
+          -7.65,
+          -6.5
         ]
       },
       "Random Forest on delta": {
-        "mean_gain": -0.88,
+        "mean_gain": -1.77,
         "ci95": [
-          -1.4,
-          -0.35
+          -2.3,
+          -1.24
         ]
       },
       "Gradient Boosting (L1) on delta": {
-        "mean_gain": -0.18,
+        "mean_gain": -0.12,
         "ci95": [
-          -0.66,
-          0.24
+          -0.51,
+          0.28
         ]
       },
       "Ensemble Ridge+RF+GBM": {
-        "mean_gain": 1.64,
+        "mean_gain": 1.59,
         "ci95": [
-          1.3,
-          1.98
+          1.28,
+          1.91
         ]
       },
       "Baseline + 0.5 x GBM (shrunk)": {
-        "mean_gain": 1.01,
+        "mean_gain": 0.93,
         "ci95": [
-          0.79,
-          1.22
+          0.7,
+          1.13
         ]
       }
     }

@@ -156,6 +156,7 @@ async def get_closing_reference(db, institute_code: str,
                if len(scores) > 1
                else reference_score * 0.08)
     std_dev = max(std_dev, 8.0)
+    actual_score = reference_score      # last year's real closing score
 
     if round1_only and most_recent_year == await _latest_ccmt_year(db):
         moved = equivalent_score(reference_score, most_recent_year)
@@ -165,6 +166,7 @@ async def get_closing_reference(db, institute_code: str,
 
     return {
         "score":   round(reference_score, 1),
+        "raw_score": round(actual_score, 1),
         "std_dev": round(std_dev, 1),
         "years":   len(by_year),
         "year":    most_recent_year,
@@ -288,6 +290,7 @@ async def score_nit_programme(db, nit, programme, student,
             round_table["cells"].get((nit_code, branch, cat_key), {})
         )
         reference_year = round_fc["basis_year"]
+        reference_actual  = predicted_closing
     else:
         ref = await get_closing_reference(
             db, nit_code, branch, cat_key
@@ -298,6 +301,8 @@ async def score_nit_programme(db, nit, programme, student,
         std_dev           = ref["std_dev"]
         years_available   = ref["years"]
         reference_year    = ref["year"]
+        # real last-year score; "score" may be moved to this year's scale
+        reference_actual  = ref.get("raw_score", ref["score"])
 
     if predicted_closing is None:
         return None
@@ -449,7 +454,7 @@ async def score_nit_programme(db, nit, programme, student,
         "nirf_rank_display":       nit.get("nirf_rank_display"),
         "nirf_rank_exact":         nit.get("nirf_rank_exact"),
         "predicted_closing_score": predicted_closing,
-        "reference_closing_score": predicted_closing,
+        "reference_closing_score": reference_actual,
         "reference_year":          reference_year,
         "score_volatility":        std_dev,
         "years_of_data":           years_available,

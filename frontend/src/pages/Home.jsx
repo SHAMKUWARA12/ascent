@@ -65,8 +65,8 @@ export default function Home() {
               desc: "Automatically detects your home state NIT quota advantage"
             },
             {
-              title: "5 Years of CCMT Data",
-              desc: "Predictions based on 2021–2025 historical cutoff scores"
+              title: "6 Years of CCMT Data",
+              desc: "Predictions based on 2021–2026 historical cutoff scores"
             }
           ].map((f, i) => (
             <div key={i} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">

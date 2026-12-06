@@ -73,8 +73,8 @@ function NITCard({ nit, rank }) {
             </p>
             <p className="text-xs text-blue-500 mt-2">
               ⚠️ Scores shown are actual {nit.reference_year || ''} CCMT closing
-              scores, not predictions. Our back-test found last year's closing
-              score is the most reliable pre-counselling reference.
+              scores. Admission chances use them adjusted to this year's GATE
+              paper once its statistics are published.
             </p>
               </div>
         </div>
