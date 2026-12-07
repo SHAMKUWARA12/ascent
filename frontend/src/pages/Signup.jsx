@@ -96,9 +96,9 @@ export default function Signup() {
               name="password"
               value={form.password}
               onChange={handleChange}
-              placeholder="minimum 6 characters"
+              placeholder="8+ characters, with a letter and a digit"
               required
-              minLength={6}
+              minLength={8}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-400"
             />
           </div>

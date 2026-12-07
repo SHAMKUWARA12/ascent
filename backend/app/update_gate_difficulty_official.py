@@ -62,9 +62,9 @@ OFFICIAL_CUTOFFS = {
             "organising_iit": "IISc Bangalore"
         },
         "DA": {
-            "general": 38.2,
-            "obc_ews": 34.3,
-            "sc_st_pwd": 25.4,
+            "general": 37.1,
+            "obc_ews": 33.3,
+            "sc_st_pwd": 24.7,
             "organising_iit": "IISc Bangalore"
         }
     },
@@ -76,9 +76,9 @@ OFFICIAL_CUTOFFS = {
             "organising_iit": "IIT Roorkee"
         },
         "DA": {
-            "general": 33.3,
-            "obc_ews": 29.9,
-            "sc_st_pwd": 22.2,
+            "general": 29.0,
+            "obc_ews": 26.1,
+            "sc_st_pwd": 19.3,
             "organising_iit": "IIT Roorkee"
         }
     },
@@ -90,13 +90,26 @@ OFFICIAL_CUTOFFS = {
             "organising_iit": "IIT Guwahati"
         },
         "DA": {
-            "general": 33.0,
-            "obc_ews": 29.7,
-            "sc_st_pwd": 22.0,
+            "general": 26.4,
+            "obc_ews": 23.7,
+            "sc_st_pwd": 17.5,
             "organising_iit": "IIT Guwahati"
         }
     }
 }
+
+
+def paper_filter(year, paper):
+    """
+    Document of ONE paper in ONE year. Older documents made before the
+    paper field existed belong to CS, so they match CS only. Matching
+    on the year alone let the DA paper overwrite the CS document.
+    """
+    if paper == "CS":
+        return {"year": year, "$or": [
+            {"gate_paper": "CS"}, {"gate_paper": {"$exists": False}}
+        ]}
+    return {"year": year, "gate_paper": paper}
 
 
 async def update_official_cutoffs():
@@ -114,7 +127,7 @@ async def update_official_cutoffs():
         for paper, cutoffs in papers.items():
 
             existing = await db["gate_difficulty"].find_one(
-                {"year": year}
+                paper_filter(year, paper)
             )
 
             fields_to_set = {
@@ -128,7 +141,7 @@ async def update_official_cutoffs():
 
             if existing:
                 await db["gate_difficulty"].update_one(
-                    {"year": year},
+                    paper_filter(year, paper),
                     {"$set": fields_to_set}
                 )
                 updated += 1
