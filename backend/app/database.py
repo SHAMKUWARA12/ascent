@@ -1,6 +1,7 @@
 from motor.motor_asyncio import AsyncIOMotorClient
 from dotenv import load_dotenv
 import os
+from fastapi import HTTPException
 
 load_dotenv()
 
@@ -23,4 +24,8 @@ async def close_db():
         print("MongoDB connection closed")
 
 def get_db():
-    return db
+    if db is None:
+        raise HTTPException(
+            status_code=503, detail="Database is not connected"
+        )
+    return db

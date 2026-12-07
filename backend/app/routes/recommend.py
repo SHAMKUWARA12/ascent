@@ -234,6 +234,24 @@ def is_stale(result: dict, latest_year) -> bool:
                 and ry < latest_year - (STALE_YEARS - 1))
 
 
+def build_sentiment_lookup(docs) -> dict:
+    """
+    {nit_code: overall_score} from nit_sentiment documents.
+    A document with no nit_code or no usable score (missing, not a
+    number, outside 0-10) is skipped, so that NIT gets the neutral 6.0
+    instead of the whole request failing.
+    """
+    lookup = {}
+    for doc in docs or []:
+        code  = doc.get("nit_code")
+        score = doc.get("overall_score")
+        if (code and isinstance(score, (int, float))
+                and not isinstance(score, bool)
+                and 0 <= score <= 10):
+            lookup[code] = float(score)
+    return lookup
+
+
 def quality_score(n: dict) -> float:
     """
     Institute quality for ORDERING a list: NIRF + sentiment + branch
@@ -262,8 +280,8 @@ async def score_nit_programme(db, nit, programme, student,
     year's table is published (see get_closing_reference).
     """
 
-    gate_score = student.get("gate_score", 0)
-    category   = student.get("category", "UR").upper()
+    gate_score = student.get("gate_score") or 0
+    category   = (student.get("category") or "UR").upper()
 
     cat_map = {
         "UR": "UR", "GENERAL": "UR",
@@ -309,7 +327,7 @@ async def score_nit_programme(db, nit, programme, student,
         return None
 
     # GATE paper eligibility check
-    student_paper   = student.get("gate_paper", "CS").upper()
+    student_paper   = (student.get("gate_paper") or "CS").upper()
     accepted_papers = programme.get("gate_papers", ["CS"])
     if student_paper not in accepted_papers:
         return None
@@ -515,10 +533,7 @@ async def get_recommendations(token: str = Depends(get_token)):
     sentiment_docs = await db["nit_sentiment"].find(
         {}, {"_id": 0}
     ).to_list(length=100)
-    sentiment_lookup = {
-        doc["nit_code"]: doc["overall_score"]
-        for doc in sentiment_docs
-    }
+    sentiment_lookup = build_sentiment_lookup(sentiment_docs)
 
     nits = await db["nits"].find(
         {}, {"_id": 0}
@@ -562,4 +577,4 @@ async def get_recommendations(token: str = Depends(get_token)):
         "safe":           safe,
         "target":         target,
         "ambitious":      ambitious
-    }
+    }

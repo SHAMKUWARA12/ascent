@@ -20,7 +20,8 @@ ROUND_PART = {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 3}
 
 async def get_scored_nits(student, db, round_name=None):
     from app.routes.recommend import (
-        score_nit_programme, get_latest_year, is_stale
+        score_nit_programme, get_latest_year, is_stale,
+        build_sentiment_lookup
     )
     from app.round_forecast import load_table
 
@@ -33,10 +34,7 @@ async def get_scored_nits(student, db, round_name=None):
     sentiment_docs = await db["nit_sentiment"].find(
         {}, {"_id": 0}
     ).to_list(length=100)
-    sentiment_lookup = {
-        doc["nit_code"]: doc["overall_score"]
-        for doc in sentiment_docs
-    }
+    sentiment_lookup = build_sentiment_lookup(sentiment_docs)
 
     latest_year = await get_latest_year(db)
 
@@ -387,10 +385,8 @@ async def advisor(
     sentiment_docs = await db["nit_sentiment"].find(
         {}, {"_id": 0}
     ).to_list(length=100)
-    sentiment_lookup = {
-        doc["nit_code"]: doc["overall_score"]
-        for doc in sentiment_docs
-    }
+    from app.routes.recommend import build_sentiment_lookup
+    sentiment_lookup = build_sentiment_lookup(sentiment_docs)
 
     current_nit_doc = None
     target_nit_doc  = None
@@ -471,9 +467,9 @@ async def advisor(
         "SC": "SC", "ST": "ST", "EWS": "EWS"
     }
     cat_key    = cat_map.get(
-        student.get("category", "UR").upper(), "UR"
+        (student.get("category") or "UR").upper(), "UR"
     )
-    gate_score = student.get("gate_score", 0)
+    gate_score = student.get("gate_score") or 0
 
     target_nit_code = target_nit_doc.get("nit_code", "")
 
@@ -764,4 +760,4 @@ def _all_options_explanation():
             "risk":       "NONE — you keep current branch if nothing better.",
             "safe":       True
         }
-    }
+    }

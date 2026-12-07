@@ -4,6 +4,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
+from pymongo.errors import PyMongoError
 from app.database import connect_db, close_db
 from app.routes import nits
 from app.routes import auth       
@@ -69,6 +70,15 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
     )
 
 
+@app.exception_handler(PyMongoError)
+async def database_error_handler(request: Request, exc: PyMongoError):
+    """MongoDB down or slow: answer 503 with a readable message."""
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Database is unavailable. Please try again shortly."},
+    )
+
+
 @app.get("/")
 def root():
     return {
@@ -79,4 +89,4 @@ def root():
 
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    return {"status": "healthy"}

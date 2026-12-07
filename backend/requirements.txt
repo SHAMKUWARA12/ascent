@@ -1,0 +1,15 @@
+# ASCENT backend: what the API needs to run.
+# Versions are the ones in the project's working virtual environment (Python 3.12).
+# Install:  pip install -r requirements.txt
+fastapi==0.141.1
+uvicorn==0.52.0
+pydantic==2.13.4
+motor==3.7.1
+pymongo==4.17.0
+python-jose==3.5.0
+passlib==1.7.4
+# passlib 1.7.4 breaks with bcrypt 4.1 and newer. Keep this pin.
+bcrypt==4.0.1
+python-dotenv==1.2.2
+python-multipart==0.0.32
+pdfplumber==0.11.10

@@ -1,0 +1,6 @@
+# For running the tests.
+# Install:  pip install -r requirements-dev.txt
+-r requirements.txt
+pytest>=8
+# needed by FastAPI's TestClient
+httpx>=0.27
