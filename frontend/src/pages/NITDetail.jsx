@@ -215,15 +215,26 @@ export default function NITDetail() {
                   </div>
 
                   <div className="p-2.5 bg-white border border-gray-200 rounded-lg">
-                    <p className="text-[11px] font-medium text-gray-500">Hostel</p>
+                    <p className="text-[11px] font-medium text-gray-500">Hostel + mess</p>
                     <p className="text-sm font-semibold text-emerald-600 mt-0.5">
-                      Available
+                      {nit.fee_structure.hostel_known && nit.fee_structure.hostel_year1 != null
+                        ? `~₹${(
+                            (nit.fee_structure.hostel_year1 +
+                              (nit.fee_structure.mess_year1 || 0)) / 1000
+                          ).toFixed(0)}k`
+                        : 'Not listed'}
+                      {nit.fee_structure.hostel_known && (
+                        <span className="text-xs font-normal text-gray-500">/yr</span>
+                      )}
                     </p>
                   </div>
                 </div>
 
                 <p className="text-[11px] text-gray-400 mt-2 text-center">
-                  ⚠️ Approx annual fees. Verify at official NIT website.
+                  ⚠️ First-year figures for 2026-27
+                  {nit.fee_structure.estimated ? ' (partly estimated)' : ''}
+                  {nit.fee_structure.data_quality === 'official' ? '' : ', some from unofficial copies'}.
+                  Verify at the official NIT website.
                 </p>
               </div>
             ) : (

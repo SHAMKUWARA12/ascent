@@ -110,7 +110,7 @@ The tests use an in-memory stand-in for MongoDB, so they need no database. They 
 
 ## Known limits
 
-- Fee figures are approximate. Some NITs use 2023-24 or 2024-25 fee documents, and a few are still marked pending.
+- Fee figures are first-year 2026-27 values taken from NIT fee notices. Some come from unofficial copies and some later semesters are estimated, and each NIT record says which. NIT Patna and NIT Andhra Pradesh have no M.Tech fee document yet. Fees do not include refundable deposits, single-room supplements or DASA/CIWG fees.
 - The probability bands in Factor 1 have not been calibrated against outcomes yet.
 - The equivalent-score rule uses the GATE Computer Science tables. Its fit for Data Science and Artificial Intelligence candidates has not been tested.
 - Sentiment (Factor 3) is being rebuilt. Until then every NIT without a stored score gets the neutral value.

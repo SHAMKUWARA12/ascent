@@ -405,9 +405,10 @@ async def score_nit_programme(db, nit, programme, student,
     home_bonus = 5 if nit.get("name") == home_nit else 0
 
     # ── COST vs BUDGET (informational, NOT a scoring factor) ──
-    # Annual cost = approx annual fee for the student's category
-    # + hostel (2 semesters) when the student needs a hostel.
-    # Excludes mess, one-time fees and deposits (see NIT fee note).
+    # Annual cost = year-1 institute dues for the student's category
+    # + hostel and mess (2 semesters each) when the student needs a hostel.
+    # Excludes refundable deposits and the single-room supplement.
+    # Missing hostel / mess figures count as 0, so the cost is a floor.
     annual_cost   = None
     within_budget = None
     budget_gap    = None
@@ -420,11 +421,14 @@ async def score_nit_programme(db, nit, programme, student,
     if base_fee:
         annual_cost = base_fee
         if student.get("hostel_needed", True):
-            annual_cost += 2 * (
-                nit.get("hostel_per_semester")
-                or fee.get("hostel_per_semester")
-                or 0
-            )
+            hostel_year = fee.get("hostel_year1")
+            if hostel_year is None:
+                hostel_year = 2 * (
+                    nit.get("hostel_per_semester")
+                    or fee.get("hostel_per_semester")
+                    or 0
+                )
+            annual_cost += hostel_year + (fee.get("mess_year1") or 0)
         budget = student.get("fee_budget")
         if budget:
             within_budget = annual_cost <= budget

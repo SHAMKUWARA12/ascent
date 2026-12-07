@@ -81,7 +81,7 @@ def list_warnings(preferences: list, check_safe: bool = True) -> list:
     if over:
         warnings.append(
             f"{over} option(s) are above your yearly fee budget "
-            "(approx fee + hostel). They stay in the list but are marked."
+            "(first-year fee + hostel + mess). They stay in the list but are marked."
         )
     return warnings
 
