@@ -72,6 +72,7 @@ async def save_personal_details(
 
     home_state_nits = {
         "Andhra Pradesh":   "NIT Andhra Pradesh",
+        "Arunachal Pradesh": "NIT Arunachal Pradesh",
         "Assam":            "NIT Silchar",
         "Bihar":            "NIT Patna",
         "Chhattisgarh":     "NIT Raipur",
@@ -80,6 +81,7 @@ async def save_personal_details(
         "Gujarat":          "NIT Surat",
         "Haryana":          "NIT Kurukshetra",
         "Himachal Pradesh": "NIT Hamirpur",
+        "Jammu and Kashmir": "NIT Srinagar",
         "Jharkhand":        "NIT Jamshedpur",
         "Karnataka":        "NIT Surathkal",
         "Kerala":           "NIT Calicut",
@@ -90,6 +92,7 @@ async def save_personal_details(
         "Mizoram":          "NIT Mizoram",
         "Nagaland":         "NIT Nagaland",
         "Odisha":           "NIT Rourkela",
+        "Puducherry":       "NIT Puducherry",
         "Punjab":           "NIT Jalandhar",
         "Rajasthan":        "NIT Jaipur",
         "Sikkim":           "NIT Sikkim",

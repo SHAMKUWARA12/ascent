@@ -136,3 +136,16 @@ def test_cors_allows_dev_origin_only(client):
     bad = client.options(f"{API}/profile", headers={
         "Origin": "http://evil.com", "Access-Control-Request-Method": "GET"})
     assert bad.headers.get("access-control-allow-origin") is None
+
+
+def test_every_state_with_an_nit_gets_a_home_nit(client):
+    h = headers(client)
+    for state, nit in [("Jammu and Kashmir", "NIT Srinagar"),
+                       ("Puducherry", "NIT Puducherry"),
+                       ("Arunachal Pradesh", "NIT Arunachal Pradesh"),
+                       ("Assam", "NIT Silchar")]:
+        r = client.post(f"{API}/profile/personal", json={
+            "gender": "Male", "pwd_status": False, "domicile_state": state},
+            headers=h)
+        assert r.status_code == 200
+        assert r.json()["home_state_advantage"].endswith(nit), state

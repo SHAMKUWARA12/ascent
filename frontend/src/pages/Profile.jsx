@@ -85,7 +85,7 @@ export default function Profile() {
   const [constraints, setConstraints] = useState({
     risk_appetite: "Moderate",
     mtech_goal: "Industry",
-    fee_budget: 150000,
+    fee_budget: 250000,
     hostel_needed: true,
     has_backlogs: false,
     btech_cgpa: "",
@@ -155,7 +155,7 @@ export default function Profile() {
         setConstraints({
           risk_appetite: p.risk_appetite ?? "Moderate",
           mtech_goal: p.mtech_goal ?? "Industry",
-          fee_budget: p.fee_budget ?? 150000,
+          fee_budget: p.fee_budget ?? 250000,
           hostel_needed: p.hostel_needed ?? true,
           has_backlogs: p.has_backlogs ?? false,
           btech_cgpa: p.btech_cgpa ?? "",
@@ -494,6 +494,7 @@ export default function Profile() {
                     setPersonal({ ...personal, domicile_state: state });
                     const mapping = {
                       "Andhra Pradesh": "NIT Andhra Pradesh",
+                      "Arunachal Pradesh": "NIT Arunachal Pradesh",
                       Assam: "NIT Silchar",
                       Bihar: "NIT Patna",
                       Chhattisgarh: "NIT Raipur",
@@ -502,6 +503,7 @@ export default function Profile() {
                       Gujarat: "NIT Surat",
                       Haryana: "NIT Kurukshetra",
                       "Himachal Pradesh": "NIT Hamirpur",
+                      "Jammu and Kashmir": "NIT Srinagar",
                       Jharkhand: "NIT Jamshedpur",
                       Karnataka: "NIT Surathkal",
                       Kerala: "NIT Calicut",
@@ -512,6 +514,7 @@ export default function Profile() {
                       Mizoram: "NIT Mizoram",
                       Nagaland: "NIT Nagaland",
                       Odisha: "NIT Rourkela",
+                      Puducherry: "NIT Puducherry",
                       Punjab: "NIT Jalandhar",
                       Rajasthan: "NIT Jaipur",
                       Sikkim: "NIT Sikkim",
@@ -529,6 +532,7 @@ export default function Profile() {
                   <option value="">Select your state</option>
                   {[
                     "Andhra Pradesh",
+                    "Arunachal Pradesh",
                     "Assam",
                     "Bihar",
                     "Chhattisgarh",
@@ -537,6 +541,7 @@ export default function Profile() {
                     "Gujarat",
                     "Haryana",
                     "Himachal Pradesh",
+                    "Jammu and Kashmir",
                     "Jharkhand",
                     "Karnataka",
                     "Kerala",
@@ -547,6 +552,7 @@ export default function Profile() {
                     "Mizoram",
                     "Nagaland",
                     "Odisha",
+                    "Puducherry",
                     "Punjab",
                     "Rajasthan",
                     "Sikkim",
@@ -764,7 +770,7 @@ export default function Profile() {
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-700 mb-1 block">
-                  Fee Budget (per year in Rs)
+                  Fee Budget (per year in Rs, fees + hostel + mess)
                 </label>
                 <input
                   type="number"

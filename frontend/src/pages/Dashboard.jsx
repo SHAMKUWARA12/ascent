@@ -53,7 +53,7 @@ function NITCard({ nit, rank }) {
               </p>
               {nit.home_state && (
                 <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">
-                  🏠 Home State
+                  🏠 Home state NIT
                 </span>
               )}
               <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${bucketBadge[nit.bucket]}`}>

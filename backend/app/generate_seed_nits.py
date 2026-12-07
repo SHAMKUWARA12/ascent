@@ -130,7 +130,6 @@ async def generate_nits():
                     "UR": None, "OBC": None, "SC": None,
                     "ST": None, "EWS": None, "total": None
                 },
-                "fee_annual":    None,
                 "historical_record_count": info["record_count"],
             })
 
