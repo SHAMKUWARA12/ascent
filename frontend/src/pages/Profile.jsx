@@ -93,7 +93,7 @@ export default function Profile() {
 
   // Load branch list from backend
   useEffect(() => {
-    fetch("http://localhost:8000/api/v1/nits")
+    fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1"}/nits`)
       .then((r) => r.json())
       .then((data) => {
         const branchSet = new Map();
@@ -579,7 +579,7 @@ export default function Profile() {
               </div>
               {homeNIT && (
                 <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-green-700 text-sm">
-                  🏠 Home state NIT — <strong>{homeNIT}</strong>
+                  🏠 Home state NIT — <strong>{homeNIT}</strong>. It is ranked higher in your choice list.
                 </div>
               )}
             </div>

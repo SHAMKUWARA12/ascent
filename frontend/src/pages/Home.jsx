@@ -61,8 +61,8 @@ export default function Home() {
               desc: "Data-driven advice after every round result"
             },
             {
-              title: "Home State Advantage",
-              desc: "Automatically detects your home state NIT quota advantage"
+              title: "Home State Bonus",
+              desc: "Detects your home state NIT and ranks it higher in your choice list"
             },
             {
               title: "6 Years of CCMT Data",
