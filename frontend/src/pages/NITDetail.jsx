@@ -147,7 +147,7 @@ export default function NITDetail() {
             <div>
               <p className="text-xs text-gray-400 mb-1">Data Source</p>
               <p className="font-medium text-gray-800 text-xs">
-                CCMT OR-CR real scraped data (2021-2025)
+                CCMT OR-CR real scraped data (2021-2026)
               </p>
             </div>
           </div>

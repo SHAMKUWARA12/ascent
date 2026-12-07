@@ -142,7 +142,7 @@ async def generate_nits():
             "nirf_rank":      meta["nirf_rank"],
             "nirf_rank_sort": meta["nirf_rank_sort"],
             "mtech_programs": mtech_programs,
-            "data_source":    "CCMT OR-CR real scraped data (2021-2025)",
+            "data_source":    "CCMT OR-CR real scraped data (2021-2026)",
         })
 
     await db["nits"].delete_many({})
