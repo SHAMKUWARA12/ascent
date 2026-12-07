@@ -4,9 +4,9 @@ import math
 import os
 import statistics
 import time
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from app.database import get_db
-from app.auth import decode_token
+from app.auth import decode_token, get_token
 
 router = APIRouter()
 
@@ -490,7 +490,7 @@ async def score_nit_programme(db, nit, programme, student,
 
 
 @router.get("/recommend")
-async def get_recommendations(token: str):
+async def get_recommendations(token: str = Depends(get_token)):
     db = get_db()
 
     payload = decode_token(token)

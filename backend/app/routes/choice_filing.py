@@ -1,6 +1,6 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from app.database import get_db
-from app.auth import decode_token
+from app.auth import decode_token, get_token
 from app.routes.recommend import quality_key
 
 router = APIRouter()
@@ -145,7 +145,7 @@ def generate_preference_list(scored: list, student=None) -> list:
 
 
 @router.get("/choice-filing/part1")
-async def get_choice_filing_part1(token: str):
+async def get_choice_filing_part1(token: str = Depends(get_token)):
     db = get_db()
 
     payload = decode_token(token)
@@ -186,7 +186,7 @@ async def get_choice_filing_part1(token: str):
 
 @router.get("/choice-filing/round-list")
 async def get_round_list(
-    token: str,
+    token: str = Depends(get_token),
     part: int = 1,
     current_nit: str = "",
     current_branch: str = ""
@@ -284,7 +284,7 @@ async def get_round_list(
 
 @router.post("/choice-filing/part2")
 async def get_choice_filing_part2(
-    token: str,
+    token: str = Depends(get_token),
     current_allocation: str = "No seat"
 ):
     db = get_db()
@@ -344,7 +344,7 @@ async def get_choice_filing_part2(
 
 @router.post("/advisor")
 async def advisor(
-    token: str,
+    token: str = Depends(get_token),
     current_nit: str    = "",
     current_branch: str = "",
     target_nit: str     = "",

@@ -1,8 +1,8 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File
-from pydantic import BaseModel
-from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from pydantic import BaseModel, Field
+from typing import List, Literal, Optional
 from app.database import get_db
-from app.auth import decode_token
+from app.auth import decode_token, get_token
 
 router = APIRouter()
 
@@ -10,15 +10,15 @@ router = APIRouter()
 # ── Request Models ────────────────────────────────────────
 
 class GATEDetails(BaseModel):
-    gate_score: float
-    gate_year: int
-    gate_air: Optional[int] = None
-    category: str
+    gate_score: float = Field(gt=0, le=1000)
+    gate_year: int = Field(ge=2018, le=2035)
+    gate_air: Optional[int] = Field(default=None, ge=1)
+    category: Literal["UR", "OBC", "SC", "ST", "EWS"]
 
 class PersonalDetails(BaseModel):
-    gender: str
+    gender: Literal["Male", "Female", "Other"]
     pwd_status: bool
-    domicile_state: str
+    domicile_state: str = Field(max_length=60)
 
 class BranchPreferences(BaseModel):
     priorities: List[str]
@@ -26,13 +26,13 @@ class BranchPreferences(BaseModel):
     strict_filter: bool = False
 
 class LocationPreferences(BaseModel):
-    preferred_region: str
+    preferred_region: str = Field(max_length=30)
     states_to_avoid: Optional[List[str]] = []
 
 class Constraints(BaseModel):
-    risk_appetite: str
-    mtech_goal: str
-    fee_budget: int
+    risk_appetite: Literal["Safe", "Moderate", "Ambitious"]
+    mtech_goal: Literal["Industry", "Research", "Undecided"]
+    fee_budget: int = Field(ge=0, le=5_000_000)
     hostel_needed: bool
     has_backlogs: bool
     btech_cgpa: Optional[float] = None
@@ -41,7 +41,9 @@ class Constraints(BaseModel):
 # ── Save GATE Details ─────────────────────────────────────
 
 @router.post("/profile/gate")
-async def save_gate_details(data: GATEDetails, token: str):
+async def save_gate_details(
+    data: GATEDetails, token: str = Depends(get_token)
+):
     db      = get_db()
     payload = decode_token(token)
     email   = payload.get("sub")
@@ -61,7 +63,9 @@ async def save_gate_details(data: GATEDetails, token: str):
 # ── Save Personal Details ─────────────────────────────────
 
 @router.post("/profile/personal")
-async def save_personal_details(data: PersonalDetails, token: str):
+async def save_personal_details(
+    data: PersonalDetails, token: str = Depends(get_token)
+):
     db      = get_db()
     payload = decode_token(token)
     email   = payload.get("sub")
@@ -120,10 +124,17 @@ async def save_personal_details(data: PersonalDetails, token: str):
 # ── Save Branch Preferences ───────────────────────────────
 
 @router.post("/profile/branches")
-async def save_branch_preferences(data: BranchPreferences, token: str):
+async def save_branch_preferences(
+    data: BranchPreferences, token: str = Depends(get_token)
+):
     db      = get_db()
     payload = decode_token(token)
     email   = payload.get("sub")
+
+    if len(data.priorities) > 15 or any(len(p) > 40 for p in data.priorities):
+        raise HTTPException(
+            status_code=400, detail="Too many or too long branch names"
+        )
 
     await db["students"].update_one(
         {"email": email},
@@ -140,11 +151,16 @@ async def save_branch_preferences(data: BranchPreferences, token: str):
 
 @router.post("/profile/location")
 async def save_location_preferences(
-    data: LocationPreferences, token: str
+    data: LocationPreferences, token: str = Depends(get_token)
 ):
     db      = get_db()
     payload = decode_token(token)
     email   = payload.get("sub")
+
+    if len(data.states_to_avoid or []) > 40:
+        raise HTTPException(
+            status_code=400, detail="Too many states to avoid"
+        )
 
     await db["students"].update_one(
         {"email": email},
@@ -159,7 +175,9 @@ async def save_location_preferences(
 # ── Save Constraints ──────────────────────────────────────
 
 @router.post("/profile/constraints")
-async def save_constraints(data: Constraints, token: str):
+async def save_constraints(
+    data: Constraints, token: str = Depends(get_token)
+):
     db      = get_db()
     payload = decode_token(token)
     email   = payload.get("sub")
@@ -221,7 +239,7 @@ async def save_constraints(data: Constraints, token: str):
 # ── Get Full Profile ──────────────────────────────────────
 
 @router.get("/profile")
-async def get_profile(token: str):
+async def get_profile(token: str = Depends(get_token)):
     db      = get_db()
     payload = decode_token(token)
     email   = payload.get("sub")
@@ -243,7 +261,9 @@ async def get_profile(token: str):
 # ── CV Upload (extract only, not saved yet) ───────────────
 
 @router.post("/profile/cv")
-async def upload_cv(token: str, file: UploadFile = File(...)):
+async def upload_cv(
+    token: str = Depends(get_token), file: UploadFile = File(...)
+):
     """
     Upload CV PDF and extract B.Tech branch + CGPA.
     Returns extracted data for student to CONFIRM.
@@ -309,9 +329,9 @@ async def upload_cv(token: str, file: UploadFile = File(...)):
 
 @router.post("/profile/cv/confirm")
 async def confirm_cv(
-    token: str,
     btech_branch: str,
     btech_cgpa: float,
+    token: str = Depends(get_token),
     confirmed: bool = True,
     use_in_recommendations: bool = True
 ):
@@ -374,8 +394,8 @@ async def confirm_cv(
 
 @router.post("/profile/cv/toggle")
 async def toggle_cv_in_recommendations(
-    token: str,
-    use_in_recommendations: bool
+    use_in_recommendations: bool,
+    token: str = Depends(get_token)
 ):
     """Toggle CV bonus on/off without re-uploading."""
     db      = get_db()
