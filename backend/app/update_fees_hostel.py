@@ -18,7 +18,8 @@ Fields per NIT (all INR):
   acad_sc_st  same for SC/ST (tuition waived)
   hostel      hostel rent / hostel charges per semester, sems 1-4
               (None = not found in the documents)
-  mess_per_sem  mess advance per semester
+  mess_per_sem  mess advance per semester (a number, or a list of 4
+              when sem 1 differs)
   deposits    refundable caution / security deposits (one time)
 
 Not included: DASA / CIWG / SAARC fees, single-room supplements,
@@ -95,15 +96,13 @@ NIT_FEE_DATA = {
         "name": "NIT Calicut",
         "acad_gen": [95100, 43400, 56100, 43400],
         "acad_sc_st": [60100, 8400, 21100, 8400],
-        "hostel": [32000, 25000, 25000, 25000],
-        "mess_per_sem": 20000,
+        "hostel": [35500, 25000, 25000, 25000],
+        "mess_per_sem": [25000, 20000, 20000, 20000],
         "deposits": 35000,
         "src": ("O", 'O', 'O'),
         "estimated": False,
         "note": (
-            "Sem 1 includes campus development 25,000, admission 5,000, alumni "
-            "5,000, convocation 5,000, ID 1,000. Mess advance 25,000 in sem 1, "
-            "20,000 credit each semester."
+            "M.Tech CCMT table: sem 1 total 1,15,100 less 20,000 refundable caution. Hostel per the UG hostel notice (no PG notice supplied): establishment 13,000 + seat rent 12,000 a semester, plus 10,500 one-time in sem 1. Mess advance 25,000 in sem 1, then 20,000 a semester. Refundable: caution 20,000 + hostel deposit 15,000."
         ),
     },
     "NITW": {
@@ -353,15 +352,13 @@ NIT_FEE_DATA = {
         "name": "NIT Srinagar",
         "acad_gen": [50000, 45500, 45500, 45500],
         "acad_sc_st": [15000, 10500, 10500, 10500],
-        "hostel": [9000, 8000, 8000, 8000],
-        "mess_per_sem": 20000,
+        "hostel": [10000, 8000, 8000, 8000],
+        "mess_per_sem": [21000, 20000, 20000, 20000],
         "deposits": 12000,
         "src": ("O", 'A', 'A'),
         "estimated": False,
         "note": (
-            "Academic: official fee notice (autumn 2026 batch onwards, 07.08.2026). "
-            "Hostel rent 8,000/sem and mess ~20,000/sem come from an AI-chat "
-            "screenshot (unverified). Security deposit 12,000 refundable."
+            "Fee notice for Autumn 2026 batch onwards. Sem 1 includes one-time 6,500 less 2,000 hostel/mess reserve funds, which are counted under hostel. Hostel rent 8,000 a semester; mess 20,000 a semester plus 1,000 registration in sem 1. Refundable: institute security deposit 12,000."
         ),
     },
     "NITUK": {
@@ -443,14 +440,13 @@ NIT_FEE_DATA = {
         "name": "MANIT Bhopal",
         "acad_gen": [54500, 45900, 45900, 45900],
         "acad_sc_st": [19500, 10900, 10900, 10900],
-        "hostel": [20500, 20500, 20500, 20500],
+        "hostel": [10500, 10500, 10500, 10500],
         "mess_per_sem": 16250,
         "deposits": 10000,
         "src": ("O", 'O', 'A'),
         "estimated": False,
         "note": (
-            "M.Tech (CCMT) table; single occupancy (maintenance 10,500 + usage "
-            "10,000). Mess 32,500/year (AI summary)."
+            "M.Tech (CCMT) table, standard occupancy: hostel maintenance incl. electricity, water and sanitation 10,500 a semester (single occupancy adds 10,000). Mess 32,500 a year, paid to the hostel mess account. Refundable: institute caution 5,000 + hostel caution 5,000."
         ),
     },
     "MNNIT": {
@@ -538,11 +534,7 @@ NIT_FEE_DATA = {
     },
 }
 
-DISCLAIMER = (
-    "Approximate 2026-27 figures taken from NIT fee notices. "
-    "Fees change every year and differ by batch. Always confirm on the "
-    "official NIT website before paying."
-)
+DISCLAIMER = "Verify the fees on the official NIT website."
 
 INCLUDES = (
     "Institute dues (tuition + institute fees + one-time fees) and hostel "
@@ -571,7 +563,11 @@ def build_fee_structure(d):
     hostel_known = hostel is not None
     h1 = sum(hostel[:2]) if hostel_known else 0
     h2 = sum(hostel[2:]) if hostel_known else 0
-    mess = d["mess_per_sem"] or 0
+    mess_raw = d["mess_per_sem"]
+    if isinstance(mess_raw, (list, tuple)):
+        mess_year1 = sum(mess_raw[:2])
+    else:
+        mess_year1 = 2 * (mess_raw or 0)
     return {
         # Year-1 / year-2 institute dues, per category.
         "annual_approx_general_obc_ews": sum(gen[:2]),
@@ -586,8 +582,8 @@ def build_fee_structure(d):
         "hostel_year1":                  h1,
         "hostel_year2":                  h2,
         "hostel_known":                  hostel_known,
-        "mess_per_semester":             mess,
-        "mess_year1":                    2 * mess,
+        "mess_per_semester":             mess_year1 // 2,
+        "mess_year1":                    mess_year1,
         "mess_known":                    d["mess_per_sem"] is not None,
         "refundable_deposits":           d["deposits"] or 0,
         # Provenance.

@@ -52,6 +52,24 @@ def test_build_fee_structure_totals():
     assert fs["data_quality"] == "mixed"
 
 
+def test_mess_can_differ_in_semester_one():
+    d = {"acad_gen": [1, 1, 1, 1], "acad_sc_st": [0, 0, 0, 0],
+         "hostel": [5, 5, 5, 5], "mess_per_sem": [25, 20, 20, 20],
+         "deposits": 0, "src": ("O", "O", "O"), "estimated": False, "note": ""}
+    fs = fees.build_fee_structure(d)
+    assert fs["mess_year1"] == 45 and fs["mess_per_semester"] == 22
+
+
+def test_checked_nits_match_their_notices():
+    c = fees.build_fee_structure(fees.NIT_FEE_DATA["NITC"])
+    assert c["annual_approx_general_obc_ews"] == 138500
+    assert c["hostel_year1"] == 60500 and c["mess_year1"] == 45000
+    s = fees.build_fee_structure(fees.NIT_FEE_DATA["NITSR"])
+    assert s["hostel_year1"] == 18000 and s["mess_year1"] == 41000
+    m = fees.build_fee_structure(fees.NIT_FEE_DATA["MANIT"])
+    assert m["hostel_year1"] == 21000 and m["mess_year1"] == 32500
+
+
 def test_missing_hostel_is_flagged_not_zero_cost_hidden():
     d = {"acad_gen": [1, 1, 1, 1], "acad_sc_st": [0, 0, 0, 0], "hostel": None,
          "mess_per_sem": None, "deposits": None, "src": ("A", None, None),

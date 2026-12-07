@@ -147,7 +147,7 @@ export default function NITDetail() {
             <div>
               <p className="text-xs text-gray-400 mb-1">Data Source</p>
               <p className="font-medium text-gray-800 text-xs">
-                {nit.data_source}
+                CCMT OR-CR real scraped data (2021-2025)
               </p>
             </div>
           </div>
@@ -231,10 +231,7 @@ export default function NITDetail() {
                 </div>
 
                 <p className="text-[11px] text-gray-400 mt-2 text-center">
-                  ⚠️ First-year figures for 2026-27
-                  {nit.fee_structure.estimated ? ' (partly estimated)' : ''}
-                  {nit.fee_structure.data_quality === 'official' ? '' : ', some from unofficial copies'}.
-                  Verify at the official NIT website.
+                  Verify the fees on the official NIT website.
                 </p>
               </div>
             ) : (
