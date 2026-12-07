@@ -260,12 +260,29 @@ PG_MARKERS = [
 ]
 
 
+def _has_marker(line_lower, markers):
+    """True if any marker appears as a whole token, so "me in" does not
+    match "come in" and "be in" does not match "maybe in"."""
+    return any(
+        re.search(r"(?<![a-z])" + re.escape(marker.strip()) + r"(?![a-z])",
+                  line_lower)
+        for marker in markers
+    )
+
+
 def _degree_type(line):
     line_lower = line.lower()
+    has_pg = _has_marker(line_lower, PG_MARKERS)
+    has_ug = _has_marker(line_lower, UG_MARKERS)
+    # Dual / integrated degree: the line names both; the B.Tech part is UG
+    if has_pg and has_ug and any(
+        word in line_lower for word in ("dual", "integrated", "+")
+    ):
+        return "UG"
     # Check PG first (more specific)
-    if any(marker in line_lower for marker in PG_MARKERS):
+    if has_pg:
         return "PG"
-    if any(marker in line_lower for marker in UG_MARKERS):
+    if has_ug:
         return "UG"
     return None
 
@@ -478,9 +495,9 @@ def detect_branch(text: str):
 SCORE_PATTERN = re.compile(
     r"""
     \b(?:cgpa|cpi|gpa|c\.g\.p\.a\.|c\.p\.i\.)
-    \s*[:=\-]?\s*
+    (?:\s*(?:[:=\-]|of|is)?\s*\(?\s*)
     ([0-9]{1,2}(?:\.[0-9]{1,3})?)
-    (?:\s*/\s*10)?
+    (?:\s*(?:/|out\s+of)\s*([0-9]+(?:\.[0-9]+)?))?
     |
     \b([0-9](?:\.[0-9]{1,3})?)
     \s*/\s*10\b
@@ -488,11 +505,15 @@ SCORE_PATTERN = re.compile(
     re.IGNORECASE | re.VERBOSE
 )
 
+# A CGPA below this with no explicit "/10" is probably a 4-point GPA
+MIN_PLAIN_CGPA = 4.5
+
 
 def _extract_academic_scores(block):
     scores = []
     for match in SCORE_PATTERN.finditer(block):
-        value_string = match.group(1) or match.group(2)
+        keyword_match = match.group(1) is not None
+        value_string = match.group(1) or match.group(3)
         if not value_string:
             continue
         try:
@@ -501,16 +522,37 @@ def _extract_academic_scores(block):
             continue
         if not (0 < value <= 10):
             continue
-        context = block[
-            max(0, match.start() - 25):
-            min(len(block), match.end() + 25)
-        ]
-        if "%" in context:
-            continue
-        if "percentile" in context:
-            continue
-        if "gate" in context:
-            continue
+
+        if keyword_match:
+            # "cgpa 3.8/4.0" is not on the 10-point scale
+            scale = match.group(2)
+            if scale is not None:
+                try:
+                    if abs(float(scale) - 10) > 1e-9:
+                        continue
+                except ValueError:
+                    continue
+            elif value < MIN_PLAIN_CGPA:
+                continue
+            # "cgpa 85%" is a percentage, not a CGPA
+            if block[match.end():match.end() + 2].lstrip().startswith("%"):
+                continue
+        else:
+            # A bare "x/10" has no keyword, so check its own cell of the line
+            # (cells are separated by | , ;) for percentage / GATE / percentile
+            line_start = block.rfind("\n", 0, match.start()) + 1
+            line_end = block.find("\n", match.end())
+            line_end = len(block) if line_end == -1 else line_end
+            cells = re.split(r"[|;,]", block[line_start:line_end])
+            offset = line_start
+            cell = ""
+            for part in cells:
+                if offset <= match.start() < offset + len(part) + 1:
+                    cell = part
+                    break
+                offset += len(part) + 1
+            if "%" in cell or "percentile" in cell or "gate" in cell:
+                continue
         scores.append(round(value, 3))
     return list(dict.fromkeys(scores))
 

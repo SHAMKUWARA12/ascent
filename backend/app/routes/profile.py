@@ -35,7 +35,7 @@ class Constraints(BaseModel):
     fee_budget: int
     hostel_needed: bool
     has_backlogs: bool
-    btec_cgpa: Optional[float] = None
+    btech_cgpa: Optional[float] = None
 
 
 # ── Save GATE Details ─────────────────────────────────────
@@ -164,19 +164,58 @@ async def save_constraints(data: Constraints, token: str):
     payload = decode_token(token)
     email   = payload.get("sub")
 
-    await db["students"].update_one(
-        {"email": email},
-        {"$set": {
-            "risk_appetite":    data.risk_appetite,
-            "mtech_goal":       data.mtech_goal,
-            "fee_budget":       data.fee_budget,
-            "hostel_needed":    data.hostel_needed,
-            "has_backlogs":     data.has_backlogs,
-            "btec_cgpa":        data.btec_cgpa,
-            "profile_complete": True
-        }}
-    )
-    return {"message": "Profile completed successfully"}
+    if data.btech_cgpa is not None and not (0 < data.btech_cgpa <= 10):
+        raise HTTPException(
+            status_code=400,
+            detail="CGPA must be between 0 and 10"
+        )
+
+    student = await db["students"].find_one({"email": email})
+    if not student:
+        raise HTTPException(
+            status_code=404, detail="Student not found"
+        )
+
+    update = {
+        "risk_appetite":    data.risk_appetite,
+        "mtech_goal":       data.mtech_goal,
+        "fee_budget":       data.fee_budget,
+        "hostel_needed":    data.hostel_needed,
+        "has_backlogs":     data.has_backlogs,
+    }
+    # Only overwrite the CGPA when one was entered, so a blank field never
+    # erases a CGPA the student confirmed through the CV flow.
+    if data.btech_cgpa is not None:
+        update["btech_cgpa"] = round(data.btech_cgpa, 2)
+
+    # The profile is complete only when every earlier step was saved too.
+    # Without a GATE score every probability is 5%.
+    missing = []
+    gate_score = student.get("gate_score")
+    if gate_score is None or gate_score <= 0:
+        missing.append("GATE details")
+    if not student.get("category"):
+        missing.append("category")
+    if not student.get("branch_priorities") and not student.get("any_branch"):
+        missing.append("branch preferences")
+    if not student.get("preferred_region"):
+        missing.append("location preferences")
+    update["profile_complete"] = not missing
+
+    await db["students"].update_one({"email": email}, {"$set": update})
+
+    if missing:
+        return {
+            "message": "Constraints saved, but these steps are incomplete: "
+                       + ", ".join(missing),
+            "profile_complete": False,
+            "missing_steps":    missing,
+        }
+    return {
+        "message":          "Profile completed successfully",
+        "profile_complete": True,
+        "missing_steps":    [],
+    }
 
 
 # ── Get Full Profile ──────────────────────────────────────
@@ -195,6 +234,9 @@ async def get_profile(token: str):
         raise HTTPException(
             status_code=404, detail="Student not found"
         )
+    # Older records saved the CGPA under the misspelt key "btec_cgpa"
+    if student.get("btech_cgpa") is None and student.get("btec_cgpa") is not None:
+        student["btech_cgpa"] = student["btec_cgpa"]
     return student
 
 
@@ -248,6 +290,7 @@ async def upload_cv(token: str, file: UploadFile = File(...)):
         "branch_display":      extracted.get("branch_display"),
         "branch_confidence":   extracted["branch_confidence"],
         "cgpa_confidence":     extracted["cgpa_confidence"],
+        "cgpa_note":           extracted.get("cgpa_note"),
         "needs_confirmation":  True,
         "error":               extracted.get("error"),
         "message": (

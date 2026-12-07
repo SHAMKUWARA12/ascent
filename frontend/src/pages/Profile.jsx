@@ -88,7 +88,7 @@ export default function Profile() {
     fee_budget: 150000,
     hostel_needed: true,
     has_backlogs: false,
-    btec_cgpa: "",
+    btech_cgpa: "",
   });
 
   // Load branch list from backend
@@ -158,7 +158,7 @@ export default function Profile() {
           fee_budget: p.fee_budget ?? 150000,
           hostel_needed: p.hostel_needed ?? true,
           has_backlogs: p.has_backlogs ?? false,
-          btec_cgpa: p.btec_cgpa ?? "",
+          btech_cgpa: p.btech_cgpa ?? "",
         });
 
       if (p.home_state_nit) setHomeNIT(p.home_state_nit);
@@ -291,8 +291,8 @@ export default function Profile() {
         await saveConstraints(
           {
             ...constraints,
-            btec_cgpa: constraints.btec_cgpa
-              ? parseFloat(constraints.btec_cgpa)
+            btech_cgpa: constraints.btech_cgpa
+              ? parseFloat(constraints.btech_cgpa)
               : null,
             fee_budget: parseInt(constraints.fee_budget),
           },
@@ -785,11 +785,11 @@ export default function Profile() {
                 </label>
                 <input
                   type="number"
-                  value={constraints.btec_cgpa}
+                  value={constraints.btech_cgpa}
                   onChange={(e) =>
                     setConstraints({
                       ...constraints,
-                      btec_cgpa: e.target.value,
+                      btech_cgpa: e.target.value,
                     })
                   }
                   placeholder="e.g. 7.8"

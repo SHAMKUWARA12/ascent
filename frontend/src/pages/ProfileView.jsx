@@ -224,7 +224,7 @@ export default function ProfileView() {
             <div>
               <p className="text-xs text-gray-400 mb-1">B.Tech CGPA</p>
               <p className="font-semibold text-gray-800">
-                {profile.btec_cgpa ?? 'Not provided'}
+                {profile.btech_cgpa ?? 'Not provided'}
               </p>
             </div>
             <div>

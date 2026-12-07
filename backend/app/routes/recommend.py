@@ -18,7 +18,8 @@ router = APIRouter()
 # last year's table, then read the score at that rank in this year's
 # table. Students still enter a score and every output is a score.
 # Backtest (CS/DA, Round 1, mean abs error): 2025 37.2 -> 19.6,
-# 2026 20.7 -> 19.7. See backend/MODEL_SELECTION.md.
+# 2026 20.7 -> 19.7. Results: backend/data/processed/ascent_eval_results.json
+# (made by app/ascent_eval.py).
 _GATE_FILE = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
     "data", "raw", "gate", "gate_cs_da_2021_2026.json",
@@ -182,7 +183,7 @@ async def get_predicted_closing_score(db, institute_code: str,
     moved to this year's GATE scale when this year's table exists.
     Phase 3 research: this beats all ML models tried (CS/DA Round 1
     error 19.6 and 19.7 in 2025 and 2026 against 37.2 and 20.7 for last
-    year's score). See backend/MODEL_SELECTION.md.
+    year's score). Results: data/processed/ascent_eval_results.json.
     """
     ref = await get_closing_reference(
         db, institute_code, branch_code, category

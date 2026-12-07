@@ -116,10 +116,3 @@ export const toggleCVInRecommendations = (token, use) =>
     `/profile/cv/toggle?token=${token}` +
     `&use_in_recommendations=${use}`
   )
-
-export const setCVManual = (token, btech_branch, btech_cgpa) =>
-  API.post(
-    `/profile/cv-manual?token=${token}` +
-    `&btech_branch=${btech_branch}` +
-    `&btech_cgpa=${btech_cgpa}`
-  )

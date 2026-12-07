@@ -448,8 +448,10 @@ async def advisor(
         pref_index(target_branch) if not is_any_branch else 999
     )
 
-    same_nit    = (current_nit.strip().lower() ==
-                   target_nit.strip().lower())
+    # Compare the resolved NIT records, so "NIT Silchar" and "NITSLR"
+    # count as the same institute
+    same_nit    = (current_nit_doc.get("nit_code") ==
+                   target_nit_doc.get("nit_code"))
     same_branch = (current_branch.strip().upper() ==
                    target_branch.strip().upper())
 
