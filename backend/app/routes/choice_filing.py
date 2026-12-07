@@ -89,7 +89,7 @@ def list_warnings(preferences: list, check_safe: bool = True) -> list:
 def generate_preference_list(scored: list, student=None) -> list:
     """
     One list, best institute first (quality_key: NIRF + sentiment +
-    branch priority). CCMT allots the highest-ranked option the student
+    branch priority + home state bonus). CCMT allots the highest-ranked option the student
     qualifies for, so a better seat must never sit below a weaker one.
     Probability only sets the Safe / Target / Ambitious label and the
     risk-appetite cap; it does not change the order.

@@ -254,14 +254,17 @@ def build_sentiment_lookup(docs) -> dict:
 
 def quality_score(n: dict) -> float:
     """
-    Institute quality for ORDERING a list: NIRF + sentiment + branch
-    priority factors. Probability, location and home bonus are left out
-    so a safe or home-state NIT does not jump above a better institute.
+    Desirability for ORDERING a list: NIRF + sentiment + branch
+    priority factors + the home state bonus. Probability and location
+    are left out so a safe NIT does not jump above a better institute.
+    The home state bonus (5 points) is the student's wish to study
+    near home: it moves the home-state NIT up the choice list only.
+    It does not change the admission probability or the bucket.
     The 5-factor total itself is not changed.
     """
     b = n["score_breakdown"]
     return (b["nirf_factor"] + b["sentiment_factor"]
-            + b["branch_factor"])
+            + b["branch_factor"] + b.get("home_bonus", 0))
 
 
 def quality_key(n: dict):
@@ -396,7 +399,8 @@ async def score_nit_programme(db, nit, programme, student,
         else:
             factor5 = 4
 
-    # Home state bonus (+5 flat, not part of 5-factor weights)
+    # Home state bonus (+5 flat, not part of 5-factor weights).
+    # Its job is to move the home-state NIT up the choice list.
     home_nit   = student.get("home_state_nit", "")
     home_bonus = 5 if nit.get("name") == home_nit else 0
 

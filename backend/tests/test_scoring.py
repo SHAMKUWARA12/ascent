@@ -221,3 +221,34 @@ def test_mongo_error_is_503(client, fake_db):
     r = client.get(f"{API}/nits")
     assert r.status_code == 503
     assert "unavailable" in r.json()["detail"].lower()
+
+
+# ---------- home state bonus moves the choice list ----------
+def _item(code, nirf, home=0, sent=9.0, branch=10.0):
+    return {"nit_code": code, "nit_name": code, "branch": "CSE",
+            "nirf_rank_sort": 5,
+            "score_breakdown": {"nirf_factor": nirf, "sentiment_factor": sent,
+                                "branch_factor": branch, "home_bonus": home}}
+
+
+def test_home_bonus_lifts_home_nit_in_list():
+    from app.routes.recommend import quality_key
+    better = _item("BETTER", nirf=17)
+    home = _item("HOME", nirf=14, home=5)
+    far_home = _item("WEAK", nirf=5, home=5)
+    order = [n["nit_code"] for n in sorted([far_home, better, home],
+                                           key=quality_key)]
+    # 14 + 5 = 19 beats 17, so the home NIT (3 NIRF points behind) moves up
+    assert order == ["HOME", "BETTER", "WEAK"]
+    # a much weaker home NIT does not jump above a much better NIT
+    assert sorted([better, far_home], key=quality_key)[0]["nit_code"] == "BETTER"
+
+
+def test_home_bonus_does_not_change_probability(fake_db):
+    fake_db["ccmt_cutoffs"].docs.append(cutoff(2025, "Round 1", 500))
+    plain = run(score_nit_programme(fake_db, NIT, NIT["mtech_programs"][0], STUDENT))
+    home = run(score_nit_programme(fake_db, NIT, NIT["mtech_programs"][0],
+                                   {**STUDENT, "home_state_nit": "NIT Silchar"}))
+    assert home["score_breakdown"]["home_bonus"] == 5
+    assert home["admission_probability"] == plain["admission_probability"]
+    assert home["bucket"] == plain["bucket"]
