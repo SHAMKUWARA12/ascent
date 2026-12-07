@@ -105,7 +105,7 @@ function NITCard({ nit, rank }) {
           </p>
         </div>
         <div>
-          <p className="text-xs text-gray-400">Sentiment (neutral weight)</p>
+          <p className="text-xs text-gray-400">Sentiment</p>
           <p className="text-sm font-semibold text-gray-800">
             {nit.sentiment_score}/10
           </p>
