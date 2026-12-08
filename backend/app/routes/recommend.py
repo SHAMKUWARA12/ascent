@@ -27,6 +27,12 @@ _GATE_FILE = os.path.join(
 # Spread of the equivalent-score error, 1.4826 x median abs deviation
 # of Round 1 residuals: 19.1 to 21.8 in every year 2023-2026.
 EQUIVALENT_SCORE_SPREAD = 20.0
+# A programme-category with only ONE year of Round 1 data is far less
+# predictable: its error was 28 to 52 (median 20-27) against 17 for
+# programmes with 2+ years, and a spread of 20 covered only 47-53% of
+# actual closing scores (80% intended). A spread of 40 covers 75-88%.
+# Evidence: data/processed/f1_backtest_results.json (app/f1_backtest.py).
+SPARSE_CELL_SPREAD = 40.0
 _GATE_KNOTS = None
 
 
@@ -121,7 +127,8 @@ async def get_closing_reference(db, institute_code: str,
     When this year's GATE score-to-rank table is published and the
     programme has data for the newest CCMT year, the reference is moved
     to this year's GATE scale (equivalent_score) and std_dev becomes
-    EQUIVALENT_SCORE_SPREAD. Otherwise nothing changes.
+    EQUIVALENT_SCORE_SPREAD (SPARSE_CELL_SPREAD when the programme has
+    only one year of Round 1 data). Otherwise nothing changes.
     """
     records = await db["ccmt_cutoffs"].find({
         "institute_code": institute_code,
@@ -163,7 +170,8 @@ async def get_closing_reference(db, institute_code: str,
         moved = equivalent_score(reference_score, most_recent_year)
         if moved is not None:
             reference_score = moved
-            std_dev = EQUIVALENT_SCORE_SPREAD
+            std_dev = (EQUIVALENT_SCORE_SPREAD if len(by_year) > 1
+                       else SPARSE_CELL_SPREAD)
 
     return {
         "score":   round(reference_score, 1),

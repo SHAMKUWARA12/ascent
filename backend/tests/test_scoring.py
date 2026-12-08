@@ -96,6 +96,13 @@ def test_reference_moves_to_new_scale_for_latest_year(fake_db):
     ref = run(get_closing_reference(fake_db, "NITS", "CSE", "UR"))
     assert ref["raw_score"] == 500
     assert ref["score"] == round(equivalent_score(500, 2025), 1)
+    assert ref["std_dev"] == rec.SPARSE_CELL_SPREAD   # only one year
+
+
+def test_reference_two_years_uses_equivalent_score_spread(fake_db):
+    fake_db["ccmt_cutoffs"].docs += [cutoff(2024, "Round 1", 480),
+                                     cutoff(2025, "Round 1", 500)]
+    ref = run(get_closing_reference(fake_db, "NITS", "CSE", "UR"))
     assert ref["std_dev"] == rec.EQUIVALENT_SCORE_SPREAD
 
 
