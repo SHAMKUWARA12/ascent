@@ -1,0 +1,3147 @@
+{
+ "raw_records": 56065,
+ "raw_by_year": {
+  "2021": 7931,
+  "2022": 9764,
+  "2023": 7658,
+  "2024": 9232,
+  "2025": 10906,
+  "2026": 10574
+ },
+ "non_nit_records": 12450,
+ "non_nit_institutes": 62,
+ "nit_records": 43615,
+ "nit_institutes": 31,
+ "exact_duplicate_rows": 703,
+ "duplicate_groups": [
+  {
+   "key": [
+    2025,
+    "Special Round 2",
+    "NITJ",
+    "signal processing and machine learning",
+    "G1",
+    "OBC-NCL"
+   ],
+   "records": [
+    "2025-08258",
+    "2025-09299"
+   ],
+   "exact": true,
+   "resolution": "kept first, others marked duplicate"
+  },
+  {
+   "key": [
+    2025,
+    "Special Round 2",
+    "NITJ",
+    "signal processing and machine learning",
+    "G1",
+    "OPEN"
+   ],
+   "records": [
+    "2025-08259",
+    "2025-09300"
+   ],
+   "exact": true,
+   "resolution": "kept first, others marked duplicate"
+  },
+  {
+   "key": [
+    2025,
+    "Special Round 2",
+    "NITK",
+    "signal processing and machine learning",
+    "G1",
+    "OBC-NCL"
+   ],
+   "records": [
+    "2025-08260",
+    "2025-09301"
+   ],
+   "exact": true,
+   "resolution": "kept first, others marked duplicate"
+  },
+  {
+   "key": [
+    2025,
+    "Special Round 2",
+    "NITK",
+    "signal processing and machine learning",
+    "G2",
+    "OBC-NCL"
+   ],
+   "records": [
+    "2025-08261",
+    "2025-09302"
+   ],
+   "exact": true,
+   "resolution": "kept first, others marked duplicate"
+  },
+  {
+   "key": [
+    2025,
+    "Special Round 2",
+    "NITK",
+    "signal processing and machine learning",
+    "G2",
+    "EWS"
+   ],
+   "records": [
+    "2025-08262",
+    "2025-09303"
+   ],
+   "exact": true,
+   "resolution": "kept first, others marked duplicate"
+  }
+ ],
+ "duplicate_group_count": 703,
+ "duplicate_by_year_round": {
+  "(2025, 'Special Round 2')": 703
+ },
+ "conflicts": [],
+ "training_records": 7453,
+ "exclusion_reasons": {
+  "category EWS-PwD out of scope (PwD)": 20,
+  "category OBC-NCL-PwD out of scope (PwD)": 33,
+  "category OBC-PwD out of scope (PwD)": 22,
+  "category OPEN-PwD out of scope (PwD)": 308,
+  "category SC-PwD out of scope (PwD)": 7,
+  "category ST-PwD out of scope (PwD)": 1,
+  "exact duplicate (2025 Special Round 2 block scraped twice)": 703,
+  "programme/group accepts neither GATE CS nor DA": 89,
+  "unknown_group_not_in_2026_mapping": 68,
+  "unknown_no_official_record": 33598,
+  "unknown_no_official_record (name suggests computing; needs official check)": 1313
+ },
+ "scope_by_year_round": {
+  "(2021, 'Round 1')": 195,
+  "(2021, 'Round 2')": 186,
+  "(2021, 'Round 3')": 183,
+  "(2022, 'National Spot Round')": 37,
+  "(2022, 'Round 1')": 213,
+  "(2022, 'Round 2')": 198,
+  "(2022, 'Round 3')": 196,
+  "(2022, 'Special Round 1')": 152,
+  "(2022, 'Special Round 2')": 96,
+  "(2023, 'National Spot Round')": 73,
+  "(2023, 'Round 1')": 275,
+  "(2023, 'Round 2')": 251,
+  "(2023, 'Round 3')": 237,
+  "(2023, 'Special Round 1')": 187,
+  "(2023, 'Special Round 2')": 111,
+  "(2024, 'National Spot Round')": 180,
+  "(2024, 'Round 1')": 304,
+  "(2024, 'Round 2')": 278,
+  "(2024, 'Round 3')": 208,
+  "(2024, 'Special Round 1')": 267,
+  "(2024, 'Special Round 2')": 200,
+  "(2025, 'National Spot Round')": 239,
+  "(2025, 'Round 1')": 323,
+  "(2025, 'Round 2')": 295,
+  "(2025, 'Round 3')": 237,
+  "(2025, 'Special Round 1')": 289,
+  "(2025, 'Special Round 2')": 231,
+  "(2026, 'National Spot Round')": 274,
+  "(2026, 'Round 1')": 364,
+  "(2026, 'Round 2')": 339,
+  "(2026, 'Round 3')": 264,
+  "(2026, 'Special Round 1')": 322,
+  "(2026, 'Special Round 2')": 249
+ },
+ "scope_by_category": {
+  "EWS": 1476,
+  "OBC": 1739,
+  "SC": 1505,
+  "ST": 912,
+  "UR": 1821
+ },
+ "scope_by_family": {
+  "AI": 617,
+  "AI_DS": 270,
+  "AI_ML": 158,
+  "CSE": 2961,
+  "DATA_ANALYTICS": 380,
+  "DATA_SCIENCE": 670,
+  "IT": 413,
+  "MATH_COMPUTING": 146,
+  "ROBOTICS_AI": 33,
+  "SECURITY": 1636,
+  "SOFTWARE": 169
+ },
+ "scope_by_paper_pool": {
+  "CS_DA": 2369,
+  "CS_ONLY": 3409,
+  "DA_ONLY": 8,
+  "MULTI_PAPER": 1667
+ },
+ "scope_by_group": {
+  "G1": 7210,
+  "G2": 173,
+  "G3": 70
+ },
+ "scope_by_institute": {
+  "MANIT": 328,
+  "MNIT": 270,
+  "MNNIT": 418,
+  "NITA": 271,
+  "NITAP": 71,
+  "NITAR": 90,
+  "NITC": 294,
+  "NITD": 210,
+  "NITDGP": 247,
+  "NITGOA": 123,
+  "NITH": 250,
+  "NITJ": 652,
+  "NITJSR": 330,
+  "NITK": 573,
+  "NITKKR": 276,
+  "NITM": 113,
+  "NITMN": 93,
+  "NITMZ": 80,
+  "NITNGL": 84,
+  "NITP": 180,
+  "NITPY": 99,
+  "NITRK": 420,
+  "NITRR": 354,
+  "NITSKM": 68,
+  "NITSLR": 343,
+  "NITSR": 86,
+  "NITT": 275,
+  "NITUK": 90,
+  "NITW": 297,
+  "SVNIT": 326,
+  "VNIT": 142
+ },
+ "scope_programmes": 69,
+ "eligibility_status_counts": {
+  "(2021, 'inferred_from_2026_same_programme')": 41,
+  "(2021, 'unknown_group_not_in_2026_mapping')": 1,
+  "(2021, 'unknown_no_official_record')": 477,
+  "(2022, 'inferred_from_2026_same_programme')": 49,
+  "(2022, 'unknown_group_not_in_2026_mapping')": 1,
+  "(2022, 'unknown_no_official_record')": 476,
+  "(2023, 'inferred_from_2026_same_programme')": 60,
+  "(2023, 'unknown_group_not_in_2026_mapping')": 1,
+  "(2023, 'unknown_no_official_record')": 461,
+  "(2024, 'inferred_from_2026_same_programme')": 63,
+  "(2024, 'unknown_group_not_in_2026_mapping')": 1,
+  "(2024, 'unknown_no_official_record')": 478,
+  "(2025, 'inferred_from_2026_same_programme')": 67,
+  "(2025, 'unknown_no_official_record')": 480,
+  "(2026, 'official')": 78,
+  "(2026, 'unknown_no_official_record')": 485
+ },
+ "unknown_eligibility_programmes": [
+  [
+   "MANIT",
+   "Advanced Computing",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Advanced Material Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Automation and Robotics",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Bio-informatics",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Bioinformatics",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Blockchain",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Communication Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Computational & Systems Biology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Computer Networking",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Digital Communication",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Electrical Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Energy System Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Geoinformatics & Its Applications",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Housing",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Hydro Power Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Industrial Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Industrial Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Industrial Safety and Pollution Abatement",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Integrated Power Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "M Plan (Real Estate Planning)",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "M Tech (Infrastructure Engineering and Construction Management)",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "M.Tech Agile Software Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Materials Science & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Nanotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Power System",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Renewable Energy",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Semiconductor and Quantum Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Smart Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Stress & Vibration Analysis",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Urban Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "VLSI Design & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "VLSI and Embedded Systems Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Water Resources Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "MANIT",
+   "Water Resources Engineering and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Chemical Engineering and Sustainability",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Chemical Engineering and Sustainable Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Civil Engineering (Disaster Assessment and Mitigation)",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Design Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Earthquake Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Electronics and Communication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Industrial Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Material Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Materials Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Metallurgical & Materials Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Petrochemicals and Polymers Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Power Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Power Systems Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Production Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Renewable Energy",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Semiconductor Materials & Devices (SM)",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Steel Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Urban Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNIT",
+   "Wireless & Optical Communication",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Biomedical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Bioprocess Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Communication Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Computer Aided Design & Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Control & Instrumentation",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Design Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Engineering Mechanics and Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Fluids Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Geoinformatics",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "M.Tech. in Cyber Physical System",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "M.Tech. in Medical Diagnostics and Devices",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Material Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Microelectronics & VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Power System",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Product Design and Development",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Production Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Software Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "MNNIT",
+   "Water Resources Engineering and Climate Change",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Automotive Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Biotechnology & Biochemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Communication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Communication Systems & Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Computer Integrated Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Computer Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Hydro Informatics Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "IOT and Sensor Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Instrumentation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Integrated Energy System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Manufacturing Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Material Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Power System Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Seismic Science and Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Thermal Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITA",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Advanced Communication Systems and Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Bioprocess Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Geo-technical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Manufacturing Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Materials Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Power Electronics and Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAP",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAR",
+   "Fluids & Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAR",
+   "Innovation and Entrepreneurship",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAR",
+   "Microelectronics and intelligent System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAR",
+   "Power Electronics and Sustainable Energy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAR",
+   "Renewable Energy and Energy Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAR",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITAR",
+   "VLSI Design & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Advanced Materials and Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Digital Product Engineering and Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Electronics Design & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Energy Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Environment Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Environmental Geotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "High Voltage Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "High Voltage and Renewable Energy Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Industrial Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Industrial Power & Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Instrumentation & Control Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Logistics and Supply Chain Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "M.Plan. (Urban Planning)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Manufacturing Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Materials Science & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Materials Science and Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Microelectronics & VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Nanotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Offshore Structures",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Power Electronics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Power Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Sustainable Energy Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Telecommunication",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Thermal Sciences",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Traffic & Transportation Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITC",
+   "Water Resource Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "CAD/CAM",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Civil Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Civil and Infrastructure Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Computer Aided Design & Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Computer Science & Engineering (Analytics)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Electronics and Communication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Electronics and Communication Engineering with specialisation in VLSI",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Industrial Chemistry",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Manufacturing & Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Power & Energy Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITD",
+   "Smart Materials & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Advanced Material Science & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Chemical Engineering (Energy Resources and Sustainable Environmental Engineering)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Electrical Engineering (Instrumentation and Control)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Environmental Science & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Fluid Mechanics and Heat Transfer",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Metallurgy and Materials Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Microelectronics & VLSI",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Next Generation Communication and Networks",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Operations Research",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Power Electronics & Machine Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Power System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Sustainable Materials & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Telecommunication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITDGP",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITGOA",
+   "Power Electronics & Power Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITGOA",
+   "VLSI",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Civil Engineering (Environment)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Civil Engineering (Geotechnical)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Civil Engineering (Structures)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Civil Engineering (Transportation)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Civil Engineering (Water Resources)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Electrical Engineering (Condition Monitoring of Power Apparatus)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Electrical Engineering (Power System)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Electrical Engineering (Signal Processing & Control)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Electronics & Communication Engineering (Communications System and Networks)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Electronics & Communication Engineering (VLSI Design)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Energy Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Materials Science and Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Mechanical Engineering (Computational Thermal Engineering)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Mechanical Engineering (Design)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Mechanical Engineering (Energy Technology)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Mechanical Engineering (Manufacturing & Automation)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Mechanical Engineering (Manufacturing)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Mechanical Engineering (Thermal)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITH",
+   "Sustainable Architecture",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Control and Instrumentation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Design Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Electric Vehicle Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Electronics and Communication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Energy and Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Geotechnical & Geo-environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Geotechnical Engineering and Infrastructure Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Industrial Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Integrated Circuit and RF System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Intelligent Communication System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Machine Intelligence and Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Manufacturing Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Manufacturing Technology with Machine Learning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Mechanical Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Renewable Energy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Signal Processing and Machine Learning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Structural and Construction Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Textile Engineering and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "Thermal and Energy Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJ",
+   "VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Communication Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Computer Integrated Design & Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Corrosion Science and Coating Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Defence Technology- Combat Vehicle Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Embedded Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Energy Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Industrial Metallurgy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Manufacturing Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Materials Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Operations and Supply Chain Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Power Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Smart Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Surface Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "VLSI and Embedded Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITJSR",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Communication Engineering and Networks",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Construction Technology and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Environmental Science & Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Geoinformatics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Industrial Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "MTech in Materials Process Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Manufacturing Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Marine Structures",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Materials Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Mechanical Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Mechatronics Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Nanotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "POWER ELECTRONICS AND CONTROL",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Power & Energy Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Process Metallurgy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Signal Processing and Machine Learning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITK",
+   "Water Resources Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Communication Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Control System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Embedded System Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Instrumentation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Machine Design Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Materials Science and Nanotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Nanomaterials and Nanotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Power System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Production & Industrial Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Production & Industrial Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Renewable Energy Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Thermal & Fluids Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "VLSI Design & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITKKR",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITM",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITM",
+   "Fluids & Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITM",
+   "Mechanical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITM",
+   "Power & Energy Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITM",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITM",
+   "VLSI & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Communication & Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Electronics and Communication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Environmental and Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Intelligent Mechanical Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Power System and Control System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Power and Control System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "Thermal & Fluids Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMN",
+   "VLSI Design & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMZ",
+   "Microelectronics & VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMZ",
+   "Microelectronics and VLSI System Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMZ",
+   "Power & Energy Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMZ",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMZ",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITMZ",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITNGL",
+   "Communication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITNGL",
+   "Power Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITNGL",
+   "VLSI Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Communication Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Computer Networks",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Control System Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Design Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Information Security",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Intelligent Transport System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "M.Arch. (Sustainable Architecture)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Master of Architecture",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Master of Urban & Regional Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Microelectronics and VLSI System Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Next Generation Wireless Technologies",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Power System Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Production Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Smart Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Thermal & Fluids Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITP",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "DIGITAL INDUSTRY",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "Design Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "Digital Manufacturing and Smart Factories",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "Disaster Resilient Infrastructure",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "Power Electronics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "Structural Engineering - Resilience and Sustainability",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITPY",
+   "VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Atmosphere and Ocean Science",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Biomedical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Ceramic and Materials Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Communication & Networks",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Construction Technology and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Control & Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Cryogenics & Vacuum Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Electronic Systems & Communication",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Electronics and Instrumentation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Energy and Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Food Process Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Geo-technical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Industrial Ceramics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Industrial Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Industrial Refrigeration and Cryogenic Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Machine Design & Analysis",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Machine Learning and Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Manufacturing and Automation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Master of Urban & Regional Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Mechanical Systems Design and Control",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Metallurgical & Materials Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Microwave and Radar Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Mining Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Power System Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Production Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "RF and Microwave systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Semiconductor Devices and Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Signal & Image Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Thermal Science and Energy Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "VLSI Design & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRK",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Energy and Environment",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Industrial Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "M.Tech in Planning (with specialization in Urban Planning)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "M.Tech in Power System & Power Electronics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Medical Devices with a specialization in Critical Care and IVD",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Power System & Control",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "VLSI & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITRR",
+   "Water Resources Development & Irrigation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "Computer Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "Electrical Engineering (Specialization in Control Power and Electric Drives)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "Electronics and Communication Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "M.Tech in Communication and Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "M.Tech in Electrical Engineering (Power Electronics and Drives)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "M.Tech in Electrical Engineering (Power and Energy Systems)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "M.Tech in VLSI and Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSKM",
+   "VLSI & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "CAD-CAM & Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Communication & Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Control & Industrial Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Design & Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Instrumentation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Material & Manufacturing Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Microelectronics & VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Power & Energy Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Power Electronics and Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "RF and Terahertz Communications",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Renewable Energy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Structural Dynamics & Earthquake Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSLR",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Applied Computational Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Communication & Information Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Communication & Signal Processing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Electrical Power and Energy System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Geo-technical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Industrial Tribology & Maintenance Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Mechanical System Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Microelectronics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Power Electronics & Electrical Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Transportation Engineering & Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITSR",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Communication Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Computer Science & Engineering",
+   "unknown_group_not_in_2026_mapping"
+  ],
+  [
+   "NITT",
+   "Energy Efficient & Sustainable Architecture",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Energy Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Engineering Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Industrial Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Industrial Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Industrial Metallurgy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Industrial Safety Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Manufacturing Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Material Science & Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Non Destructive Testing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Power Electronics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Power Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Process Control and Instrumentation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Thermal Power Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Transportation Engineering & Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Urban Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "VLSI System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Water Resources Engineering and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITT",
+   "Welding Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Artificial Intelligence",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Communication Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Computational Mechanics and Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Computing Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Energy Systems and Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Manufacturing Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Microelectronics & VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Power Electronics & Electric Vehicle",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Power System & Control",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Power System & Renewable Energy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Signal Processing and Communication System",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITUK",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Additive Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Advanced Communication Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Automobile Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Biotechnology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Computer Integrated Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Construction Technology and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Control & Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Electric Vehicles (EV)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Electronic Instrumentation and Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Electronics and Communication Engineering -  Embedded & Machine Learning Systems (EMLS)",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Engineering Structures",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Geo-technical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Geoinformatics",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Industrial Metallurgy",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Machine Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Manufacturing Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Materials Science and Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Materials Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Materials and Manufacturing",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Materials and Systems Engineering Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Power Systems Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Quantum Technology",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Remote Sensing & Geographic Information Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Smart Electric Grid",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Sustainable Energy Generation and Storage Technologies",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Systems and Control Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "VLSI Systems Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Waste Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Water Resources Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "NITW",
+   "Welding Technology and Non Destructive Testing",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "CAD-CAM",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Communication System",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Computer Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Construction Technology and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Control and Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Instrumentation and Control",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Manufacturing Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Mechanical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Power Electronics & Electrical Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Power System",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Soil Mechanics & Foundation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Thermal Systems Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Transportation Engineering & Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Turbo Machines",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Urban Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "VLSI & Embedded Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "SVNIT",
+   "Water Resource Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Biomedical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "CAD-CAM",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Chemical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Communication System Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Construction Technology and Management",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Control and Automation",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Engineering Applied to Medical Sciences",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Environmental Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Excavation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Geotechnical Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Heat Power Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Industrial Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Integrated Power Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "M.Tech in Excavation and Tunnel Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "M.Tech in Forensic Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Materials Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Power & Energy Systems",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Power Electronics & Drives",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Process Metallurgy",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Production & Industrial Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Structural Dynamics & Earthquake Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Structural Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Thermal Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Transportation Engineering",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Urban Planning",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "VLSI Design",
+   "unknown_no_official_record"
+  ],
+  [
+   "VNIT",
+   "Water Resource Engineering",
+   "unknown_no_official_record"
+  ]
+ ]
+}
