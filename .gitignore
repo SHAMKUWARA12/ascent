@@ -7,3 +7,4 @@ node_modules/
 *.pkl
 backend/data/processed/cutoff_v2/records_v2.csv
 backend/data/processed/cutoff_v2/exclusions_v2.csv
+backend/data/processed/cutoff_v2/predictions_v2.csv

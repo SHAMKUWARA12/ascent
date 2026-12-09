@@ -11,3 +11,8 @@ selenium==4.47.0
 webdriver-manager==4.1.2
 vaderSentiment==3.3.2
 google-api-python-client==2.199.0
+# Cutoff model v2 (app/cutoff_v2): training, experiments and the LIVE ensemble.
+xgboost==3.4.1
+# experiments only (app/cutoff_v2/experiments.py, arima_check.py)
+catboost==1.2.10
+statsmodels==0.15.0

@@ -1,0 +1,50 @@
+{
+ "series": 2035,
+ "length_distribution": {
+  "1": 329,
+  "2": 245,
+  "3": 370,
+  "4": 340,
+  "5": 342,
+  "6": 409
+ },
+ "note": "Years per cell series, 2021-2026 (max 6; 2021 has rounds 1-3 only).",
+ "2025": {
+  "cells_with_4plus_prior_years": 428,
+  "mae": {
+   "es_anchor": 16.72,
+   "raw_last": 39.71,
+   "AR(1)": 106.34,
+   "MA(1)": 96.47,
+   "ARMA(1,1)": 110.92,
+   "ARIMA(0,1,1)": 68.43,
+   "ARIMA(1,1,0)": 63.47
+  },
+  "failed_fits": {
+   "AR(1)": 0,
+   "MA(1)": 0,
+   "ARMA(1,1)": 0,
+   "ARIMA(0,1,1)": 0,
+   "ARIMA(1,1,0)": 0
+  }
+ },
+ "2026": {
+  "cells_with_4plus_prior_years": 732,
+  "mae": {
+   "es_anchor": 15.2,
+   "raw_last": 16.91,
+   "AR(1)": 42.97,
+   "MA(1)": 45.24,
+   "ARMA(1,1)": 44.78,
+   "ARIMA(0,1,1)": 24.79,
+   "ARIMA(1,1,0)": 25.16
+  },
+  "failed_fits": {
+   "AR(1)": 0,
+   "MA(1)": 0,
+   "ARMA(1,1)": 0,
+   "ARIMA(0,1,1)": 0,
+   "ARIMA(1,1,0)": 0
+  }
+ }
+}
