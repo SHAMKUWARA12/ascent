@@ -98,6 +98,15 @@ def equivalent_score(last_score, last_year):
     return _gate_score_at(last_year + 1, _gate_count(last_year, last_score))
 
 
+def _cutoff_service():
+    """The cutoff v2 service, or None (switched off / not loadable)."""
+    try:
+        from app.cutoff_v2.service import get_service
+        return get_service()
+    except Exception:
+        return None
+
+
 _LATEST = {"t": 0.0, "v": None}
 
 
@@ -284,11 +293,16 @@ async def score_nit_programme(db, nit, programme, student,
                                sentiment_lookup=None,
                                round_name=None, round_table=None):
     """
-    round_name / round_table are used ONLY by the Part 2 and Part 3
-    choice lists (special rounds). The normal recommendation and the
-    Part 1 list call this without them, so Factor 1 uses last year's
-    Round 1 closing score, moved to this year's GATE scale when this
-    year's table is published (see get_closing_reference).
+    Factor 1 cutoff: the cutoff v2 predictor (app/cutoff_v2/service.py)
+    for this programme, category and the student's GATE paper - Round 1
+    for the normal recommendation and the Part 1 list, `round_name` for
+    the Part 2 and Part 3 lists. Its predicted closing score and sd go
+    into probability_from_zscore unchanged.
+
+    When v2 has no cell with history for the programme (or is switched
+    off), the old method runs: round_forecast for round lists
+    (round_name / round_table), else last year's Round 1 closing score
+    moved to this year's GATE scale (get_closing_reference).
     """
 
     gate_score = student.get("gate_score") or 0
@@ -305,8 +319,35 @@ async def score_nit_programme(db, nit, programme, student,
     prog_id  = programme.get("program_id", "")
     branch   = programme.get("short_name", "")
 
+    student_paper = (student.get("gate_paper") or "CS").upper()
+
+    # ── Cutoff model v2 (app/cutoff_v2) ──────────────────────
+    # Factor 1 and the round lists use the v2 predictor when it has
+    # an eligible cell for this programme; otherwise the old method
+    # below runs unchanged (see app/cutoff_v2/service.py).
     round_fc = None
-    if round_name and round_table is not None:
+    v2 = None
+    svc = _cutoff_service()
+    if svc is not None:
+        from app.cutoff_v2.service import INELIGIBLE, app_fields
+        raw = svc.predict(nit_code, branch, cat_key, student_paper,
+                          round_name or "Round 1")
+        if raw is INELIGIBLE:
+            return None          # no group of it accepts the student's paper
+        if raw is not None:
+            v2 = app_fields(raw)
+            if round_name and not svc.offered_before(nit_code, branch, round_name):
+                return None      # no seats in this round in any past year
+            v2["offered_before"] = True
+            round_fc = v2
+            predicted_closing = v2["predicted"]
+            std_dev           = v2["sd"]
+            years_available   = (v2["history_count"] or 0) + 1
+            reference_year    = v2["basis_year"] or v2["target_year"] - 1
+            reference_actual  = (v2["basis_score"] if v2["basis_score"] is not None
+                                 else predicted_closing)
+
+    if v2 is None and round_name and round_table is not None:
         from app.round_forecast import forecast
         round_fc = forecast(
             round_table, nit_code, branch, cat_key, round_name
@@ -321,7 +362,7 @@ async def score_nit_programme(db, nit, programme, student,
         )
         reference_year = round_fc["basis_year"]
         reference_actual  = predicted_closing
-    else:
+    elif v2 is None:
         ref = await get_closing_reference(
             db, nit_code, branch, cat_key
         )
@@ -338,7 +379,6 @@ async def score_nit_programme(db, nit, programme, student,
         return None
 
     # GATE paper eligibility check
-    student_paper   = (student.get("gate_paper") or "CS").upper()
     accepted_papers = programme.get("gate_papers", ["CS"])
     if student_paper not in accepted_papers:
         return None
@@ -498,6 +538,9 @@ async def score_nit_programme(db, nit, programme, student,
         "forecast_high":           round_fc["high"] if round_fc else None,
         "forecast_basis_year":     (round_fc["basis_year"]
                                     if round_fc else None),
+        "forecast_round":          (round_name or "Round 1") if v2 else round_name,
+        "cutoff_model":            "v2" if v2 else "legacy",
+        "cutoff_model_method":     v2["model_method"] if v2 else None,
         "annual_cost":             annual_cost,
         "within_budget":           within_budget,
         "budget_gap":              budget_gap,

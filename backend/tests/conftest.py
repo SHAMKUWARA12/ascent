@@ -9,6 +9,10 @@ BACKEND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BACKEND not in sys.path:
     sys.path.insert(0, BACKEND)
 
+# Tests of the old Factor 1 method run with cutoff v2 switched off;
+# tests/test_cutoff_v2_integration.py switches it on itself.
+os.environ["ASCENT_CUTOFF_V2"] = "0"
+
 # Never use a real secret in tests.
 os.environ.pop("ASCENT_SECRET_KEY", None)
 os.environ.pop("ASCENT_ALLOW_QUERY_TOKEN", None)

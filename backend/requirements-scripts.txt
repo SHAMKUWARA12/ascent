@@ -2,17 +2,13 @@
 # (loading cutoffs, scrapers, evaluation). The API itself does not need them.
 # Install:  pip install -r requirements-scripts.txt
 -r requirements.txt
-pandas==3.1.1
-numpy==2.5.4
-scikit-learn==1.9.1
 requests==2.34.2
 beautifulsoup4==4.15.0
 selenium==4.47.0
 webdriver-manager==4.1.2
 vaderSentiment==3.3.2
 google-api-python-client==2.199.0
-# Cutoff model v2 (app/cutoff_v2): training, experiments and the LIVE ensemble.
-xgboost==3.4.1
+# Cutoff model v2 experiments (numpy, pandas, scikit-learn, xgboost come from requirements.txt)
 # experiments only (app/cutoff_v2/experiments.py, arima_check.py)
 catboost==1.2.10
 statsmodels==0.15.0

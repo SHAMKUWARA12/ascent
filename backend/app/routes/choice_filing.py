@@ -6,9 +6,11 @@ from app.routes.recommend import quality_key
 router = APIRouter()
 
 # Part -> round whose forecast drives that list.
-# Part 1 keeps Factor 1 as is (last year's closing score).
+# Part 1 uses Factor 1 as is (the Round 1 cutoff forecast).
 # Part 2 is filed before Special Round 1, Part 3 before the National
 # Spot Round, so each list is ranked with that round's forecast.
+# Forecasts come from cutoff v2 (app/cutoff_v2/service.py), with the
+# old round_forecast / last-year method as fallback.
 PART_ROUND = {
     1: None,
     2: "Special Round 1",
@@ -480,17 +482,49 @@ async def advisor(
     predicted, std_dev, years = None, None, 0
     probability = None
 
-    if next_round:
-        # Round-aware: judge the target for the NEXT round
+    # Cutoff model v2 first (app/cutoff_v2/service.py); the old
+    # round_forecast / last-year method only when v2 has nothing.
+    from app.routes.recommend import _cutoff_service
+    svc = _cutoff_service()
+    paper = (student.get("gate_paper") or "CS").upper()
+    if not is_any_branch:
+        cand = [target_branch.strip().upper()]
+    elif next_round:
+        cand = [
+            p.get("short_name")
+            for p in target_nit_doc.get("mtech_programs", [])
+            if p.get("short_name")
+        ]
+    else:                    # old behaviour: "Any" means the current branch
+        cand = [current_branch.strip().upper()]
+
+    if svc is not None and not final_round:
+        from app.cutoff_v2.service import INELIGIBLE, app_fields
+        v2_round = next_round or "Round 1"
+        best = None
+        for br in cand:
+            raw = svc.predict(target_nit_code, br, cat_key, paper, v2_round)
+            if raw is None or raw is INELIGIBLE:
+                continue
+            if next_round and not svc.offered_before(target_nit_code, br, next_round):
+                continue
+            fc = app_fields(raw)
+            prob = probability_from_zscore(gate_score, fc["predicted"], fc["sd"])
+            if best is None or prob > best[0]:
+                best = (prob, br, fc)
+        if best:
+            probability, used_branch, fc = best
+            predicted, std_dev = fc["predicted"], fc["sd"]
+            years = (fc["history_count"] or 0) + 1
+            if next_round:
+                forecast_info = {"round": next_round, "branch": used_branch,
+                                 "offered_before": True, **fc}
+
+    if probability is not None:
+        pass                 # v2 answered
+    elif next_round:
+        # Old method, round-aware: judge the target for the NEXT round
         table = await load_table(db)
-        if is_any_branch:
-            cand = [
-                p.get("short_name")
-                for p in target_nit_doc.get("mtech_programs", [])
-                if p.get("short_name")
-            ]
-        else:
-            cand = [target_branch.strip().upper()]
 
         best = None
         for br in cand:
@@ -518,7 +552,7 @@ async def advisor(
                 **fc,
             }
     else:
-        # Legacy behaviour: last year's closing score
+        # Old method: last year's closing score
         target_branch_for_calc = (
             current_branch if is_any_branch else target_branch
         )

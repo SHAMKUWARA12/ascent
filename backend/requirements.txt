@@ -13,3 +13,10 @@ bcrypt==4.0.1
 python-dotenv==1.2.2
 python-multipart==0.0.32
 pdfplumber==0.11.10
+# Cutoff model v2 (app/cutoff_v2), used by Factor 1 and the round lists.
+# Without these the app falls back to the old cutoff method.
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.1
+scikit-learn==1.9.1
+xgboost==3.4.1

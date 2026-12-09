@@ -146,6 +146,8 @@ class CutoffPredictor:
             return dict(predicted=round(pred, 1), mode="LIVE",
                         method="rule+ensemble" if corr is not None else "rule",
                         basis_round=int(f["live_prev_round_no"]), anchor_source=f["anchor_source"],
+                        basis_year=T, basis_score=f["live_prev_score"],
+                        history_count=int(f["history_count"]), target_year=T,
                         history_group=g, **self._interval("live", g, pred))
         # ---- HISTORY ----
         src = f["anchor_source"]
@@ -161,8 +163,13 @@ class CutoffPredictor:
             src = "sibling_category"
         g = _hist_group(src, f["history_count"])
         qkey = "history_raw" if method == "gate_scale_pending" else "history"
+        ay = None if pd.isna(f["anchor_year"]) else int(f["anchor_year"])
+        # last real closing score of this cell and round (None for fallbacks)
+        real = (float(f["anchor_raw"])
+                if src in ("same_round_l1", "same_round_older") else None)
         return dict(predicted=round(float(pred), 1), mode="HISTORY", method=method,
-                    anchor_source=src, anchor_year=None if pd.isna(f["anchor_year"]) else int(f["anchor_year"]),
+                    anchor_source=src, anchor_year=ay, basis_year=ay, basis_score=real,
+                    history_count=int(f["history_count"]), target_year=T,
                     history_group=g, **self._interval(qkey, g, float(pred)))
 
     def _sibling(self, inst, prog, group, cat, rn, T):
