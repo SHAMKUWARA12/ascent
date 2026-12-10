@@ -568,9 +568,9 @@ export default function Advisor() {
                 </div>
                 <p className="text-xs text-gray-500">
                   {result.forecast.method === 'live'
-                    ? `Based on this year's ${result.forecast.basis_round || 'Round 1'} closing score and the usual drop to ${result.forecast.round} (typical error about 10-20 marks).`
+                    ? `Based on this year's ${result.forecast.basis_round || 'Round 1'} closing score and the usual drop to ${result.forecast.round} (average error in past tests about 10-12 marks).`
                     : result.forecast.method === 'history'
-                    ? `Based on the ${result.forecast.basis_year} ${result.forecast.round} closing score, adjusted to this year's GATE paper once its statistics are published. This year's rounds are not loaded yet (typical error about 20-30 marks).`
+                    ? `Based on the ${result.forecast.basis_year} ${result.forecast.round} closing score, adjusted to this year's GATE paper once its statistics are published. This year's rounds are not loaded yet (average error in past tests about 17-22 marks once this year's GATE statistics are out, larger before).`
                     : `Estimated from ${result.forecast.basis_year} Round 1 × the usual round drop. This programme had no seats in ${result.forecast.round} then, so treat it with caution.`}
                 </p>
               </div>
@@ -687,4 +687,4 @@ export default function Advisor() {
       </div>
     </div>
   )
-}
+}

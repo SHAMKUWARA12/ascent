@@ -98,6 +98,19 @@ function NITCard({ nit, rank }) {
             {nit.reference_closing_score ?? nit.predicted_closing_score}
           </p>
         </div>
+        {nit.forecast_low != null && nit.forecast_high != null && (
+          <div>
+            <p className="text-xs text-gray-400">
+              Forecast{nit.forecast_year ? ` ${nit.forecast_year}` : ''} (80% range)
+            </p>
+            <p className="text-sm font-semibold text-gray-800">
+              {Math.round(nit.predicted_closing_score)}
+              <span className="text-xs font-normal text-gray-500">
+                {' '}({Math.round(nit.forecast_low)}–{Math.round(nit.forecast_high)})
+              </span>
+            </p>
+          </div>
+        )}
         <div>
           <p className="text-xs text-gray-400">Your Score</p>
           <p className="text-sm font-semibold text-gray-800">
@@ -1069,4 +1082,4 @@ export default function Dashboard() {
       </div>
     </div>
   )
-}
+}

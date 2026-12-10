@@ -336,7 +336,7 @@ async def score_nit_programme(db, nit, programme, student,
             return None          # no group of it accepts the student's paper
         if raw is not None:
             v2 = app_fields(raw)
-            if round_name and not svc.offered_before(nit_code, branch, round_name):
+            if round_name and not svc.offered_before(nit_code, branch, round_name, cat_key):
                 return None      # no seats in this round in any past year
             v2["offered_before"] = True
             round_fc = v2
@@ -539,6 +539,7 @@ async def score_nit_programme(db, nit, programme, student,
         "forecast_basis_year":     (round_fc["basis_year"]
                                     if round_fc else None),
         "forecast_round":          (round_name or "Round 1") if v2 else round_name,
+        "forecast_year":           (round_fc or {}).get("target_year"),
         "cutoff_model":            "v2" if v2 else "legacy",
         "cutoff_model_method":     v2["model_method"] if v2 else None,
         "annual_cost":             annual_cost,

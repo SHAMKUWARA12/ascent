@@ -506,7 +506,7 @@ async def advisor(
             raw = svc.predict(target_nit_code, br, cat_key, paper, v2_round)
             if raw is None or raw is INELIGIBLE:
                 continue
-            if next_round and not svc.offered_before(target_nit_code, br, next_round):
+            if next_round and not svc.offered_before(target_nit_code, br, next_round, cat_key):
                 continue
             fc = app_fields(raw)
             prob = probability_from_zscore(gate_score, fc["predicted"], fc["sd"])

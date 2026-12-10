@@ -124,13 +124,20 @@ class CutoffService:
                 best = out
         return best
 
-    def offered_before(self, nit, branch, round_name):
-        """Did any v2 cell of this programme have this round in a past year?"""
+    def offered_before(self, nit, branch, round_name, category=None):
+        """
+        Did this programme have a closing score in this round in any past
+        year - for this category when one is given (the same test as the
+        old round_forecast, which works per category)? A category with no
+        seat in that round before gets no forecast for it.
+        """
         rn = ROUND_NO.get(round_name)
         cells = self.cells.get((nit, (branch or "").upper()), ())
         progs = {p for p, _ in cells}
         d = self.p.d
         m = (d["institute_code"] == nit) & d["programme_std"].isin(progs) & (d["round_no"] == rn)
+        if category:
+            m &= d["category"] == category
         return bool(m.any())
 
 

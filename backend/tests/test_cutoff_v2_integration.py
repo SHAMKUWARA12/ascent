@@ -87,7 +87,8 @@ def test_factor1_uses_v2(fake_db, monkeypatch):
     monkeypatch.setattr(rec, "_cutoff_service", lambda: s)
     r = run(rec.score_nit_programme(fake_db, NIT, NIT["mtech_programs"][0], STUDENT))
     fc = app_fields(s.predict("NITX", "CSE", "UR", "CS", "Round 1"))
-    assert r["cutoff_model"] == "v2"
+    assert r["cutoff_model"] == "v2" and r["forecast_year"] == 2026
+    assert r["forecast_low"] < r["predicted_closing_score"] < r["forecast_high"]
     assert r["predicted_closing_score"] == fc["predicted"]
     assert r["score_volatility"] == fc["sd"]
     assert r["admission_probability"] == rec.probability_from_zscore(600, fc["predicted"], fc["sd"])
@@ -151,3 +152,17 @@ def test_recommend_endpoint_end_to_end(client, fake_db, monkeypatch):
         assert 5 <= x["admission_probability"] <= 95
         assert x["forecast_low"] < x["predicted_closing_score"] < x["forecast_high"]
     svc_mod.reset()
+
+
+def test_round_list_skips_category_without_seats_in_that_round(fake_db, monkeypatch):
+    rows = [rec_row(y, r, 500 - 10 * r) for y in (2024, 2025) for r in (1, 4)]   # UR has SR1
+    rows += [rec_row(y, 1, 380, cat="ST") for y in (2024, 2025)]                 # ST: Round 1 only
+    s = service(rows, [elig("NITX", CSE, "G1", True, True)])
+    monkeypatch.setattr(rec, "_cutoff_service", lambda: s)
+    assert s.offered_before("NITX", "CSE", "Special Round 1", "UR")
+    assert not s.offered_before("NITX", "CSE", "Special Round 1", "ST")
+    st = dict(STUDENT, category="ST")
+    assert run(rec.score_nit_programme(fake_db, NIT, NIT["mtech_programs"][0], st,
+                                       round_name="Special Round 1")) is None
+    assert run(rec.score_nit_programme(fake_db, NIT, NIT["mtech_programs"][0], STUDENT,
+                                       round_name="Special Round 1")) is not None
